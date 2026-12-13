@@ -1541,6 +1541,103 @@
     .lab-controls .chip{white-space:normal;word-break:keep-all}
   }
 
+
+  /* ---------- generous text breathing room (2026-12-13) ----------
+     Text felt stacked/touching vertically across screens. Give
+     every text-bearing element a taller line box and vertical
+     padding; inline fractions get extra room above/below so the
+     numerator/denominator never touch neighbouring lines. On
+     touch screens the guide/picture/answer areas shrink a
+     little to compensate, keeping problem screens on one
+     phone screen. */
+  body{line-height:1.65}
+  p,li{line-height:1.78}
+  h1,h2,h3,h4{line-height:1.55}
+  button,.btn{line-height:1.35}
+  .bubble .say{line-height:1.78;padding-top:.18em;padding-bottom:.18em}
+  .prompt h2{line-height:2.0;padding:.28em 0 .34em}
+  .prompt .step{line-height:1.6;margin-bottom:.55em}
+  .diag-kind{line-height:1.55;padding-top:.45em;padding-bottom:.45em;margin-bottom:.6em}
+  .study-body,.study-note,.feedback p,.practice-text,.readout p,
+  .concept-card p,.promise p,.hint,.nl-hint,.cut-hint,.lesson p,
+  .goal-box p,.finish p,.step-card p,.story-head p,.section > p.sub,
+  .diag-box p,.report-sec p,.report-head p,.formula p,.bloom-note,
+  .rank-next p,.master-badge p,.voice-notice{line-height:1.9}
+  .lab-cap,.lab-caption,.cut-caption,.whole-cap,.eq-row .note,
+  .bundle-label,.opt-label,.grp .grp-label,.picker-card .trait,
+  .friend .trait,.stage-node .node-sub,.report-row .rr-detail{
+    line-height:1.75;padding-top:.22em;padding-bottom:.22em}
+  .cookie-groups .grp{gap:.45em}
+  .options{gap:14px}
+  .opt-text{line-height:1.7;padding-top:.2em;padding-bottom:.2em}
+  .tabs button,.sound-btn,.change-friend,.rank-chip,.score{
+    line-height:1.4;padding-top:.55em;padding-bottom:.55em}
+  .frac{margin-top:.14em;margin-bottom:.14em}
+  .bubble .say .frac,.prompt h2 .frac,.study-body .frac,.feedback p .frac,
+  .practice-text .frac,.readout p .frac,.concept-card p .frac,
+  .hint .frac,.lesson p .frac,.opt-text .frac,.diag-box p .frac{
+    margin-top:.18em;margin-bottom:.18em}
+  @media (pointer:coarse){
+    .guide{padding:.7vh 10px}
+    .guide-figure{width:min(10vh,22vw)}
+    .guide img{width:min(7.2vh,16.5vw);height:min(7.2vh,16.5vw)}
+    .bubble{padding:.9vh 14px}
+    .bubble .say{line-height:1.68}
+    .topbar{margin:.7vh 0}
+    .panel{padding:1.3vh 14px}
+    .prompt{margin:.5vh 0 0}
+    .prompt h2{line-height:1.95;padding:.2em 0 .26em}
+    .prompt .step{margin-bottom:.45em}
+    .diag-kind{margin-bottom:.5em}
+    .mission-stage{max-width:min(74vw,18.5vh,400px);margin-top:.4vh}
+    .mission-stage svg{max-height:18.5vh}
+    .cookie-groups .grp{padding:.55vh 6px .45vh}
+    .cookie-groups .cookie{width:min(2.3vh,5.4vw);height:min(2.3vh,5.4vw)}
+    .cakes-row .one-cake{width:min(25vw,11.5vh,160px)}
+    .options{margin-top:1.1vh}
+    .opt-frac{min-height:clamp(50px,8vh,110px)}
+    .opt-cake{width:min(23.5vw,11vh,140px)}
+    .feedback{margin-top:.9vh}
+    .feedback p{line-height:1.75}
+  }
+
+  @media (pointer:coarse){
+    .guide-figure{width:min(11.5vh,25vw)}
+    .guide-nameplate{font-size:clamp(11px,1.6vh,18px);padding:.3vh 7px;white-space:nowrap}
+    .picker-card .trait,.friend .trait{line-height:1.5;padding-top:0;padding-bottom:0;margin-top:.5vh}
+    .picker-card .tag,.friend .tag{line-height:1.3;padding-top:.35em;padding-bottom:.35em;margin-top:.6vh}
+    .picker-card{padding:.8vh 6px 1vh}
+  }
+
+  @media (pointer:coarse){
+    .bubble .say{line-height:1.62}
+    .change-friend,.mission-top .change-friend{white-space:nowrap;
+      padding-top:.4em;padding-bottom:.4em;line-height:1.3}
+    .cookie-groups{gap:7px}
+    .cookie-groups .grp{gap:2px;padding:.45vh 5px .35vh}
+    .cookie-groups .cookie{width:min(2.05vh,5vw);height:min(2.05vh,5vw)}
+    .cookie-groups .bundle-label{line-height:1.45;padding-top:.12em;padding-bottom:.12em}
+    .picker-card img,.friend img{width:min(11vh,25vw);height:min(11vh,25vw)}
+    .picker-card .face{padding:.6vh 4px .8vh}
+  }
+
+  @media (pointer:coarse){
+    .tray{gap:8px;padding:1vh 10px}
+    .bundle{width:min(31vw,14vh);padding:.7vh 6px .5vh;gap:3px}
+    .bundle .cookie{width:min(4vh,8.6vw);height:min(4vh,8.6vw)}
+    .bundle-label{line-height:1.5;padding-top:.14em;padding-bottom:.14em}
+    .picker-card img,.friend img{width:min(10.2vh,23.5vw);height:min(10.2vh,23.5vw)}
+    .picker-card{padding:.6vh 6px .8vh}
+  }
+
+  @media (pointer:coarse){
+    .picker-card .trait,.friend .trait{line-height:1.42}
+    .picker-grid{gap:8px}
+  }
+
+  @media (pointer:coarse){
+    .bundle-label{white-space:nowrap;font-size:clamp(12px,1.7vh,17px)}
+  }
 </style>
 </head>
 <body class="needs-friend">
