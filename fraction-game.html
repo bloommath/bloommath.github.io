@@ -122,7 +122,7 @@
       radial-gradient(circle 230px at 97% 10%, var(--yellow-soft), transparent 70%),
       radial-gradient(circle 210px at 92% 90%, var(--green-soft), transparent 70%),
       linear-gradient(180deg,var(--bg),var(--bg2));
-    min-height:100vh;
+    min-height:100svh;
   }
   h1,h2,h3,.jua{font-family:"Jua","Gowun Dodum",sans-serif; font-weight:400; letter-spacing:.01em}
   button{font-family:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
@@ -867,7 +867,7 @@
     animation:fall linear forwards}
   @keyframes fall{
     0%{transform:translate3d(0,0,0) rotate(0deg); opacity:1}
-    100%{transform:translate3d(var(--sway),105vh,0) rotate(560deg); opacity:.85}
+    100%{transform:translate3d(var(--sway),105lvh,0) rotate(560deg); opacity:.85}
   }
   [hidden]{display:none !important}
   @media (max-width:760px){
@@ -1366,12 +1366,12 @@
   /* mobile friend cards: always 2x2 on phones and wide touch screens */
   @media (max-width:760px){
     .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px}
-    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
+    .picker-card img{width:clamp(84px,13svh,108px) !important; height:clamp(84px,13svh,108px) !important}
     .picker-card .nameplate{font-size:1.15rem; padding:6px 16px 4px}
   }
   @media (min-width:761px) and (max-width:1100px) and (pointer:coarse){
     .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px}
-    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
+    .picker-card img{width:clamp(84px,13svh,108px) !important; height:clamp(84px,13svh,108px) !important}
   }
 
   /* phone scale: fill the screen like the Space mobile view.
@@ -1411,7 +1411,7 @@
     .diag-choices{max-width:30rem}
     .diag-choices .btn{min-height:3.8rem; font-size:1.25rem}
     .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px}
-    .picker-card img{width:clamp(120px,16vh,180px) !important; height:clamp(120px,16vh,180px) !important}
+    .picker-card img{width:clamp(120px,16svh,180px) !important; height:clamp(120px,16svh,180px) !important}
     .picker-card .nameplate{font-size:1.2rem; padding:8px 20px 6px}
   }
   /* touch devices at ANY reported width (phones in desktop-site mode
@@ -1462,44 +1462,44 @@
      (vh) so the whole question fits without scrolling on any
      phone size; type keeps a readable floor via clamp() */
   @media (pointer:coarse){
-    .wrap{padding:1vh 10px 3vh}
-    .guide{top:4px; gap:8px; padding:1vh 10px}
-    .guide-figure{width:min(13vh,26vw); padding:.6vh 4px .8vh}
-    .guide img{width:min(9.5vh,20vw); height:min(9.5vh,20vw)}
-    .guide-nameplate{font-size:clamp(12px,1.8vh,20px); margin-top:-1.6vh; padding:.3vh 10px}
-    .bubble{padding:1.1vh 14px}
-    .bubble .say{font-size:clamp(13px,min(1.9vh,4.2vw),28px); line-height:1.38; padding-right:44px}
-    .voice-btn{width:clamp(34px,4.6vh,52px); height:clamp(34px,4.6vh,52px)}
-    .topbar{margin:1vh 0}
-    .tabs button{min-height:clamp(40px,5.8vh,66px); font-size:clamp(13px,min(1.9vh,4.2vw),28px); padding:.8vh 6px}
-    .sound-btn{min-height:clamp(38px,5.6vh,64px); font-size:clamp(12px,min(1.8vh,4vw),26px)}
-    .panel{padding:1.6vh 14px}
-    .stage-map.mini{padding:.8vh 4px .6vh; margin-bottom:.8vh}
-    .stage-map.mini .node-flower{width:min(6vh,14vw)}
-    .stage-map.mini .node-name{font-size:clamp(11px,1.7vh,22px)}
-    .mission-top{gap:6px; margin-bottom:.4vh}
-    .mission-top .change-friend,.mission-top .stage-label{font-size:clamp(12px,1.7vh,24px); min-height:clamp(34px,4.6vh,56px); padding:.5vh 12px}
-    .score{min-height:clamp(34px,4.6vh,56px); font-size:clamp(13px,1.9vh,26px); padding:.4vh 14px}
-    .progress .dot{width:min(2.2vh,5vw); height:min(2.2vh,5vw)}
-    .prompt{margin:.8vh 0 0}
-    .prompt .step{font-size:clamp(12px,1.7vh,24px)}
-    .diag-kind{font-size:clamp(12px,1.7vh,24px); padding:.3vh 12px; margin-top:.5vh}
-    .prompt h2{font-size:clamp(17px,min(3.0vh,6.4vw),40px); line-height:1.5; padding:.1em 0 .16em}
-    .mission-stage{margin-top:.6vh; max-width:min(84vw,23vh,420px)}
-    .mission-stage svg{max-height:23vh}
+    .wrap{padding:1svh 10px 3svh}
+    .guide{top:4px; gap:8px; padding:1svh 10px}
+    .guide-figure{width:min(13svh,26vw); padding:.6svh 4px .8svh}
+    .guide img{width:min(9.5svh,20vw); height:min(9.5svh,20vw)}
+    .guide-nameplate{font-size:clamp(12px,1.8svh,20px); margin-top:-1.6svh; padding:.3svh 10px}
+    .bubble{padding:1.1svh 14px}
+    .bubble .say{font-size:clamp(13px,min(1.9svh,4.2vw),28px); line-height:1.38; padding-right:44px}
+    .voice-btn{width:clamp(34px,4.6svh,52px); height:clamp(34px,4.6svh,52px)}
+    .topbar{margin:1svh 0}
+    .tabs button{min-height:clamp(40px,5.8svh,66px); font-size:clamp(13px,min(1.9svh,4.2vw),28px); padding:.8svh 6px}
+    .sound-btn{min-height:clamp(38px,5.6svh,64px); font-size:clamp(12px,min(1.8svh,4vw),26px)}
+    .panel{padding:1.6svh 14px}
+    .stage-map.mini{padding:.8svh 4px .6svh; margin-bottom:.8svh}
+    .stage-map.mini .node-flower{width:min(6svh,14vw)}
+    .stage-map.mini .node-name{font-size:clamp(11px,1.7svh,22px)}
+    .mission-top{gap:6px; margin-bottom:.4svh}
+    .mission-top .change-friend,.mission-top .stage-label{font-size:clamp(12px,1.7svh,24px); min-height:clamp(34px,4.6svh,56px); padding:.5svh 12px}
+    .score{min-height:clamp(34px,4.6svh,56px); font-size:clamp(13px,1.9svh,26px); padding:.4svh 14px}
+    .progress .dot{width:min(2.2svh,5vw); height:min(2.2svh,5vw)}
+    .prompt{margin:.8svh 0 0}
+    .prompt .step{font-size:clamp(12px,1.7svh,24px)}
+    .diag-kind{font-size:clamp(12px,1.7svh,24px); padding:.3svh 12px; margin-top:.5svh}
+    .prompt h2{font-size:clamp(17px,min(3.0svh,6.4vw),40px); line-height:1.5; padding:.1em 0 .16em}
+    .mission-stage{margin-top:.6svh; max-width:min(84vw,23svh,420px)}
+    .mission-stage svg{max-height:23svh}
     .cookie-groups{gap:8px}
-    .cookie-groups .grp{padding:.7vh 6px .4vh; grid-template-columns:repeat(2,min(2.9vh,6.5vw))}
-    .cookie-groups .cookie{width:min(2.9vh,6.5vw); height:min(2.9vh,6.5vw)}
+    .cookie-groups .grp{padding:.7svh 6px .4svh; grid-template-columns:repeat(2,min(2.9svh,6.5vw))}
+    .cookie-groups .cookie{width:min(2.9svh,6.5vw); height:min(2.9svh,6.5vw)}
     .cakes-row{gap:10px}
-    .cakes-row .one-cake{width:min(30vw,14.5vh,170px)}
-    .cakes-row .op{padding-bottom:2.6vh; font-size:clamp(20px,3.2vh,40px)}
-    .options{margin-top:1.4vh; gap:10px}
-    .opt-frac{min-width:min(26vw,15vh,150px); min-height:clamp(58px,10vh,120px); padding:.8vh 16px}
-    .opt-frac .frac{font-size:clamp(24px,min(4.2vh,8.5vw),54px)}
-    .opt-cake{width:min(27vw,13.5vh,150px); padding:.6vh 8px}
-    .opt-cake .opt-label{font-size:clamp(13px,1.9vh,26px); margin-top:.4vh}
-    .feedback{min-height:0; margin-top:1.2vh}
-    .feedback p{font-size:clamp(14px,2vh,28px)}
+    .cakes-row .one-cake{width:min(30vw,14.5svh,170px)}
+    .cakes-row .op{padding-bottom:2.6svh; font-size:clamp(20px,3.2svh,40px)}
+    .options{margin-top:1.4svh; gap:10px}
+    .opt-frac{min-width:min(26vw,15svh,150px); min-height:clamp(58px,10svh,120px); padding:.8svh 16px}
+    .opt-frac .frac{font-size:clamp(24px,min(4.2svh,8.5vw),54px)}
+    .opt-cake{width:min(27vw,13.5svh,150px); padding:.6svh 8px}
+    .opt-cake .opt-label{font-size:clamp(13px,1.9svh,26px); margin-top:.4svh}
+    .feedback{min-height:0; margin-top:1.2svh}
+    .feedback p{font-size:clamp(14px,2svh,28px)}
   }
   /* ---------- full-page phone audit fixes (2026-12-13) ----------
      Inline fractions were taller than their line box, so the
@@ -1536,39 +1536,39 @@
   .nl-point{top:5rem}
   .rank-step.now .rank-label{margin-top:.55rem}
   @media (pointer:coarse){
-    .guide-figure{width:min(11vh,24vw)}
-    .guide img{width:min(8vh,18vw);height:min(8vh,18vw)}
-    .bubble .say{font-size:clamp(13px,min(1.75vh,4vw),26px);line-height:1.5}
-    .stage-map.mini{padding:.4vh 4px .2vh}
-    .stage-map.mini .node-flower{width:min(4.6vh,12vw)}
-    .stage-map.mini .node-name{font-size:clamp(10px,1.5vh,20px);line-height:1.15}
+    .guide-figure{width:min(11svh,24vw)}
+    .guide img{width:min(8svh,18vw);height:min(8svh,18vw)}
+    .bubble .say{font-size:clamp(13px,min(1.75svh,4vw),26px);line-height:1.5}
+    .stage-map.mini{padding:.4svh 4px .2svh}
+    .stage-map.mini .node-flower{width:min(4.6svh,12vw)}
+    .stage-map.mini .node-name{font-size:clamp(10px,1.5svh,20px);line-height:1.15}
     .mission-top{gap:5px}
     .mission-top .stage-label{display:none}
-    .mission-top .change-friend{font-size:clamp(11px,1.55vh,22px);
-      min-height:clamp(30px,4vh,48px);padding:.35vh 9px;white-space:nowrap}
+    .mission-top .change-friend{font-size:clamp(11px,1.55svh,22px);
+      min-height:clamp(30px,4svh,48px);padding:.35svh 9px;white-space:nowrap}
     .mission-top .spacer{display:none}
-    .progress .dot{width:min(1.9vh,4.4vw);height:min(1.9vh,4.4vw)}
-    .rank-chip{font-size:clamp(11px,1.55vh,22px);min-height:clamp(30px,4vh,48px);padding:.3vh 10px}
+    .progress .dot{width:min(1.9svh,4.4vw);height:min(1.9svh,4.4vw)}
+    .rank-chip{font-size:clamp(11px,1.55svh,22px);min-height:clamp(30px,4svh,48px);padding:.3svh 10px}
     .rank-chip .rank-ico{width:1.5em;height:1.5em}
-    .score{min-height:clamp(30px,4vh,48px);font-size:clamp(12px,1.7vh,24px);padding:.3vh 10px}
-    .prompt h2{font-size:clamp(16px,min(2.7vh,6vw),38px);line-height:1.65}
-    .mission-stage{max-width:min(78vw,20vh,400px)}
-    .mission-stage svg{max-height:20vh}
-    .mission-stage .numberline{height:17vh;margin-top:.4rem}
+    .score{min-height:clamp(30px,4svh,48px);font-size:clamp(12px,1.7svh,24px);padding:.3svh 10px}
+    .prompt h2{font-size:clamp(16px,min(2.7svh,6vw),38px);line-height:1.65}
+    .mission-stage{max-width:min(78vw,20svh,400px)}
+    .mission-stage svg{max-height:20svh}
+    .mission-stage .numberline{height:17svh;margin-top:.4rem}
     .mission-stage .numberline .nl-line,.mission-stage .numberline .nl-fill,
-    .mission-stage .numberline .nl-marker,.mission-stage .nl-point{top:10.5vh}
-    .mission-stage .numberline .nl-tick{top:9.6vh}
-    .mission-stage .numberline .nl-tick.major{top:9.1vh}
-    .mission-stage .numberline .nl-label{top:12.6vh}
-    .cookie-groups .grp{grid-template-columns:repeat(2,min(2.5vh,5.8vw))}
-    .cookie-groups .cookie{width:min(2.5vh,5.8vw);height:min(2.5vh,5.8vw)}
-    .cakes-row .one-cake{width:min(27vw,12.5vh,160px)}
+    .mission-stage .numberline .nl-marker,.mission-stage .nl-point{top:10.5svh}
+    .mission-stage .numberline .nl-tick{top:9.6svh}
+    .mission-stage .numberline .nl-tick.major{top:9.1svh}
+    .mission-stage .numberline .nl-label{top:12.6svh}
+    .cookie-groups .grp{grid-template-columns:repeat(2,min(2.5svh,5.8vw))}
+    .cookie-groups .cookie{width:min(2.5svh,5.8vw);height:min(2.5svh,5.8vw)}
+    .cakes-row .one-cake{width:min(27vw,12.5svh,160px)}
     .whole-compare .one-whole{max-width:34vw}
-    .opt-frac{min-height:clamp(52px,8.6vh,110px)}
-    .opt-cake{width:min(25vw,12vh,140px)}
+    .opt-frac{min-height:clamp(52px,8.6svh,110px)}
+    .opt-cake{width:min(25vw,12svh,140px)}
     .mission-stage .whole-compare{gap:14px;padding-top:2px}
-    .mission-stage .whole-compare .one-whole{width:min(28vw,12vh) !important}
-    .mission-stage .whole-compare .one-whole:last-child{width:min(35vw,15vh) !important}
+    .mission-stage .whole-compare .one-whole{width:min(28vw,12svh) !important}
+    .mission-stage .whole-compare .one-whole:last-child{width:min(35vw,15svh) !important}
     .whole-cap{font-size:.95rem}
     .opt-text{font-size:1.05rem;line-height:1.55}
     .opt-text .frac{font-size:1.05rem}
@@ -1612,35 +1612,35 @@
   .hint .frac,.lesson p .frac,.opt-text .frac,.diag-box p .frac{
     margin-top:.18em;margin-bottom:.18em}
   @media (pointer:coarse){
-    .guide{padding:.7vh 10px}
-    .guide-figure{width:min(10vh,22vw)}
-    .guide img{width:min(7.2vh,16.5vw);height:min(7.2vh,16.5vw)}
-    .bubble{padding:.9vh 14px}
+    .guide{padding:.7svh 10px}
+    .guide-figure{width:min(10svh,22vw)}
+    .guide img{width:min(7.2svh,16.5vw);height:min(7.2svh,16.5vw)}
+    .bubble{padding:.9svh 14px}
     .bubble .say{line-height:1.68}
-    .topbar{margin:.7vh 0}
-    .panel{padding:1.3vh 14px}
-    .prompt{margin:.5vh 0 0}
+    .topbar{margin:.7svh 0}
+    .panel{padding:1.3svh 14px}
+    .prompt{margin:.5svh 0 0}
     .prompt h2{line-height:1.95;padding:.2em 0 .26em}
     .prompt .step{margin-bottom:.45em}
     .diag-kind{margin-bottom:.5em}
-    .mission-stage{max-width:min(74vw,18.5vh,400px);margin-top:.4vh}
-    .mission-stage svg{max-height:18.5vh}
-    .cookie-groups .grp{padding:.55vh 6px .45vh}
-    .cookie-groups .cookie{width:min(2.3vh,5.4vw);height:min(2.3vh,5.4vw)}
-    .cakes-row .one-cake{width:min(25vw,11.5vh,160px)}
-    .options{margin-top:1.1vh}
-    .opt-frac{min-height:clamp(50px,8vh,110px)}
-    .opt-cake{width:min(23.5vw,11vh,140px)}
-    .feedback{margin-top:.9vh}
+    .mission-stage{max-width:min(74vw,18.5svh,400px);margin-top:.4svh}
+    .mission-stage svg{max-height:18.5svh}
+    .cookie-groups .grp{padding:.55svh 6px .45svh}
+    .cookie-groups .cookie{width:min(2.3svh,5.4vw);height:min(2.3svh,5.4vw)}
+    .cakes-row .one-cake{width:min(25vw,11.5svh,160px)}
+    .options{margin-top:1.1svh}
+    .opt-frac{min-height:clamp(50px,8svh,110px)}
+    .opt-cake{width:min(23.5vw,11svh,140px)}
+    .feedback{margin-top:.9svh}
     .feedback p{line-height:1.75}
   }
 
   @media (pointer:coarse){
-    .guide-figure{width:min(11.5vh,25vw)}
-    .guide-nameplate{font-size:clamp(11px,1.6vh,18px);padding:.3vh 7px;white-space:nowrap}
-    .picker-card .trait,.friend .trait{line-height:1.5;padding-top:0;padding-bottom:0;margin-top:.5vh}
-    .picker-card .tag,.friend .tag{line-height:1.3;padding-top:.35em;padding-bottom:.35em;margin-top:.6vh}
-    .picker-card{padding:.8vh 6px 1vh}
+    .guide-figure{width:min(11.5svh,25vw)}
+    .guide-nameplate{font-size:clamp(11px,1.6svh,18px);padding:.3svh 7px;white-space:nowrap}
+    .picker-card .trait,.friend .trait{line-height:1.5;padding-top:0;padding-bottom:0;margin-top:.5svh}
+    .picker-card .tag,.friend .tag{line-height:1.3;padding-top:.35em;padding-bottom:.35em;margin-top:.6svh}
+    .picker-card{padding:.8svh 6px 1svh}
   }
 
   @media (pointer:coarse){
@@ -1648,20 +1648,20 @@
     .change-friend,.mission-top .change-friend{white-space:nowrap;
       padding-top:.4em;padding-bottom:.4em;line-height:1.3}
     .cookie-groups{gap:7px}
-    .cookie-groups .grp{gap:2px;padding:.45vh 5px .35vh}
-    .cookie-groups .cookie{width:min(2.05vh,5vw);height:min(2.05vh,5vw)}
+    .cookie-groups .grp{gap:2px;padding:.45svh 5px .35svh}
+    .cookie-groups .cookie{width:min(2.05svh,5vw);height:min(2.05svh,5vw)}
     .cookie-groups .bundle-label{line-height:1.45;padding-top:.12em;padding-bottom:.12em}
-    .picker-card img,.friend img{width:min(11vh,25vw);height:min(11vh,25vw)}
-    .picker-card .face{padding:.6vh 4px .8vh}
+    .picker-card img,.friend img{width:min(11svh,25vw);height:min(11svh,25vw)}
+    .picker-card .face{padding:.6svh 4px .8svh}
   }
 
   @media (pointer:coarse){
-    .tray{gap:8px;padding:1vh 10px}
-    .bundle{width:min(31vw,14vh);padding:.7vh 6px .5vh;gap:3px}
-    .bundle .cookie{width:min(4vh,8.6vw);height:min(4vh,8.6vw)}
+    .tray{gap:8px;padding:1svh 10px}
+    .bundle{width:min(31vw,14svh);padding:.7svh 6px .5svh;gap:3px}
+    .bundle .cookie{width:min(4svh,8.6vw);height:min(4svh,8.6vw)}
     .bundle-label{line-height:1.5;padding-top:.14em;padding-bottom:.14em}
-    .picker-card img,.friend img{width:min(10.2vh,23.5vw);height:min(10.2vh,23.5vw)}
-    .picker-card{padding:.6vh 6px .8vh}
+    .picker-card img,.friend img{width:min(10.2svh,23.5vw);height:min(10.2svh,23.5vw)}
+    .picker-card{padding:.6svh 6px .8svh}
   }
 
   @media (pointer:coarse){
@@ -1670,7 +1670,7 @@
   }
 
   @media (pointer:coarse){
-    .bundle-label{white-space:nowrap;font-size:clamp(12px,1.7vh,17px)}
+    .bundle-label{white-space:nowrap;font-size:clamp(12px,1.7svh,17px)}
   }
 
   /* ---------- finger-friendly concept controls (2026-12-13) ----------
@@ -1712,6 +1712,27 @@
     .lf-val{font-size:2.4rem}
     .cut-btns .chip{flex-basis:64px; min-height:56px}
     .lab-controls .chip{flex:1 1 30%; padding:12px 8px; white-space:nowrap}
+  }
+</style>
+
+<style>
+  /* ---------- smooth phone scrolling (2026-12-14) ----------
+     The sticky guide header used backdrop-filter:blur over the
+     scrolling page, so the phone re-blurred everything passing
+     under it on every scroll frame and the header lagged behind
+     the finger. A near-opaque background looks the same and
+     costs nothing. Sizes above use svh (small viewport height)
+     instead of vh so the layout no longer rescales while the
+     browser address bar shows/hides during a scroll. On touch
+     screens the guide picture also drops its drop-shadow filter:
+     it sits inside the bobbing guide figure, so the shadow was
+     repainted every animation frame. */
+  .guide{backdrop-filter:none; -webkit-backdrop-filter:none;
+    background:color-mix(in srgb, var(--bg) 96%, transparent)}
+  @media (pointer:coarse){
+    .guide img{filter:none}
+    .guide-figure{will-change:transform}
+    .stage-node.current .node-flower,.rank-step.now .rank-ico{will-change:transform}
   }
 </style>
 </head>
@@ -1957,43 +1978,81 @@
 var VOICE_PACK = "";
 var voicePackReady = false, voicePackLoading = false;
 var voicePackWaiters = [], voiceWarmQueue = [];
+/* Load the eight packs one at a time, yielding to the browser
+   between packs. Loading all eight at once (about 27MB of script)
+   made phone scrolling stutter while the packs downloaded and
+   parsed. Each pack is fetched as plain text and the base64
+   string is lifted out of it, so the phone never has to compile
+   megabytes of JavaScript; where fetch cannot read the file
+   (for example the downloaded copy opened from disk) it falls
+   back to loading the pack as a script, exactly as before. If a
+   voice line is already waiting (the child tapped a friend), the
+   packs load back to back with no yields so the voice is not
+   delayed. */
 function ensureVoicePack(done){
   if(voicePackReady){ if(done) done(); return; }
   if(done) voicePackWaiters.push(done);
   if(voicePackLoading) return;
   voicePackLoading = true;
-  var left = 8;
-  [1,2,3,4,5,6,7,8].forEach(function(n){
+  var parts = ["", "", "", "", "", "", "", ""];
+  function finish(){
+    voicePackLoading = false;
+    if(parts.some(function(p){ return !p; })){
+      /* load failed: a later tap may retry */
+      voicePackWaiters = [];
+      return;
+    }
+    VOICE_PACK = parts.join("");
+    voicePackReady = true;
+    var warm = voiceWarmQueue; voiceWarmQueue = [];
+    if(warm.length && typeof preloadVoice === "function")
+      preloadVoice(warm);
+    var waiters = voicePackWaiters; voicePackWaiters = [];
+    waiters.forEach(function(fn){ try{ fn(); }catch(e){} });
+  }
+  function loadScript(n, cb){
     var tries = 0;
     (function load(){
       var sc = document.createElement("script");
       sc.src = "fraction-voice-" + n + ".js?v=cute3-20261213";
       sc.onerror = function(){
         if(++tries < 3){ setTimeout(load, 800 * tries); return; }
-        done();
+        cb("");
       };
-      sc.onload = done;
+      sc.onload = function(){
+        cb(typeof window["VOICE_PACK_" + n] !== "undefined"
+          ? window["VOICE_PACK_" + n] : "");
+      };
       document.head.appendChild(sc);
     })();
-    function done(){
-      if(--left > 0) return;
-      voicePackLoading = false;
-      VOICE_PACK = [1,2,3,4,5,6,7,8].map(function(n){
-        return typeof window["VOICE_PACK_" + n] !== "undefined"
-          ? window["VOICE_PACK_" + n] : "";
-      }).join("");
-      if(!VOICE_PACK){ /* load failed: a later tap may retry */
-        voicePackWaiters = [];
-        return;
-      }
-      voicePackReady = true;
-      var warm = voiceWarmQueue; voiceWarmQueue = [];
-      if(warm.length && typeof preloadVoice === "function")
-        preloadVoice(warm);
-      var waiters = voicePackWaiters; voicePackWaiters = [];
-      waiters.forEach(function(fn){ try{ fn(); }catch(e){} });
-    }
-  });
+  }
+  function loadPart(n, cb){
+    var url = "fraction-voice-" + n + ".js?v=cute3-20261213";
+    if(!window.fetch){ loadScript(n, cb); return; }
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function(text){
+      var a = text.indexOf('"'), b = text.lastIndexOf('"');
+      var pack = (a >= 0 && b > a) ? text.slice(a + 1, b) : "";
+      if(pack.length < 1000) throw new Error("short pack");
+      cb(pack);
+    }).catch(function(){ loadScript(n, cb); });
+  }
+  (function next(n){
+    if(n > 8){ finish(); return; }
+    loadPart(n, function(pack){
+      parts[n - 1] = pack;
+      if(voicePackWaiters.length || n === 8){ next(n + 1); return; }
+      /* nobody is waiting on a voice line: let scrolling and
+         taps run before fetching the next pack */
+      if(window.requestIdleCallback)
+        requestIdleCallback(function(){ next(n + 1); },
+                            { timeout: 600 });
+      else
+        setTimeout(function(){ next(n + 1); }, 40);
+    });
+  })(1);
 }
 /* start the background load after the first screen is up, and
    immediately on the first touch/key press if that comes first */
@@ -2006,6 +2065,7 @@ else
   window.addEventListener(ev, function(){ ensureVoicePack(); },
                           { once:true, passive:true });
 });
+
 var VOICE_INDEX = {"bundle-bag-5-0":[0,8204],"bundle-bag-5-1":[8204,15930],"bundle-bag-5-2":[24134,15862],"bundle-bag-5-3":[39996,16514],"bundle-bag-5-4":[56510,16584],"bundle-bag-5-5":[73094,16514],"bundle-bag-all":[89608,15851],"bundle-bag-clear":[105459,10579],"bundle-choose-10-1":[116038,26151],"bundle-choose-10-2":[142189,27395],"bundle-choose-10-5":[169584,27013],"bundle-choose-12-1":[196597,29416],"bundle-choose-12-2":[226013,27746],"bundle-choose-12-3":[253759,27786],"bundle-choose-12-4":[281545,27563],"bundle-choose-12-6":[309108,28792],"bundle-choose-6-1":[337900,27032],"bundle-choose-6-2":[364932,26832],"bundle-choose-6-3":[391764,26800],"bundle-choose-8-1":[418564,28791],"bundle-choose-8-2":[447355,27731],"bundle-choose-8-4":[475086,26858],"bundle-none":[501944,8049],"bundle-tap-10-1":[509993,16010],"bundle-tap-10-10":[526003,16481],"bundle-tap-10-2":[542484,16687],"bundle-tap-10-3":[559171,16674],"bundle-tap-10-4":[575845,16001],"bundle-tap-10-5":[591846,16753],"bundle-tap-10-6":[608599,16506],"bundle-tap-10-7":[625105,16905],"bundle-tap-10-8":[642010,16756],"bundle-tap-10-9":[658766,16563],"bundle-tap-12-1":[675329,16829],"bundle-tap-12-10":[692158,17638],"bundle-tap-12-11":[709796,18104],"bundle-tap-12-12":[727900,17287],"bundle-tap-12-2":[745187,16602],"bundle-tap-12-3":[761789,16670],"bundle-tap-12-4":[778459,16804],"bundle-tap-12-5":[795263,17497],"bundle-tap-12-6":[812760,18113],"bundle-tap-12-7":[830873,17273],"bundle-tap-12-8":[848146,17840],"bundle-tap-12-9":[865986,17571],"bundle-tap-2-1":[883557,16596],"bundle-tap-2-2":[900153,15906],"bundle-tap-3-1":[916059,15851],"bundle-tap-3-2":[931910,15667],"bundle-tap-3-3":[947577,15938],"bundle-tap-4-1":[963515,15138],"bundle-tap-4-2":[978653,15918],"bundle-tap-4-3":[994571,15755],"bundle-tap-4-4":[1010326,16093],"bundle-tap-5-1":[1026419,15791],"bundle-tap-5-2":[1042210,16657],"bundle-tap-5-3":[1058867,16724],"bundle-tap-5-4":[1075591,17104],"bundle-tap-5-5":[1092695,16370],"bundle-tap-6-1":[1109065,16474],"bundle-tap-6-2":[1125539,16620],"bundle-tap-6-3":[1142159,17177],"bundle-tap-6-4":[1159336,17383],"bundle-tap-6-5":[1176719,18348],"bundle-tap-6-6":[1195067,17409],"bundle-tap-8-1":[1212476,16451],"bundle-tap-8-2":[1228927,16256],"bundle-tap-8-3":[1245183,17395],"bundle-tap-8-4":[1262578,16578],"bundle-tap-8-5":[1279156,16771],"bundle-tap-8-6":[1295927,17756],"bundle-tap-8-7":[1313683,17035],"bundle-tap-8-8":[1330718,16600],"call-bloomi":[1347318,3790],"call-kkotbuni":[1351108,4208],"call-peony":[1355316,3623],"call-saemi":[1358939,3723],"choose-friend":[1362662,13549],"clear-all":[1376211,12566],"cookie-all":[1388777,16846],"cookie-clear":[1405623,10922],"cookie-total-10":[1416545,23950],"cookie-total-12":[1440495,24105],"cookie-total-6":[1464600,24005],"cookie-total-8":[1488605,23805],"denom-2":[1512410,29492],"denom-3":[1541902,28204],"denom-4":[1570106,28577],"denom-6":[1598683,28161],"denom-8":[1626844,28394],"denom-cut-2":[1655238,23789],"denom-cut-3":[1679027,23534],"denom-cut-4":[1702561,23651],"denom-cut-6":[1726212,23686],"denom-cut-8":[1749898,23633],"diag-intro":[1773531,7502],"diag-q-1":[1781033,10580],"diag-q-2":[1791613,10039],"diag-q-3":[1801652,10812],"diag-q-4":[1812464,10578],"diag-q-5":[1823042,10189],"diag-q-6":[1833231,11290],"diag-result-0-1":[1844521,27708],"diag-result-0-2":[1872229,27471],"diag-result-0-3":[1899700,28086],"diag-result-1-1":[1927786,28016],"diag-result-1-2":[1955802,27641],"diag-result-1-3":[1983443,27779],"diag-result-2-1":[2011222,26525],"diag-result-2-2":[2037747,26303],"diag-result-2-3":[2064050,27207],"diag-result-3-1":[2091257,26664],"diag-result-3-2":[2117921,26957],"diag-result-3-3":[2144878,27109],"diag-result-4-1":[2171987,26874],"diag-result-4-2":[2198861,25706],"diag-result-4-3":[2224567,27843],"diag-result-5-1":[2252410,27828],"diag-result-5-2":[2280238,27488],"diag-result-5-3":[2307726,27928],"diag-result-6-1":[2335654,27945],"diag-result-6-2":[2363599,25950],"diag-result-6-3":[2389549,26806],"eval-done":[2416355,13578],"eval-intro":[2429933,31174],"eval-q-1":[2461107,22689],"eval-q-10":[2483796,23647],"eval-q-2":[2507443,22975],"eval-q-3":[2530418,23017],"eval-q-4":[2553435,22879],"eval-q-5":[2576314,22778],"eval-q-6":[2599092,24724],"eval-q-7":[2623816,24494],"eval-q-8":[2648310,23057],"eval-q-9":[2671367,24023],"eval-result-0":[2695390,24416],"eval-result-1":[2719806,22850],"eval-result-10":[2742656,24002],"eval-result-2":[2766658,23780],"eval-result-3":[2790438,23732],"eval-result-4":[2814170,23877],"eval-result-5":[2838047,23927],"eval-result-6":[2861974,23832],"eval-result-7":[2885806,24281],"eval-result-8":[2910087,24408],"eval-result-9":[2934495,24346],"explain-add-8":[2958841,31243],"explain-add-mixed":[2990084,35722],"explain-amount-12":[3025806,30681],"explain-amount-20":[3056487,25066],"explain-compare-same":[3081553,23222],"explain-cookie-4-3":[3104775,40150],"explain-equal-parts":[3144925,31864],"explain-equiv-2-4-1-2":[3176789,20230],"explain-equiv-4-6-2-3":[3197019,30676],"explain-final-left":[3227695,34434],"explain-life-18":[3262129,29174],"explain-mixed":[3291303,46304],"explain-numberline-3-4":[3337607,34611],"explain-numberline-5-4":[3372218,42083],"explain-paint-4-3":[3414301,36404],"explain-ratio-20-45":[3450705,37424],"explain-ratio-6-9":[3488129,32188],"explain-read-6-5":[3520317,24629],"explain-share-2-4":[3544946,34026],"explain-share-3-5":[3578972,39964],"explain-sub-8":[3618936,40640],"explain-unit-big":[3659576,29298],"explain-unit-small":[3688874,25648],"explain-whole-size":[3714522,32010],"fill-all":[3746532,15155],"final-clear":[3761687,26405],"hello-bloomi":[3788092,21465],"hello-kkotbuni":[3809557,25784],"hello-peony":[3835341,23677],"hello-saemi":[3859018,22520],"lab-add-1-5":[3881538,26523],"lab-add-3-4":[3908061,26004],"lab-compare-same":[3934065,13796],"lab-compare-unit":[3947861,11906],"lab-nl-0":[3959767,15216],"lab-nl-1":[3974983,13451],"lab-nl-2":[3988434,13485],"lab-nl-3":[4001919,12795],"lab-nl-4":[4014714,14156],"lab-nlbig-0":[4028870,18530],"lab-nlbig-1":[4047400,12070],"lab-nlbig-2":[4059470,13120],"lab-nlbig-3":[4072590,12262],"lab-nlbig-4":[4084852,11647],"lab-nlbig-5":[4096499,19805],"lab-nlbig-6":[4116304,19312],"lab-nlbig-7":[4135616,19459],"lab-nlbig-8":[4155075,11219],"lab-ratio-12-18":[4166294,15249],"lab-ratio-8-20":[4181543,13149],"lab-same-2":[4194692,18349],"lab-same-4":[4213041,18140],"lab-same-8":[4231181,18901],"lab-share-3":[4250082,39568],"lab-share-4":[4289650,39775],"lab-share-5":[4329425,40893],"lab-sub-5-4":[4370318,24417],"lab-sub-6-2":[4394735,24902],"lab-types-0":[4419637,13528],"lab-types-1":[4433165,14431],"lab-types-2":[4447596,15237],"lab-types-3":[4462833,14975],"lab-types-4":[4477808,21553],"lab-types-5":[4499361,23710],"lab-types-6":[4523071,24626],"lab-types-7":[4547697,25020],"lab-types-8":[4572717,21604],"lab-whole-2":[4594321,25372],"lab-whole-3":[4619693,26693],"lab-whole-4":[4646386,26955],"layer-den":[4673341,29197],"layer-den-line":[4702538,13670],"layer-none":[4716208,14716],"layer-num":[4730924,30568],"layer-num-line":[4761492,13023],"listen-addsub":[4774515,28640],"listen-amount":[4803155,30823],"listen-compare":[4833978,23877],"listen-concept-1":[4857855,56915],"listen-concept-2":[4914770,47646],"listen-equal-parts":[4962416,34612],"listen-numberline":[4997028,33130],"listen-numberline-big":[5030158,29674],"listen-promise-0":[5059832,16047],"listen-same":[5075879,24279],"listen-share":[5100158,40997],"listen-types":[5141155,32395],"listen-unit":[5173550,39279],"listen-whole-size":[5212829,35718],"locked-stage":[5248547,20915],"map-master":[5269462,39802],"map-master-eval":[5309264,19665],"map-placed-done":[5328929,41958],"map-stage1":[5370887,25774],"map-stage2":[5396661,25654],"map-stage3":[5422315,27036],"mission-add-8":[5449351,27270],"mission-add-mixed":[5476621,28397],"mission-amount-12":[5505018,31480],"mission-amount-20":[5536498,31167],"mission-compare-same":[5567665,28544],"mission-cookie-10-2-1":[5596209,33695],"mission-cookie-10-2-2":[5596209,33695],"mission-cookie-10-2-3":[5596209,33695],"mission-cookie-10-2-4":[5596209,33695],"mission-cookie-10-5-1":[5629904,34534],"mission-cookie-12-3-1":[5664438,33799],"mission-cookie-12-3-2":[5664438,33799],"mission-cookie-12-3-3":[5664438,33799],"mission-cookie-12-4-1":[5698237,35235],"mission-cookie-12-4-2":[5698237,35235],"mission-cookie-12-6-1":[5733472,34164],"mission-cookie-6-2-1":[5767636,35158],"mission-cookie-6-2-2":[5767636,35158],"mission-cookie-6-3-1":[5802794,34583],"mission-cookie-8-2-1":[5837377,34972],"mission-cookie-8-2-2":[5837377,34972],"mission-cookie-8-2-3":[5837377,34972],"mission-cookie-8-4-1":[5872349,32696],"mission-equal-parts":[5905045,31137],"mission-equiv-1-2":[5936182,22919],"mission-equiv-1-3":[5936182,22919],"mission-equiv-1-4":[5936182,22919],"mission-equiv-1-6":[5936182,22919],"mission-equiv-2-3":[5936182,22919],"mission-equiv-3-4":[5936182,22919],"mission-equiv-5-6":[5936182,22919],"mission-final-left":[5959101,26205],"mission-life-18":[5985306,24787],"mission-mixed":[6010093,32588],"mission-numberline-3-4":[6042681,35686],"mission-numberline-5-4":[6078367,31446],"mission-paint-2-1":[6109813,28181],"mission-paint-3-1":[6137994,25598],"mission-paint-3-2":[6163592,28503],"mission-paint-4-1":[6192095,28757],"mission-paint-4-2":[6220852,28009],"mission-paint-4-3":[6248861,28973],"mission-paint-6-1":[6277834,28137],"mission-paint-6-2":[6305971,28623],"mission-paint-6-3":[6334594,28930],"mission-paint-6-4":[6363524,29186],"mission-paint-6-5":[6392710,28823],"mission-paint-8-1":[6421533,28719],"mission-paint-8-2":[6450252,28498],"mission-paint-8-3":[6478750,28445],"mission-paint-8-4":[6507195,28564],"mission-paint-8-5":[6535759,28317],"mission-paint-8-6":[6564076,28565],"mission-paint-8-7":[6592641,28607],"mission-ratio-10-15":[6621248,27312],"mission-ratio-12-18":[6648560,28144],"mission-ratio-14-35":[6676704,29211],"mission-ratio-15-25":[6705915,29319],"mission-ratio-16-24":[6735234,28102],"mission-ratio-18-27":[6763336,28486],"mission-ratio-2-6":[6791822,25006],"mission-ratio-20-45":[6816828,28834],"mission-ratio-24-36":[6845662,28693],"mission-ratio-3-6":[6874355,28838],"mission-ratio-4-10":[6903193,24896],"mission-ratio-6-9":[6928089,26874],"mission-ratio-8-20":[6954963,29437],"mission-ratio-9-12":[6984400,28121],"mission-read-2-1":[7012521,24006],"mission-read-3-1":[7036527,25153],"mission-read-3-2":[7036527,25153],"mission-read-4-1":[7061680,25508],"mission-read-4-2":[7061680,25508],"mission-read-4-3":[7061680,25508],"mission-read-6-1":[7087188,25227],"mission-read-6-2":[7087188,25227],"mission-read-6-3":[7087188,25227],"mission-read-6-4":[7087188,25227],"mission-read-6-5":[7087188,25227],"mission-read-8-1":[7112415,25456],"mission-read-8-2":[7112415,25456],"mission-read-8-3":[7112415,25456],"mission-read-8-4":[7112415,25456],"mission-read-8-5":[7112415,25456],"mission-read-8-6":[7112415,25456],"mission-read-8-7":[7112415,25456],"mission-share-2-4":[7137871,27966],"mission-share-3-5":[7165837,28868],"mission-sub-8":[7194705,22852],"mission-unit-big":[7217557,42921],"mission-unit-small":[7260478,24896],"mission-whole-size":[7285374,34573],"mode-cake":[7319947,12547],"note-addsub":[7332494,29616],"note-amount":[7362110,20533],"note-bundle":[7382643,29040],"note-equal-parts":[7411683,15066],"note-numberline":[7426749,14500],"note-numberline-big":[7441249,13730],"note-ratio":[7454979,15590],"note-share":[7470569,34104],"ok-add-8":[7504673,27803],"ok-add-mixed":[7532476,23198],"ok-amount-12":[7555674,22892],"ok-amount-20":[7578566,24389],"ok-compare-same":[7602955,21606],"ok-cookie-2-1":[7624561,16318],"ok-cookie-3-1":[7640879,17602],"ok-cookie-3-2":[7658481,17624],"ok-cookie-4-1":[7676105,16358],"ok-cookie-4-2":[7692463,16121],"ok-cookie-4-3":[7708584,16976],"ok-cookie-5-1":[7725560,17706],"ok-cookie-5-2":[7743266,16851],"ok-cookie-5-3":[7760117,16606],"ok-cookie-5-4":[7776723,16650],"ok-equal-parts":[7793373,29393],"ok-equiv-10-12-5-6":[7822766,17094],"ok-equiv-2-12-1-6":[7839860,19642],"ok-equiv-2-4-1-2":[7859502,16894],"ok-equiv-2-6-1-3":[7876396,17620],"ok-equiv-2-8-1-4":[7894016,17639],"ok-equiv-3-12-1-4":[7911655,17557],"ok-equiv-3-6-1-2":[7929212,17578],"ok-equiv-3-9-1-3":[7946790,16953],"ok-equiv-4-6-2-3":[7963743,17325],"ok-equiv-6-8-3-4":[7981068,17141],"ok-equiv-6-9-2-3":[7998209,17013],"ok-equiv-9-12-3-4":[8015222,17276],"ok-final-left":[8032498,30196],"ok-life-18":[8062694,24228],"ok-mixed":[8086922,22837],"ok-numberline-3-4":[8109759,22599],"ok-numberline-5-4":[8132358,22766],"ok-ratio-10-15":[8155124,12506],"ok-ratio-12-18":[4166294,15249],"ok-ratio-14-35":[8167630,15275],"ok-ratio-15-25":[8182905,14639],"ok-ratio-16-24":[8197544,15549],"ok-ratio-18-27":[8213093,14027],"ok-ratio-2-6":[8227120,14111],"ok-ratio-20-45":[8241231,13936],"ok-ratio-24-36":[8255167,14728],"ok-ratio-3-6":[8269895,13959],"ok-ratio-4-10":[8283854,14413],"ok-ratio-6-9":[8298267,13497],"ok-ratio-8-20":[4181543,13149],"ok-ratio-9-12":[8311764,13422],"ok-read-2-1":[8325186,17356],"ok-read-3-1":[8342542,17296],"ok-read-3-2":[8359838,17919],"ok-read-4-1":[8377757,16120],"ok-read-4-2":[8393877,16753],"ok-read-4-3":[8410630,16845],"ok-read-6-1":[8427475,18244],"ok-read-6-2":[8445719,17488],"ok-read-6-3":[8463207,18484],"ok-read-6-4":[8481691,18522],"ok-read-6-5":[8500213,18698],"ok-read-8-1":[8518911,17387],"ok-read-8-2":[8536298,16784],"ok-read-8-3":[8553082,17861],"ok-read-8-4":[8570943,17218],"ok-read-8-5":[8588161,17218],"ok-read-8-6":[8605379,18430],"ok-read-8-7":[8623809,18765],"ok-share-2-4":[8642574,28072],"ok-share-3-5":[8670646,27290],"ok-sub-8":[8697936,26731],"ok-unit-big":[8724667,25894],"ok-unit-small":[8750561,28436],"ok-whole-size":[8778997,26989],"paint-few":[8805986,21346],"paint-many":[8827332,20706],"paint-ok-2-1":[8848038,7319],"paint-ok-3-1":[8855357,7329],"paint-ok-3-2":[8862686,7665],"paint-ok-4-1":[8870351,7645],"paint-ok-4-2":[8877996,8353],"paint-ok-4-3":[8886349,7293],"paint-ok-6-1":[8893642,7148],"paint-ok-6-2":[8900790,7156],"paint-ok-6-3":[8907946,6919],"paint-ok-6-4":[8914865,7133],"paint-ok-6-5":[8921998,8105],"paint-ok-8-1":[8930103,7233],"paint-ok-8-2":[8937336,6736],"paint-ok-8-3":[8944072,6883],"paint-ok-8-4":[8950955,7747],"paint-ok-8-5":[8958702,7017],"paint-ok-8-6":[8965719,7892],"paint-ok-8-7":[8973611,7334],"paint-wrong-0":[8980945,21028],"paint-wrong-1":[9001973,24345],"paint-wrong-2":[9026318,22301],"paint-wrong-4":[9048619,20482],"practice-cake-choose":[9069101,16673],"practice-cake-done":[9085774,17758],"practice-cake-need":[9103532,26744],"practice-cake-start":[9130276,21452],"practice-cookie-choose":[9151728,17842],"practice-cookie-done":[9169570,22602],"practice-cookie-need":[9192172,27646],"practice-cookie-start":[9219818,20547],"practice-ratio-start":[9240365,20608],"practice-wrong-bundle-count":[9260973,21422],"practice-wrong-cookie-count":[9282395,20342],"practice-wrong-count":[9302737,19583],"practice-wrong-swap":[9322320,25715],"practice-wrong-unpainted":[9348035,17735],"practice-wrong-unpicked":[9365770,17918],"praise-0":[9383688,12448],"praise-1":[9396136,12655],"praise-2":[9408791,12869],"praise-3":[9421660,14070],"ratio-12-18":[9435730,23911],"ratio-15-25":[9459641,24070],"ratio-20-45":[9483711,23512],"ratio-8-20":[9507223,22925],"ratio-9-12":[9530148,20920],"report-intro":[9551068,40855],"review-intro":[9591923,16913],"slice-2-1":[9608836,5081],"slice-2-2":[9613917,4486],"slice-3-1":[9618403,4837],"slice-3-2":[9623240,5136],"slice-3-3":[9628376,5321],"slice-4-1":[9633697,5110],"slice-4-2":[9638807,6086],"slice-4-3":[9644893,5302],"slice-4-4":[9650195,5480],"slice-6-1":[9655675,6176],"slice-6-2":[9661851,6176],"slice-6-3":[9668027,4758],"slice-6-4":[9672785,5566],"slice-6-5":[9678351,5252],"slice-6-6":[9683603,6012],"slice-8-1":[9689615,4735],"slice-8-2":[9694350,5543],"slice-8-3":[9699893,5340],"slice-8-4":[9705233,5152],"slice-8-5":[9710385,4632],"slice-8-6":[9715017,5242],"slice-8-7":[9720259,5429],"slice-8-8":[9725688,5390],"slice-none":[9731078,6834],"stage1-clear":[9737912,26379],"stage1-goal":[9764291,13858],"stage2-clear":[9778149,29214],"stage2-goal":[9807363,16498],"stage3-goal":[9823861,20430],"unit-one":[9844291,9587],"var-add-1-2-4-explain":[9853878,32114],"var-add-1-2-4-hint":[9885992,18257],"var-add-1-2-4-ok":[9904249,28544],"var-add-1-2-4-say":[9932793,26719],"var-add-1-2-4-wrong1":[9959512,21843],"var-add-1-2-4-wrong2":[9981355,20851],"var-add-1-3-6-explain":[10002206,31283],"var-add-1-3-6-hint":[9885992,18257],"var-add-1-3-6-ok":[10033489,27702],"var-add-1-3-6-say":[10061191,27093],"var-add-1-3-6-wrong1":[10088284,21692],"var-add-1-3-6-wrong2":[10109976,20863],"var-add-2-2-5-explain":[10130839,34554],"var-add-2-2-5-hint":[9885992,18257],"var-add-2-2-5-ok":[10165393,27601],"var-add-2-2-5-say":[10192994,27493],"var-add-2-2-5-wrong1":[10220487,21622],"var-add-2-2-5-wrong2":[10242109,21016],"var-add-2-3-8-explain":[2958841,31243],"var-add-2-3-8-hint":[9885992,18257],"var-add-2-3-8-ok":[7504673,27803],"var-add-2-3-8-say":[5449351,27270],"var-add-2-3-8-wrong1":[10263125,21081],"var-add-2-3-8-wrong2":[10284206,20891],"var-add-3-2-8-explain":[10305097,34077],"var-add-3-2-8-hint":[9885992,18257],"var-add-3-2-8-ok":[10339174,27892],"var-add-3-2-8-say":[10367066,27175],"var-add-3-2-8-wrong1":[10263125,21081],"var-add-3-2-8-wrong2":[10394241,21072],"var-add-mixed-2-2-3-explain":[10415313,33766],"var-add-mixed-2-2-3-hint":[10449079,20298],"var-add-mixed-2-2-3-ok":[10469377,24072],"var-add-mixed-2-2-3-say":[10493449,28036],"var-add-mixed-2-2-3-wrong1":[10521485,21134],"var-add-mixed-2-2-3-wrong2":[10542619,25997],"var-add-mixed-3-2-4-explain":[2990084,35722],"var-add-mixed-3-2-4-hint":[10568616,20178],"var-add-mixed-3-2-4-ok":[7532476,23198],"var-add-mixed-3-2-4-say":[5476621,28397],"var-add-mixed-3-2-4-wrong1":[9959512,21843],"var-add-mixed-3-2-4-wrong2":[10588794,26014],"var-add-mixed-3-4-5-explain":[10614808,34958],"var-add-mixed-3-4-5-hint":[10649766,19643],"var-add-mixed-3-4-5-ok":[10669409,23337],"var-add-mixed-3-4-5-say":[10692746,28334],"var-add-mixed-3-4-5-wrong1":[10220487,21622],"var-add-mixed-3-4-5-wrong2":[10721080,25845],"var-add-mixed-5-2-6-explain":[10746925,36303],"var-add-mixed-5-2-6-hint":[10783228,20523],"var-add-mixed-5-2-6-ok":[10803751,24615],"var-add-mixed-5-2-6-say":[10828366,28686],"var-add-mixed-5-2-6-wrong1":[10088284,21692],"var-add-mixed-5-2-6-wrong2":[10857052,26897],"var-amount-10-5-3-explain":[10883949,30064],"var-amount-10-5-3-hint":[10914013,21910],"var-amount-10-5-3-ok":[10935923,22650],"var-amount-10-5-3-say":[10958573,31020],"var-amount-10-5-3-wrong0":[10989593,20353],"var-amount-10-5-3-wrong2":[11009946,23599],"var-amount-12-3-2-explain":[3025806,30681],"var-amount-12-3-2-hint":[11033545,21093],"var-amount-12-3-2-ok":[7555674,22892],"var-amount-12-3-2-say":[5505018,31480],"var-amount-12-3-2-wrong0":[11054638,20663],"var-amount-12-3-2-wrong2":[11075301,21894],"var-amount-15-5-2-explain":[11097195,31765],"var-amount-15-5-2-hint":[11128960,22015],"var-amount-15-5-2-ok":[11150975,25055],"var-amount-15-5-2-say":[11176030,34287],"var-amount-15-5-2-wrong0":[11210317,20240],"var-amount-15-5-2-wrong2":[11230557,21846],"var-amount-16-4-3-explain":[11252403,31734],"var-amount-16-4-3-hint":[11284137,21078],"var-amount-16-4-3-ok":[11305215,25421],"var-amount-16-4-3-say":[11330636,34497],"var-amount-16-4-3-wrong0":[11365133,20250],"var-amount-16-4-3-wrong2":[11385383,22203],"var-amount-18-3-2-explain":[11407586,30858],"var-amount-18-3-2-hint":[11438444,22915],"var-amount-18-3-2-ok":[11461359,25946],"var-amount-18-3-2-say":[11487305,34643],"var-amount-18-3-2-wrong0":[11521948,20403],"var-amount-18-3-2-wrong2":[11542351,23849],"var-amount-20-5-3-explain":[11566200,33731],"var-amount-20-5-3-hint":[11599931,21256],"var-amount-20-5-3-ok":[7578566,24389],"var-amount-20-5-3-say":[11621187,31034],"var-amount-20-5-3-wrong0":[11652221,20315],"var-amount-20-5-3-wrong2":[11672536,23837],"var-compare-same-1-3-4-explain":[11696373,23779],"var-compare-same-1-3-4-hint":[11720152,21748],"var-compare-same-1-3-4-ok":[11741900,22486],"var-compare-same-1-3-4-say":[11764386,28717],"var-compare-same-1-3-4-wrong0":[11793103,28042],"var-compare-same-2-4-6-explain":[11821145,23223],"var-compare-same-2-4-6-hint":[11844368,23636],"var-compare-same-2-4-6-ok":[11868004,21508],"var-compare-same-2-4-6-say":[11889512,30881],"var-compare-same-2-4-6-wrong0":[11920393,27908],"var-compare-same-2-5-6-explain":[11948301,24044],"var-compare-same-2-5-6-hint":[11844368,23636],"var-compare-same-2-5-6-ok":[11972345,21454],"var-compare-same-2-5-6-say":[11993799,30538],"var-compare-same-2-5-6-wrong0":[12024337,29189],"var-compare-same-3-5-8-explain":[3081553,23222],"var-compare-same-3-5-8-hint":[12053526,23939],"var-compare-same-3-5-8-ok":[7602955,21606],"var-compare-same-3-5-8-say":[5567665,28544],"var-compare-same-3-5-8-wrong0":[12077465,29162],"var-cookie-10-2-3-explain":[12106627,40297],"var-cookie-10-2-3-hint":[12146924,23696],"var-cookie-10-2-3-ok":[12170620,17003],"var-cookie-10-2-3-say":[5596209,33695],"var-cookie-10-2-3-wrong0":[12187623,20970],"var-cookie-10-2-3-wrong2":[12208593,21530],"var-cookie-12-3-3-explain":[3104775,40150],"var-cookie-12-3-3-hint":[12146924,23696],"var-cookie-12-3-3-ok":[7708584,16976],"var-cookie-12-3-3-say":[5664438,33799],"var-cookie-12-3-3-wrong0":[12230123,19642],"var-cookie-12-3-3-wrong2":[12249765,24619],"var-cookie-12-4-2-explain":[12274384,40602],"var-cookie-12-4-2-hint":[12146924,23696],"var-cookie-12-4-2-ok":[12314986,16848],"var-cookie-12-4-2-say":[5698237,35235],"var-cookie-12-4-2-wrong0":[12331834,20148],"var-cookie-12-4-2-wrong2":[12351982,24332],"var-cookie-6-2-2-explain":[12376314,39787],"var-cookie-6-2-2-hint":[12146924,23696],"var-cookie-6-2-2-ok":[12314986,16848],"var-cookie-6-2-2-say":[5767636,35158],"var-cookie-6-2-2-wrong0":[12331834,20148],"var-cookie-6-2-2-wrong2":[12416101,25555],"var-cookie-8-2-1-explain":[12441656,37468],"var-cookie-8-2-1-hint":[12146924,23696],"var-cookie-8-2-1-ok":[12479124,17408],"var-cookie-8-2-1-say":[5837377,34972],"var-cookie-8-2-1-wrong0":[12496532,19580],"var-cookie-8-2-1-wrong2":[12516112,23435],"var-equal-parts-3-explain":[3144925,31864],"var-equal-parts-3-hint":[12539547,23726],"var-equal-parts-3-ok":[12563273,29039],"var-equal-parts-3-say":[5905045,31137],"var-equal-parts-3-wrong1":[12592312,29857],"var-equal-parts-3-wrong2":[12622169,28489],"var-equal-parts-3b-explain":[3144925,31864],"var-equal-parts-3b-hint":[12539547,23726],"var-equal-parts-3b-ok":[12563273,29039],"var-equal-parts-3b-say":[5905045,31137],"var-equal-parts-3b-wrong1":[12592312,29857],"var-equal-parts-3b-wrong2":[12622169,28489],"var-equal-parts-4-explain":[3144925,31864],"var-equal-parts-4-hint":[12539547,23726],"var-equal-parts-4-ok":[7793373,29393],"var-equal-parts-4-say":[5905045,31137],"var-equal-parts-4-wrong1":[12592312,29857],"var-equal-parts-4-wrong2":[12622169,28489],"var-equal-parts-4b-explain":[3144925,31864],"var-equal-parts-4b-hint":[12539547,23726],"var-equal-parts-4b-ok":[7793373,29393],"var-equal-parts-4b-say":[5905045,31137],"var-equal-parts-4b-wrong1":[12592312,29857],"var-equal-parts-4b-wrong2":[12622169,28489],"var-equal-parts-6-explain":[3144925,31864],"var-equal-parts-6-hint":[12539547,23726],"var-equal-parts-6-ok":[12650658,29052],"var-equal-parts-6-say":[5905045,31137],"var-equal-parts-6-wrong1":[12592312,29857],"var-equal-parts-6-wrong2":[12622169,28489],"var-equiv-1-2-explain":[12679710,31180],"var-equiv-1-2-hint":[12710890,23905],"var-equiv-1-2-ok":[7859502,16894],"var-equiv-1-2-say":[5936182,22919],"var-equiv-1-2-wrong1":[12734795,20454],"var-equiv-1-2-wrong2":[12755249,20117],"var-equiv-1-3-explain":[12775366,30513],"var-equiv-1-3-hint":[12710890,23905],"var-equiv-1-3-ok":[7876396,17620],"var-equiv-1-3-say":[5936182,22919],"var-equiv-1-3-wrong1":[12805879,19657],"var-equiv-1-3-wrong2":[12825536,20044],"var-equiv-1-4-explain":[12845580,31940],"var-equiv-1-4-hint":[12710890,23905],"var-equiv-1-4-ok":[7894016,17639],"var-equiv-1-4-say":[5936182,22919],"var-equiv-1-4-wrong1":[12877520,22231],"var-equiv-1-4-wrong2":[12899751,19859],"var-equiv-2-3-explain":[3197019,30676],"var-equiv-2-3-hint":[12710890,23905],"var-equiv-2-3-ok":[7963743,17325],"var-equiv-2-3-say":[5936182,22919],"var-equiv-2-3-wrong1":[12919610,22078],"var-equiv-2-3-wrong2":[12941688,20558],"var-equiv-3-4-explain":[12962246,30873],"var-equiv-3-4-hint":[12710890,23905],"var-equiv-3-4-ok":[7981068,17141],"var-equiv-3-4-say":[5936182,22919],"var-equiv-3-4-wrong1":[12993119,20295],"var-equiv-3-4-wrong2":[13013414,21014],"var-final-left-10-5-2-explain":[13034428,32250],"var-final-left-10-5-2-hint":[13066678,23572],"var-final-left-10-5-2-ok":[13090250,22269],"var-final-left-10-5-2-say":[13112519,21907],"var-final-left-10-5-2-wrong1":[13134426,14450],"var-final-left-10-5-2-wrong2":[13148876,28508],"var-final-left-12-3-2-explain":[3227695,34434],"var-final-left-12-3-2-hint":[13177384,24427],"var-final-left-12-3-2-ok":[13201811,22460],"var-final-left-12-3-2-say":[13224271,22058],"var-final-left-12-3-2-wrong1":[13246329,14403],"var-final-left-12-3-2-wrong2":[13260732,28101],"var-final-left-16-4-3-explain":[13288833,34756],"var-final-left-16-4-3-hint":[13323589,24713],"var-final-left-16-4-3-ok":[13348302,24402],"var-final-left-16-4-3-say":[13372704,23235],"var-final-left-16-4-3-wrong1":[13395939,15128],"var-final-left-16-4-3-wrong2":[13411067,28415],"var-final-left-18-3-2-explain":[13439482,33790],"var-final-left-18-3-2-hint":[13473272,24273],"var-final-left-18-3-2-ok":[13497545,24166],"var-final-left-18-3-2-say":[13521711,21713],"var-final-left-18-3-2-wrong1":[13395939,15128],"var-final-left-18-3-2-wrong2":[13543424,28304],"var-final-left-20-5-3-explain":[13571728,31852],"var-final-left-20-5-3-hint":[13603580,26309],"var-final-left-20-5-3-ok":[13629889,21866],"var-final-left-20-5-3-say":[13651755,21739],"var-final-left-20-5-3-wrong1":[13395939,15128],"var-final-left-20-5-3-wrong2":[13673494,26781],"var-life-12-4-1-explain":[13700275,27251],"var-life-12-4-1-hint":[13727526,22200],"var-life-12-4-1-ok":[13749726,22297],"var-life-12-4-1-say":[13772023,24974],"var-life-12-4-1-wrong1":[13796997,23650],"var-life-12-4-1-wrong2":[13820647,24896],"var-life-15-5-1-explain":[13845543,26081],"var-life-15-5-1-hint":[13871624,22200],"var-life-15-5-1-ok":[13893824,23692],"var-life-15-5-1-say":[13917516,25058],"var-life-15-5-1-wrong1":[13942574,18521],"var-life-15-5-1-wrong2":[13961095,25170],"var-life-16-4-3-explain":[13986265,29043],"var-life-16-4-3-hint":[14015308,22208],"var-life-16-4-3-ok":[11305215,25421],"var-life-16-4-3-say":[14037516,24728],"var-life-16-4-3-wrong1":[14062244,23423],"var-life-16-4-3-wrong2":[14085667,23796],"var-life-18-3-1-explain":[3262129,29174],"var-life-18-3-1-hint":[14109463,22460],"var-life-18-3-1-ok":[8062694,24228],"var-life-18-3-1-say":[5985306,24787],"var-life-18-3-1-wrong1":[14131923,24402],"var-life-18-3-1-wrong2":[14156325,25465],"var-life-20-5-2-explain":[14181790,26484],"var-life-20-5-2-hint":[14208274,22223],"var-life-20-5-2-ok":[14230497,22650],"var-life-20-5-2-say":[14253147,24693],"var-life-20-5-2-wrong1":[14277840,23265],"var-life-20-5-2-wrong2":[14301105,25461],"var-mixed-4-3-explain":[14326566,46155],"var-mixed-4-3-hint":[14372721,17949],"var-mixed-4-3-ok":[14390670,23582],"var-mixed-4-3-say":[14414252,31580],"var-mixed-4-3-wrong1":[14445832,17610],"var-mixed-4-3-wrong2":[14463442,25509],"var-mixed-5-4-explain":[3291303,46304],"var-mixed-5-4-hint":[14372721,17949],"var-mixed-5-4-ok":[8086922,22837],"var-mixed-5-4-say":[6010093,32588],"var-mixed-5-4-wrong1":[14445832,17610],"var-mixed-5-4-wrong2":[14488951,24313],"var-mixed-7-6-explain":[14513264,41484],"var-mixed-7-6-hint":[14372721,17949],"var-mixed-7-6-ok":[14554748,22714],"var-mixed-7-6-say":[14577462,34943],"var-mixed-7-6-wrong1":[14445832,17610],"var-mixed-7-6-wrong2":[14612405,25258],"var-mixed-8-6-explain":[14637663,41757],"var-mixed-8-6-hint":[14372721,17949],"var-mixed-8-6-ok":[14679420,23132],"var-mixed-8-6-say":[14702552,31860],"var-mixed-8-6-wrong1":[14734412,18299],"var-mixed-8-6-wrong2":[14612405,25258],"var-numberline-2-3-explain":[14752711,34177],"var-numberline-2-3-hint":[14786888,19907],"var-numberline-2-3-ok":[14806795,15810],"var-numberline-2-3-say":[14822605,34440],"var-numberline-2-3-wrong0":[14857045,18595],"var-numberline-2-3-wrong2":[14875640,23032],"var-numberline-3-4-explain":[3337607,34611],"var-numberline-3-4-hint":[14898672,19718],"var-numberline-3-4-ok":[14918390,15884],"var-numberline-3-4-say":[6042681,35686],"var-numberline-3-4-wrong0":[14934274,18523],"var-numberline-3-4-wrong1":[14952797,17851],"var-numberline-3-4-wrong3":[14970648,23073],"var-numberline-3-5-explain":[14993721,34197],"var-numberline-3-5-hint":[15027918,19599],"var-numberline-3-5-ok":[15047517,16156],"var-numberline-3-5-say":[15063673,34787],"var-numberline-3-5-wrong0":[15098460,17857],"var-numberline-3-5-wrong1":[15116317,19012],"var-numberline-3-5-wrong3":[15135329,19100],"var-numberline-3-5-wrong4":[15154429,22679],"var-numberline-4-6-explain":[15177108,36977],"var-numberline-4-6-hint":[15214085,19994],"var-numberline-4-6-ok":[15234079,16219],"var-numberline-4-6-say":[15250298,37526],"var-numberline-4-6-wrong0":[15287824,17116],"var-numberline-4-6-wrong1":[15304940,18555],"var-numberline-4-6-wrong2":[15323495,20283],"var-numberline-4-6-wrong4":[15343778,18620],"var-numberline-4-6-wrong5":[15362398,24441],"var-numberline-5-6-explain":[15386839,34896],"var-numberline-5-6-hint":[15421735,19751],"var-numberline-5-6-ok":[15441486,16261],"var-numberline-5-6-say":[15457747,36341],"var-numberline-5-6-wrong0":[15494088,17896],"var-numberline-5-6-wrong1":[15511984,18584],"var-numberline-5-6-wrong2":[15530568,20346],"var-numberline-5-6-wrong3":[15550914,20017],"var-numberline-5-6-wrong5":[15570931,23690],"var-numberline-big-4-3-explain":[15594621,33472],"var-numberline-big-4-3-hint":[15628093,14159],"var-numberline-big-4-3-ok":[15642252,24107],"var-numberline-big-4-3-say":[15666359,31190],"var-numberline-big-4-3-wrong0":[15697549,18020],"var-numberline-big-4-3-wrong1":[15715569,16627],"var-numberline-big-4-3-wrong3":[15732196,18992],"var-numberline-big-5-3-explain":[15751188,35197],"var-numberline-big-5-3-hint":[15628093,14159],"var-numberline-big-5-3-ok":[15786385,23843],"var-numberline-big-5-3-say":[15810228,33506],"var-numberline-big-5-3-wrong0":[15843734,18240],"var-numberline-big-5-3-wrong1":[15861974,16609],"var-numberline-big-5-3-wrong2":[15878583,17401],"var-numberline-big-5-4-explain":[15895984,33952],"var-numberline-big-5-4-hint":[15929936,14048],"var-numberline-big-5-4-ok":[15943984,22659],"var-numberline-big-5-4-say":[6078367,31446],"var-numberline-big-5-4-wrong0":[15966643,20427],"var-numberline-big-5-4-wrong1":[15987070,17827],"var-numberline-big-5-4-wrong3":[16004897,19272],"var-numberline-big-6-4-explain":[16024169,34820],"var-numberline-big-6-4-hint":[15929936,14048],"var-numberline-big-6-4-ok":[16058989,24307],"var-numberline-big-6-4-say":[16083296,33571],"var-numberline-big-6-4-wrong0":[16116867,21394],"var-numberline-big-6-4-wrong1":[16138261,18261],"var-numberline-big-6-4-wrong2":[16156522,18763],"var-numberline-big-6-4-wrong4":[16175285,20110],"var-numberline-big-7-4-explain":[16195395,33180],"var-numberline-big-7-4-hint":[15929936,14048],"var-numberline-big-7-4-ok":[16228575,24317],"var-numberline-big-7-4-say":[16252892,32134],"var-numberline-big-7-4-wrong0":[16285026,19051],"var-numberline-big-7-4-wrong1":[16304077,18076],"var-numberline-big-7-4-wrong2":[16322153,20327],"var-paint-3-2-explain":[16342480,36714],"var-paint-3-2-hint":[16379194,19781],"var-paint-3-2-ok":[8862686,7665],"var-paint-3-2-paintwrong-0":[16398975,22351],"var-paint-3-2-paintwrong-1":[16421326,20942],"var-paint-3-2-paintwrong-3":[16442268,20299],"var-paint-3-2-say":[6163592,28503],"var-paint-4-3-explain":[3414301,36404],"var-paint-4-3-hint":[16379194,19781],"var-paint-4-3-ok":[8886349,7293],"var-paint-4-3-paintwrong-0":[8980945,21028],"var-paint-4-3-paintwrong-1":[9001973,24345],"var-paint-4-3-paintwrong-2":[9026318,22301],"var-paint-4-3-paintwrong-4":[9048619,20482],"var-paint-4-3-say":[6248861,28973],"var-paint-6-5-explain":[16462567,36721],"var-paint-6-5-hint":[16379194,19781],"var-paint-6-5-ok":[8921998,8105],"var-paint-6-5-paintwrong-0":[16499288,24058],"var-paint-6-5-paintwrong-1":[16523346,22126],"var-paint-6-5-paintwrong-2":[16545472,22216],"var-paint-6-5-paintwrong-3":[16567688,22907],"var-paint-6-5-paintwrong-4":[16590595,21919],"var-paint-6-5-paintwrong-6":[16612514,20824],"var-paint-6-5-say":[6392710,28823],"var-paint-8-3-explain":[16633338,36482],"var-paint-8-3-hint":[16379194,19781],"var-paint-8-3-ok":[8944072,6883],"var-paint-8-3-paintwrong-0":[16669820,22121],"var-paint-8-3-paintwrong-1":[16691941,22343],"var-paint-8-3-paintwrong-2":[16714284,24081],"var-paint-8-3-paintwrong-4":[16738365,20516],"var-paint-8-3-paintwrong-5":[16758881,20542],"var-paint-8-3-paintwrong-6":[16779423,24910],"var-paint-8-3-paintwrong-7":[16804333,21261],"var-paint-8-3-paintwrong-8":[16825594,24149],"var-paint-8-3-say":[6478750,28445],"var-paint-8-5-explain":[16849743,36920],"var-paint-8-5-hint":[16379194,19781],"var-paint-8-5-ok":[8958702,7017],"var-paint-8-5-paintwrong-0":[16886663,24137],"var-paint-8-5-paintwrong-1":[16910800,20535],"var-paint-8-5-paintwrong-2":[16931335,21078],"var-paint-8-5-paintwrong-3":[16952413,23713],"var-paint-8-5-paintwrong-4":[16976126,23403],"var-paint-8-5-paintwrong-6":[16999529,23671],"var-paint-8-5-paintwrong-7":[17023200,20452],"var-paint-8-5-paintwrong-8":[17043652,20995],"var-paint-8-5-say":[6535759,28317],"var-ratio-12-18-explain":[17064647,32134],"var-ratio-12-18-hint":[17096781,29447],"var-ratio-12-18-ok":[4166294,15249],"var-ratio-12-18-say":[6648560,28144],"var-ratio-12-18-wrong1":[17126228,20439],"var-ratio-12-18-wrong2":[17146667,21462],"var-ratio-14-35-explain":[17168129,39350],"var-ratio-14-35-hint":[17207479,32570],"var-ratio-14-35-ok":[8167630,15275],"var-ratio-14-35-say":[6676704,29211],"var-ratio-14-35-wrong1":[17240049,20330],"var-ratio-14-35-wrong2":[17146667,21462],"var-ratio-20-45-explain":[3450705,37424],"var-ratio-20-45-hint":[17260379,29029],"var-ratio-20-45-ok":[8241231,13936],"var-ratio-20-45-say":[6816828,28834],"var-ratio-20-45-wrong1":[17289408,20565],"var-ratio-20-45-wrong2":[17146667,21462],"var-ratio-6-9-explain":[3488129,32188],"var-ratio-6-9-hint":[17309973,27521],"var-ratio-6-9-ok":[8298267,13497],"var-ratio-6-9-say":[6928089,26874],"var-ratio-6-9-wrong1":[17337494,20334],"var-ratio-6-9-wrong2":[17146667,21462],"var-ratio-8-20-explain":[17357828,32125],"var-ratio-8-20-hint":[17389953,28247],"var-ratio-8-20-ok":[4181543,13149],"var-ratio-8-20-say":[6954963,29437],"var-ratio-8-20-wrong1":[17418200,19900],"var-ratio-8-20-wrong2":[17146667,21462],"var-ratio-9-12-explain":[17438100,31968],"var-ratio-9-12-hint":[17470068,28703],"var-ratio-9-12-ok":[8311764,13422],"var-ratio-9-12-say":[6984400,28121],"var-ratio-9-12-wrong1":[17498771,19924],"var-ratio-9-12-wrong2":[17146667,21462],"var-read-3-2-explain":[17518695,18304],"var-read-3-2-hint":[17536999,24215],"var-read-3-2-ok":[8359838,17919],"var-read-3-2-say":[7036527,25153],"var-read-3-2-wrong0":[17561214,17575],"var-read-3-2-wrong2":[17578789,26646],"var-read-4-3-explain":[17605435,17158],"var-read-4-3-hint":[17536999,24215],"var-read-4-3-ok":[8410630,16845],"var-read-4-3-say":[7061680,25508],"var-read-4-3-wrong0":[17561214,17575],"var-read-4-3-wrong2":[17622593,27039],"var-read-6-4-explain":[17649632,17768],"var-read-6-4-hint":[17536999,24215],"var-read-6-4-ok":[8481691,18522],"var-read-6-4-say":[7087188,25227],"var-read-6-4-wrong0":[17561214,17575],"var-read-6-4-wrong2":[17667400,27355],"var-read-6-5-explain":[17694755,17756],"var-read-6-5-hint":[17536999,24215],"var-read-6-5-ok":[8500213,18698],"var-read-6-5-say":[7087188,25227],"var-read-6-5-wrong0":[17561214,17575],"var-read-6-5-wrong2":[17712511,28381],"var-read-8-5-explain":[17740892,18024],"var-read-8-5-hint":[17536999,24215],"var-read-8-5-ok":[8588161,17218],"var-read-8-5-say":[7112415,25456],"var-read-8-5-wrong0":[17561214,17575],"var-read-8-5-wrong2":[17758916,28956],"var-share-2-3-explain":[17787872,36412],"var-share-2-3-hint":[17824284,25277],"var-share-2-3-ok":[17849561,27872],"var-share-2-3-say":[17877433,28214],"var-share-2-3-wrong1":[17905647,21069],"var-share-2-3-wrong2":[17926716,25115],"var-share-2-4-explain":[3544946,34026],"var-share-2-4-hint":[17951831,25032],"var-share-2-4-ok":[8642574,28072],"var-share-2-4-say":[7137871,27966],"var-share-2-4-wrong1":[17976863,22768],"var-share-2-4-wrong2":[17999631,25449],"var-share-2-5-explain":[18025080,39385],"var-share-2-5-hint":[18064465,24950],"var-share-2-5-ok":[18089415,28921],"var-share-2-5-say":[18118336,26245],"var-share-2-5-wrong1":[18144581,22799],"var-share-2-5-wrong2":[18167380,25688],"var-share-3-4-explain":[18193068,35920],"var-share-3-4-hint":[18228988,25321],"var-share-3-4-ok":[18254309,29762],"var-share-3-4-say":[18284071,26238],"var-share-3-4-wrong1":[18310309,23919],"var-share-3-4-wrong2":[18334228,25455],"var-share-3-5-explain":[3578972,39964],"var-share-3-5-hint":[18359683,25313],"var-share-3-5-ok":[8670646,27290],"var-share-3-5-say":[7165837,28868],"var-share-3-5-wrong1":[18384996,22714],"var-share-3-5-wrong2":[18407710,25433],"var-share-4-5-explain":[18433143,40099],"var-share-4-5-hint":[18473242,24820],"var-share-4-5-ok":[18498062,27274],"var-share-4-5-say":[18525336,28430],"var-share-4-5-wrong1":[18553766,23072],"var-share-4-5-wrong2":[18576838,26071],"var-sub-4-1-5-explain":[18602909,32913],"var-sub-4-1-5-hint":[18635822,17166],"var-sub-4-1-5-ok":[18652988,16906],"var-sub-4-1-5-say":[18669894,24453],"var-sub-4-1-5-wrong1":[18694347,21719],"var-sub-4-1-5-wrong2":[18716066,16046],"var-sub-5-2-6-explain":[18732112,32270],"var-sub-5-2-6-hint":[18764382,17352],"var-sub-5-2-6-ok":[18781734,16714],"var-sub-5-2-6-say":[18798448,23633],"var-sub-5-2-6-wrong1":[18822081,21241],"var-sub-5-2-6-wrong2":[18843322,16511],"var-sub-6-2-8-explain":[18859833,31393],"var-sub-6-2-8-hint":[18891226,17588],"var-sub-6-2-8-ok":[18908814,16649],"var-sub-6-2-8-say":[18925463,22670],"var-sub-6-2-8-wrong1":[18948133,21234],"var-sub-6-2-8-wrong2":[18969367,16319],"var-sub-7-3-8-explain":[18985686,31966],"var-sub-7-3-8-hint":[19017652,17315],"var-sub-7-3-8-ok":[19034967,15827],"var-sub-7-3-8-say":[7194705,22852],"var-sub-7-3-8-wrong1":[18948133,21234],"var-sub-7-3-8-wrong2":[19050794,16601],"var-unit-big-2-3-6-explain":[19067395,20410],"var-unit-big-2-3-6-hint":[19087805,22373],"var-unit-big-2-3-6-ok":[8724667,25894],"var-unit-big-2-3-6-say":[19110178,44752],"var-unit-big-2-3-6-wrong1":[19154930,25769],"var-unit-big-2-3-6-wrong2":[19180699,27021],"var-unit-big-2-4-8-explain":[19067395,20410],"var-unit-big-2-4-8-hint":[19087805,22373],"var-unit-big-2-4-8-ok":[8724667,25894],"var-unit-big-2-4-8-say":[7217557,42921],"var-unit-big-2-4-8-wrong1":[19207720,27616],"var-unit-big-2-4-8-wrong2":[19235336,27765],"var-unit-big-3-4-6-explain":[19067395,20410],"var-unit-big-3-4-6-hint":[19087805,22373],"var-unit-big-3-4-6-ok":[19263101,26274],"var-unit-big-3-4-6-say":[19289375,44843],"var-unit-big-3-4-6-wrong1":[19334218,29094],"var-unit-big-3-4-6-wrong2":[19363312,29365],"var-unit-big-3-5-10-explain":[19067395,20410],"var-unit-big-3-5-10-hint":[19087805,22373],"var-unit-big-3-5-10-ok":[19263101,26274],"var-unit-big-3-5-10-say":[19392677,42686],"var-unit-big-3-5-10-wrong1":[19435363,27575],"var-unit-big-3-5-10-wrong2":[19462938,27683],"var-unit-small-2-8-4-explain":[19490621,26095],"var-unit-small-2-8-4-hint":[19516716,26019],"var-unit-small-2-8-4-ok":[19542735,28588],"var-unit-small-2-8-4-say":[19571323,24725],"var-unit-small-2-8-4-wrong0":[19596048,24026],"var-unit-small-2-8-4-wrong2":[19620074,24827],"var-unit-small-3-5-6-explain":[3688874,25648],"var-unit-small-3-5-6-hint":[19516716,26019],"var-unit-small-3-5-6-ok":[8750561,28436],"var-unit-small-3-5-6-say":[19644901,24306],"var-unit-small-3-5-6-wrong0":[19669207,24635],"var-unit-small-3-5-6-wrong1":[19693842,25436],"var-unit-small-3-6-4-explain":[3688874,25648],"var-unit-small-3-6-4-hint":[19516716,26019],"var-unit-small-3-6-4-ok":[8750561,28436],"var-unit-small-3-6-4-say":[7260478,24896],"var-unit-small-3-6-4-wrong0":[19669207,24635],"var-unit-small-3-6-4-wrong2":[19620074,24827],"var-unit-small-4-10-5-explain":[19719278,25510],"var-unit-small-4-10-5-hint":[19516716,26019],"var-unit-small-4-10-5-ok":[19744788,28623],"var-unit-small-4-10-5-say":[19773411,27951],"var-unit-small-4-10-5-wrong0":[19620074,24827],"var-unit-small-4-10-5-wrong2":[19693842,25436],"var-whole-size-1-2-explain":[19801362,34217],"var-whole-size-1-2-hint":[19835579,21013],"var-whole-size-1-2-ok":[8778997,26989],"var-whole-size-1-2-say":[7285374,34573],"var-whole-size-1-2-wrong0":[19856592,27154],"var-whole-size-1-2-wrong2":[19883746,25199],"var-whole-size-1-3-explain":[19908945,34483],"var-whole-size-1-3-hint":[19835579,21013],"var-whole-size-1-3-ok":[19943428,26410],"var-whole-size-1-3-say":[19969838,34921],"var-whole-size-1-3-wrong0":[20004759,26158],"var-whole-size-1-3-wrong2":[20030917,25223],"var-whole-size-1-4-explain":[20056140,35656],"var-whole-size-1-4-hint":[19835579,21013],"var-whole-size-1-4-ok":[20091796,28436],"var-whole-size-1-4-say":[20120232,35005],"var-whole-size-1-4-wrong0":[20155237,27926],"var-whole-size-1-4-wrong2":[20183163,25733],"var-whole-size-2-3-explain":[20208896,34827],"var-whole-size-2-3-hint":[19835579,21013],"var-whole-size-2-3-ok":[20243723,27871],"var-whole-size-2-3-say":[20271594,35114],"var-whole-size-2-3-wrong0":[20306708,27283],"var-whole-size-2-3-wrong2":[20333991,25283],"wrong-add-8":[9885992,18257],"wrong-add-count":[10284206,20891],"wrong-add-den":[10263125,21081],"wrong-add-mixed":[10568616,20178],"wrong-addmixed-den":[9959512,21843],"wrong-addmixed-rest":[10588794,26014],"wrong-amount-12":[11033545,21093],"wrong-amount-20":[20359274,24457],"wrong-amount12-half":[20383731,26061],"wrong-amount12-one":[11054638,20663],"wrong-amount20-half":[20409792,21105],"wrong-amount20-many":[20430897,20869],"wrong-compare-few":[12077465,29162],"wrong-compare-same":[12053526,23939],"wrong-cookie":[12146924,23696],"wrong-cookie-count":[12249765,24619],"wrong-cookie-uncolored":[20451766,20556],"wrong-equal-big":[12592312,29857],"wrong-equal-parts":[12539547,23726],"wrong-equal-small":[12622169,28489],"wrong-equiv":[12710890,23905],"wrong-equiv12-big":[20472322,24643],"wrong-equiv12-small":[20496965,24790],"wrong-equiv23-big":[20521755,19469],"wrong-equiv23-half":[20541224,19922],"wrong-final-eaten":[20561146,18501],"wrong-final-half":[20579647,24835],"wrong-final-left":[13177384,24427],"wrong-life-18":[20604482,22010],"wrong-life-den":[14156325,25465],"wrong-life-half":[20626492,24174],"wrong-mixed":[20650666,18628],"wrong-mixed-rest":[20669294,22228],"wrong-mixed-whole":[14488951,24313],"wrong-nl-1-4":[14934274,18523],"wrong-nl-2-4":[20691522,19236],"wrong-nl-4-4":[20710758,22440],"wrong-nlbig-3-4":[20733198,22912],"wrong-nlbig-4-4":[20756110,21464],"wrong-nlbig-7-4":[20777574,19970],"wrong-numberline":[14898672,19718],"wrong-numberline-big":[20797544,14318],"wrong-ratio":[20811862,25592],"wrong-ratio-20-45":[17260379,29029],"wrong-ratio-6-9":[17309973,27521],"wrong-ratio20-rest":[20837454,21601],"wrong-ratio20-unit":[20859055,28342],"wrong-ratio6-den":[20887397,23915],"wrong-ratio6-one":[20911312,24902],"wrong-read":[17536999,24215],"wrong-read-miscount":[20936214,23611],"wrong-read-swap":[17712511,28381],"wrong-share-2-4":[17951831,25032],"wrong-share-2-4-one":[17999631,25449],"wrong-share-2-4-swap":[17976863,22768],"wrong-share-3-5":[18359683,25313],"wrong-share-3-5-one":[18407710,25433],"wrong-share-3-5-swap":[18384996,22714],"wrong-sub-8":[19017652,17315],"wrong-sub-den":[20959825,21346],"wrong-sub-taken":[19050794,16601],"wrong-unit-big":[19087805,22373],"wrong-unit-big-4":[19207720,27616],"wrong-unit-big-8":[20981171,25911],"wrong-unit-small":[19516716,26019],"wrong-unit-small-3":[21007082,23433],"wrong-unit-small-4":[19620074,24827],"wrong-whole-equal":[21030515,23082],"wrong-whole-size":[19835579,21013],"wrong-whole-small":[21053597,24303]};
 </script>
 <script>
