@@ -1335,6 +1335,25 @@
     .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px}
     .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
   }
+
+  /* phone scale: fill the screen like the Space mobile view */
+  @media (max-width:760px){
+    html{font-size:18px}
+    .wrap{max-width:none; padding:10px 10px 40px}
+    .guide{gap:10px; padding:10px}
+    .guide-figure{width:104px; padding:5px 4px 8px}
+    .guide img{width:84px; height:84px}
+    .bubble{padding:12px 14px}
+    .bubble .say{font-size:1.12rem; line-height:1.45}
+    .tabs button{min-height:50px; font-size:1rem}
+    .panel{padding:16px 14px}
+    .story-head h2{font-size:1.75rem}
+    .diag-box{padding:22px 16px}
+    .diag-box h3{font-size:1.65rem}
+    .diag-choices{max-width:none; gap:14px}
+    .diag-choices .btn{min-height:62px; font-size:1.2rem}
+    .btn{min-height:56px}
+  }
 </style>
 </head>
 <body class="needs-friend">
