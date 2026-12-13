@@ -1735,6 +1735,27 @@
     .stage-node.current .node-flower,.rank-step.now .rank-ico{will-change:transform}
   }
 </style>
+
+<style>
+  /* ---------- mission header overlap fix (2026-12-14) ----------
+     The progress flowers sat on top of the rank/sticker chips:
+     the flower SVG had no size of its own inside its dot, the
+     done/now scale-up spilled past the row, and the touch layout
+     left only a 5px row gap. Pin the SVG to its dot, reserve
+     room for the scale-up, and give the wrapped rows real gaps.
+     The mini stage-map flower also clipped at the top while
+     bouncing, so its box keeps headroom. */
+  .mission-top{row-gap:12px}
+  .progress{line-height:0; padding:3px 2px}
+  .progress .dot{display:block; flex:none}
+  .progress .dot svg{width:100%; height:100%; display:block}
+  .stage-map.mini{padding-top:14px}
+  @media (pointer:coarse){
+    .mission-top{row-gap:10px}
+    .progress{padding:2px 1px}
+    .stage-map.mini{padding-top:10px}
+  }
+</style>
 </head>
 <body class="needs-friend">
 <div class="wrap">
