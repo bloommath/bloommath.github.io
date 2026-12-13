@@ -1756,6 +1756,34 @@
     .stage-map.mini{padding-top:10px}
   }
 </style>
+<style>
+  /* ---------- voice button inside the bubble (2026-12-14) ----------
+     The speaker button sat at the bubble's top-right, but a
+     one-line bubble could be shorter than the button plus its top
+     offset, so the pink circle spilled past the bubble's bottom
+     border and off the line of the words. Centre it on the
+     bubble, reserve at least the button's height (plus even
+     margins) in the bubble itself, and keep the words and the
+     완료 button clear of the button's column on touch screens.
+     The guide figure beside the bubble is taller than this, so
+     the sticky header does not grow. */
+  .bubble{min-height:66px}
+  /* centred on the bubble's height (the separate translate
+     property, so the speaking pulse and tap scale in transform
+     still work) instead of pinned to the top corner */
+  .bubble .voice-btn{top:50%; translate:0 -50%; right:12px}
+  @media (max-width:760px){
+    .bubble{min-height:62px; padding-right:56px}
+    .bubble .voice-btn{right:9px}
+    .bubble .say{padding-right:0}
+  }
+  @media (pointer:coarse){
+    .bubble{min-height:calc(clamp(34px,4.6svh,52px) + 24px);
+      padding-right:calc(clamp(34px,4.6svh,52px) + 24px)}
+    .bubble .voice-btn{right:10px}
+    .bubble .say{padding-right:0}
+  }
+</style>
 </head>
 <body class="needs-friend">
 <div class="wrap">
