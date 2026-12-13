@@ -12,6 +12,20 @@
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  .voice-notice{display:none; margin-top:8px; font-size:.88rem; line-height:1.4; color:#7a6a5f; background:rgba(255,214,165,.35); border-radius:12px; padding:7px 10px}
+  .voice-notice.show{display:block}
+  @media (max-width:760px){
+    .guide{top:4px; padding:8px 10px}
+    .guide-figure{width:88px; padding:4px 3px 7px}
+    .guide img{width:68px; height:68px}
+    .bubble{padding:9px 12px 10px; gap:7px}
+    .topbar{margin:8px 0 10px}
+    .tabs button{min-height:42px; padding:8px 1px}
+    .panel{padding:12px}
+    .practice-flow{padding:10px 11px 12px; margin-bottom:11px}
+    .concept-lab button,.lab-btn,.concept-card button{min-height:48px}
+  }
 </style>
 <style>
   :root{
@@ -1282,18 +1296,6 @@
 <body class="needs-friend">
 <div class="wrap">
 
-  <!-- site navigation -->
-  <nav class="site-nav" aria-label="꽃셈수학 사이트 메뉴">
-    <a class="home" href="https://cocomam82.github.io/bloomath/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-      홈으로
-    </a>
-    <a href="https://cocomam82.github.io/bloomath/greeting.html">인사말</a>
-    <a href="https://cocomam82.github.io/bloomath/textbook.html">교재안</a>
-    <a href="https://cocomam82.github.io/bloomath/data-insights.html">데이터로 보는 수학</a>
-    <a href="https://cocomam82.github.io/bloomath/franchise.html">가맹점 모집</a>
-    <span class="here" aria-current="page">분수 게임</span>
-  </nav>
 
   <!-- guide -->
   <header class="guide">
@@ -1304,6 +1306,7 @@
     </div>
     <div class="bubble">
       <p class="say" id="guideSay" aria-live="polite">함께 모험할 친구를 고른 뒤 <b>완료를 눌러줘!</b></p>
+      <p class="voice-notice" id="voiceNotice" role="status">목소리가 안 들리면 기기 소리를 켜고 친구를 한 번 눌러 봐요</p>
       <span class="confirm-inline bubble-confirm" id="confirmBar"><button class="btn btn-pink confirm-btn" id="confirmFriendBtn" disabled>완료</button></span>
       <button class="voice-btn" id="voiceBtn" aria-pressed="true" aria-label="설명 목소리 켜기 끄기" title="설명 목소리">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1759,6 +1762,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
      recorded clip is retried a few times; only then is that segment
      skipped and the chain moves on — the device voice never stands
      in, so the guide's voice stays one and the same throughout. */
+  function showVoiceNotice(on){ var n=$("voiceNotice"); if(n) n.classList.toggle("show", !!on); }
   function playVoice(key, text, force, cry){
     if(!voiceOn && !force) return;
     stopVoice();
@@ -1790,11 +1794,12 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         if(retries < 3){
           retries++;
           setTimeout(attempt, 300 * retries);
-        }else advance();
+        }else{ showVoiceNotice(true); advance(); }
       }
       function markStarted(){
         if(started) return;
         started = true;
+        showVoiceNotice(false);
         applyRate();
         if(btn) btn.classList.add("speaking");
         /* if 'ended' is ever missed, move on once the clip is over */
@@ -1986,7 +1991,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     if(voiceOn){
       replayCurrent();
     }else{
-      stopVoice();
+      stopVoice(); showVoiceNotice(false);
     }
   });
   /* tap the guide character: it repeats the current explanation */
