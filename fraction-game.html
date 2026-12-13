@@ -194,10 +194,14 @@
   /* cute voice narration */
   .guide img{cursor:pointer}
   .voice-btn{position:absolute; top:12px; right:12px; width:42px; height:42px; border-radius:50%;
+    /* min-height:0 + aspect-ratio keep it a true circle: the global
+       button min-height (2rem) otherwise stretches it into a tall
+       oval when the touch layout enlarges the root font size */
+    min-height:0; padding:0; aspect-ratio:1/1; flex:none;
     border:2px solid var(--pink); background:var(--pink); color:#fff; display:inline-flex;
     align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(217,93,132,.35);
     transition:transform .12s, background .15s, border-color .15s, color .15s}
-  .voice-btn svg{width:22px; height:22px}
+  .voice-btn svg{width:22px; height:22px; flex:none; display:block}
   .voice-btn:active{transform:scale(.92)}
   .voice-btn .slash{display:none}
   .voice-btn[aria-pressed="false"]{background:var(--card2); border-color:var(--line); color:var(--ink-soft); box-shadow:none}
@@ -1375,6 +1379,28 @@
     .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px}
     .picker-card img{width:clamp(120px,16vh,180px) !important; height:clamp(120px,16vh,180px) !important}
     .picker-card .nameplate{font-size:1.2rem; padding:8px 20px 6px}
+  }
+  /* touch devices at ANY reported width (phones in desktop-site mode
+     report ~980px, so the max-width:760px single-column rules never
+     match): picture-and-text sections stack in one column instead of
+     squeezing into two or three narrow columns beside enlarged type */
+  @media (pointer:coarse){
+    .lesson{grid-template-columns:1fr; gap:14px; padding:16px}
+    .lesson img{height:auto; max-height:300px}
+    .promise{grid-template-columns:1fr}
+    .play-grid{grid-template-columns:1fr; gap:12px}
+    .ratio-grid{grid-template-columns:1fr; gap:8px}
+    .concept-grid{grid-template-columns:1fr}
+    .friends{grid-template-columns:repeat(2,1fr)}
+    .report-summary{grid-template-columns:1fr}
+    .diag-kind-rows{grid-template-columns:1fr}
+    .voice-btn{width:44px; height:44px; min-height:0}
+  }
+  @media (min-width:761px) and (pointer:coarse){
+    .voice-btn{width:2.4rem; height:2.4rem; min-height:0; top:14px; right:14px}
+    .voice-btn svg{width:1.35rem; height:1.35rem}
+    .bubble .say{padding-right:3.2rem}
+    .lesson img{max-height:16rem}
   }
 </style>
 </head>
@@ -5282,8 +5308,12 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   }
   function validSave(d){
     if(!isPlainObj(d) || d.version !== SAVE_VERSION) return false;
+    if(typeof d.savedAt !== "number" || !isFinite(d.savedAt)) return false;
     if(!GUIDES.some(function(g){ return g.id === d.guideId; })) return false;
-    var views = ["pick","map","lesson","mission","clear","diagIntro","diag",
+    /* a save is only written after a friend is confirmed, so a
+       "pick"-view save is stale/old-format: throw it away and start
+       at the friend picker like a first visit */
+    var views = ["map","lesson","mission","clear","diagIntro","diag",
                  "diagResult","evalIntro","eval","evalResult","report"];
     if(views.indexOf(d.view) < 0) return false;
     if(!isIntIn(d.unlocked, 1, 3) || !isBoolArr(d.cleared, 3) ||
