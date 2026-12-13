@@ -1356,13 +1356,25 @@
     .diag-choices .btn{min-height:62px; font-size:1.2rem}
     .btn{min-height:56px}
   }
-  /* wide touch viewport (desktop-site mode): scale the whole game up
-     so it fills the phone screen instead of shrinking to fit ~980px */
+  /* wide touch viewport (desktop-site mode): enlarge type and spacing
+     with container width and font size only. No zoom/transform scaling,
+     which squeezed the bubble and diagnosis box on Android. */
   @media (min-width:761px) and (pointer:coarse){
-    .wrap{width:45.45%; zoom:2.2}
-    .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px}
-    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
-    .picker-card .nameplate{font-size:1.15rem; padding:6px 16px 4px}
+    html{font-size:clamp(20px,3.6vw,32px)}
+    .wrap{width:100%; max-width:none; padding:18px 22px 48px}
+    .guide{gap:18px; padding:18px}
+    .guide-figure{width:9.5rem; padding:8px 6px 12px}
+    .guide img{width:7.5rem; height:7.5rem}
+    .bubble{padding:18px 22px}
+    .bubble .say{font-size:1.25rem; line-height:1.5}
+    .tabs button{min-height:3.4rem; font-size:1.05rem; padding:10px 18px}
+    .panel{padding:24px 22px}
+    .diag-box{max-width:42rem; padding:28px 24px}
+    .diag-choices{max-width:30rem}
+    .diag-choices .btn{min-height:3.8rem; font-size:1.25rem}
+    .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px}
+    .picker-card img{width:clamp(120px,16vh,180px) !important; height:clamp(120px,16vh,180px) !important}
+    .picker-card .nameplate{font-size:1.2rem; padding:8px 20px 6px}
   }
 </style>
 </head>
