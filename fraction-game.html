@@ -1638,6 +1638,47 @@
   @media (pointer:coarse){
     .bundle-label{white-space:nowrap;font-size:clamp(12px,1.7vh,17px)}
   }
+
+  /* ---------- finger-friendly concept controls (2026-12-13) ----------
+     Piece-count buttons were hard to tap and their labels wrapped
+     onto two lines; toggles hugged their text; the 분모·분자 layer
+     labels and numbers could touch the picture and clip. */
+  .cut-btns{gap:9px}
+  .cut-btns .chip{flex:1 1 68px; min-width:64px; min-height:58px;
+    padding:13px 10px; font-size:1.12rem; white-space:nowrap; line-height:1.15}
+  .lab-controls .chip{min-height:56px; padding:12px 18px; white-space:nowrap; line-height:1.15}
+  .chip{min-height:54px; white-space:nowrap; line-height:1.15}
+  .study-head .concepts button{min-height:50px; padding:11px 16px; white-space:nowrap}
+  .change-friend{min-height:50px; padding:11px 18px; white-space:nowrap}
+  .shape-toggle{padding:6px; gap:6px}
+  .shape-toggle button{min-height:50px; padding:11px 20px; white-space:nowrap; line-height:1.15}
+  .cut-mode{padding:7px; gap:7px}
+  .cut-mode button{min-height:54px; padding:13px 14px; font-size:1.08rem;
+    white-space:nowrap; line-height:1.15}
+  .lab-person{min-height:52px; padding:10px 16px 10px 11px; white-space:nowrap}
+  .cut-extra button{min-height:56px; padding:12px 10px}
+  .layer-body{grid-template-columns:76px minmax(0,1fr); gap:12px}
+  .layer-tags{grid-template-rows:92px 116px}
+  .layer-tag{padding:4px 2px; overflow:visible}
+  .layer-tag .lt-top,.layer-tag .lt-name{white-space:nowrap}
+  .flower-spot{height:92px; margin-bottom:-8px}
+  .cake-piece{height:116px}
+  .layer-plate{margin-left:88px}
+  .lf-row{gap:12px; padding:9px 12px; overflow:visible}
+  .lf-label{white-space:normal; word-break:keep-all; min-width:0}
+  @media (max-width:760px),(pointer:coarse){
+    .layer-lab{grid-template-columns:minmax(0,1fr); gap:12px}
+    .layer-body{grid-template-columns:72px minmax(0,1fr); gap:10px}
+    .layer-tags{grid-template-rows:86px 108px}
+    .flower-spot{height:86px; margin-bottom:-6px}
+    .cake-piece{height:108px}
+    .layer-plate{margin-left:82px}
+    .layer-frac{width:100%}
+    .lf-row{width:min(340px,100%); padding:8px 14px}
+    .lf-val{font-size:2.4rem}
+    .cut-btns .chip{flex-basis:64px; min-height:56px}
+    .lab-controls .chip{flex:1 1 30%; padding:12px 8px; white-space:nowrap}
+  }
 </style>
 </head>
 <body class="needs-friend">
