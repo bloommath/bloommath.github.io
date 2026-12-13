@@ -6251,7 +6251,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       adventure.diagSkipped = true;
       startStage(0);
     });
-    say("<b>6문제만 풀어볼까?</b> 틀려도 괜찮아!", null);
+    say("<b>어디부터 시작할까?</b>", null);
     scrollToPanel();
     saveProgress();
   }
@@ -6276,14 +6276,12 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       '<div class="prompt"><p class="step">짧은 진단 · 문제 ' +
         (adventure.diagIdx + 1) + " / " + DIAG_QUESTIONS.length + "</p>" +
         '<span class="diag-kind' + (q.kind === "num" ? " num" : "") + '">' +
-        (q.kind === "pic" ? "그림 문제 · 그림을 보고 골라요"
-                          : "숫자 문제 · 그림 없이 숫자만 보고 골라요") + "</span>" +
+        (q.kind === "pic" ? "그림 문제" : "숫자 문제") + "</span>" +
         "<h2>" + q.prompt + "</h2></div>" +
       '<div class="study-step" aria-hidden="true"><span class="study-dots">' + dots + "</span></div>" +
       (q.visual()
         ? '<div class="mission-stage" style="max-width:560px">' + q.visual() + "</div>" : "") +
-      '<div class="options" id="diagOptions"></div>' +
-      '<p class="diag-note" style="text-align:center;margin-top:16px">틀려도 괜찮아요. 아는 만큼 편하게 골라 주세요.</p>';
+      '<div class="options" id="diagOptions"></div>';
     var box = $("diagOptions");
     shuffle(q.options()).forEach(function(o){
       var b = document.createElement("button");
@@ -6320,11 +6318,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       adventure.diagAnswers = [];
       startStage(0);
     });
-    say("짧은 진단 <b>" + (adventure.diagIdx + 1) + "번째 문제</b>야. " +
-        (q.kind === "pic"
-          ? "<b>그림을 보고</b> 골라 봐!"
-          : "이번엔 <b>그림 없이 숫자만</b> 보고 골라 봐!") +
-        " 틀려도 괜찮으니까 편하게 골라 봐!", null);
+    say("짧은 진단 <b>" + (adventure.diagIdx + 1) + "번째 문제</b>야!", null);
     scrollToPanel();
     saveProgress();
   }
@@ -8006,9 +8000,9 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
           (adventure.diag.rec+1) + "단계 " + STAGES[adventure.diag.rec].name +
           " 꽃밭</b>부터 시작하면 딱 좋아!", null);
     }else if(adventure.view === "diag"){
-      say("짧은 진단 <b>" + (adventure.diagIdx + 1) + "번째 문제</b>야. 틀려도 괜찮으니까 편하게 골라 봐!", null);
+      say("짧은 진단 <b>" + (adventure.diagIdx + 1) + "번째 문제</b>야!", null);
     }else if(adventure.view === "diagIntro"){
-      say("<b>6문제만 풀어볼까?</b> 틀려도 괜찮아!", null);
+      say("<b>어디부터 시작할까?</b>", null);
     }else{
       sayMapGuide();
     }
