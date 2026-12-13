@@ -1467,6 +1467,79 @@
     .feedback{min-height:0; margin-top:1.2vh}
     .feedback p{font-size:clamp(14px,2vh,28px)}
   }
+  /* ---------- full-page phone audit fixes (2026-12-13) ----------
+     Inline fractions were taller than their line box, so the
+     numerator/denominator touched the lines above and below
+     (concept body, lab captions, question titles). Shrink the
+     numerator/denominator inside sentences and give every
+     fraction-bearing line room. The number-line marker fraction
+     sat on top of the flower points; the line now reserves a
+     rem-scaled band above the points for it. Problem screens
+     (diagnostic + missions) compress the guide, stage map and
+     mission header with viewport height so question, picture
+     and answers fit one phone screen. */
+  .bubble .say,.prompt h2,.study-body,.study-note,.feedback p,
+  .practice-text,.readout p,.formula p,.concept-card p,.promise p,
+  .hint,.nl-hint,.cut-hint,.lesson p,.goal-box p,.finish p,
+  .step-card p,.story-head p,.section > p.sub,.opt-text,
+  .lab-cap,.whole-compare .whole-cap,.eq-row .note,
+  .bloom-note,.rank-strip,.rank-next p,.master-badge p,.diag-box p,
+  .report-sec p,.report-head p{--frac-num-size:.76em}
+  .study-body .frac,.study-note .frac{font-size:1em}
+  .prompt h2 .frac{font-size:1.05em}
+  .cut-caption,.lab-caption{line-height:2.05;padding-top:.45em;padding-bottom:.45em}
+  .lab-caption .frac,.lab-caption .mixed,.cut-caption .frac{font-size:1.18rem}
+  .cap-seg .frac,.layer-body-frac .frac{font-size:1.05rem}
+  .study-visual .cut-hint .frac,.study-visual .lab-hint .frac{font-size:1.05rem}
+  .numberline{height:8.6rem;margin:1rem .8rem .2rem}
+  .numberline .nl-line,.numberline .nl-fill{top:5rem}
+  .numberline .nl-tick{top:4.45rem;height:1.15rem}
+  .numberline .nl-tick.major{top:4.15rem;height:1.7rem}
+  .numberline .nl-label{top:6.35rem;font-size:1.15rem}
+  .numberline .nl-marker{top:5rem}
+  .numberline .nl-marker-cap{top:.1rem;font-size:.95rem}
+  .numberline .nl-marker-cap .frac{font-size:1rem;--frac-num-size:.8em}
+  .nl-point{top:5rem}
+  .rank-step.now .rank-label{margin-top:.55rem}
+  @media (pointer:coarse){
+    .guide-figure{width:min(11vh,24vw)}
+    .guide img{width:min(8vh,18vw);height:min(8vh,18vw)}
+    .bubble .say{font-size:clamp(13px,min(1.75vh,4vw),26px);line-height:1.5}
+    .stage-map.mini{padding:.4vh 4px .2vh}
+    .stage-map.mini .node-flower{width:min(4.6vh,12vw)}
+    .stage-map.mini .node-name{font-size:clamp(10px,1.5vh,20px);line-height:1.15}
+    .mission-top{gap:5px}
+    .mission-top .stage-label{display:none}
+    .mission-top .change-friend{font-size:clamp(11px,1.55vh,22px);
+      min-height:clamp(30px,4vh,48px);padding:.35vh 9px;white-space:nowrap}
+    .mission-top .spacer{display:none}
+    .progress .dot{width:min(1.9vh,4.4vw);height:min(1.9vh,4.4vw)}
+    .rank-chip{font-size:clamp(11px,1.55vh,22px);min-height:clamp(30px,4vh,48px);padding:.3vh 10px}
+    .rank-chip .rank-ico{width:1.5em;height:1.5em}
+    .score{min-height:clamp(30px,4vh,48px);font-size:clamp(12px,1.7vh,24px);padding:.3vh 10px}
+    .prompt h2{font-size:clamp(16px,min(2.7vh,6vw),38px);line-height:1.65}
+    .mission-stage{max-width:min(78vw,20vh,400px)}
+    .mission-stage svg{max-height:20vh}
+    .mission-stage .numberline{height:17vh;margin-top:.4rem}
+    .mission-stage .numberline .nl-line,.mission-stage .numberline .nl-fill,
+    .mission-stage .numberline .nl-marker,.mission-stage .nl-point{top:10.5vh}
+    .mission-stage .numberline .nl-tick{top:9.6vh}
+    .mission-stage .numberline .nl-tick.major{top:9.1vh}
+    .mission-stage .numberline .nl-label{top:12.6vh}
+    .cookie-groups .grp{grid-template-columns:repeat(2,min(2.5vh,5.8vw))}
+    .cookie-groups .cookie{width:min(2.5vh,5.8vw);height:min(2.5vh,5.8vw)}
+    .cakes-row .one-cake{width:min(27vw,12.5vh,160px)}
+    .whole-compare .one-whole{max-width:34vw}
+    .opt-frac{min-height:clamp(52px,8.6vh,110px)}
+    .opt-cake{width:min(25vw,12vh,140px)}
+    .mission-stage .whole-compare{gap:14px;padding-top:2px}
+    .mission-stage .whole-compare .one-whole{width:min(28vw,12vh) !important}
+    .mission-stage .whole-compare .one-whole:last-child{width:min(35vw,15vh) !important}
+    .whole-cap{font-size:.95rem}
+    .opt-text{font-size:1.05rem;line-height:1.55}
+    .opt-text .frac{font-size:1.05rem}
+    .lab-controls .chip{white-space:normal;word-break:keep-all}
+  }
 
   /* refined tone + unified font (2026-12-13) */
   :root{--bg:#FBF7F0;--bg2:#F6EFE3;--card:#FFFDF9;--card2:#FAF3E8;--ink:#57453A;--ink-soft:#8B7767;--line:#EADFCB;--pink:#D8A3B1;--pink-deep:#BE7C8E;--pink-soft:#F7E8EC;--yellow:#D9BC83;--yellow-soft:#F6ECD4;--green:#A7B795;--green-soft:#EDF1E4;--lav:#B3A6CC;--lav-soft:#EFEAF6;--peach:#D9A98F;--green-deep:#71875E;--shadow:0 8px 24px rgba(120,92,64,.10);--radius:22px}
@@ -5283,11 +5356,16 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   function clonePlain(v){
     return v == null ? v : JSON.parse(JSON.stringify(v));
   }
+  var saveCleared = false;
   function saveProgress(){
     /* nothing to save before a friend is confirmed, and never
        overwrite the saved screen while the friend picker is open
-       over it or while a save is being restored */
-    if(saveRestoring || !adventure.picked || adventure.picking) return;
+       over it or while a save is being restored. After 처음부터
+       다시 시작 clears the save, the pagehide/visibilitychange
+       last-chance save must not write it straight back during
+       the reload, or the restart silently does nothing. */
+    if(saveCleared || saveRestoring || !adventure.picked ||
+       adventure.picking) return;
     try{
       var data = {
         version:SAVE_VERSION, savedAt:Date.now(), guideId:guide.id,
@@ -5327,6 +5405,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     }catch(e){ /* storage full/blocked: the game simply plays unsaved */ }
   }
   function clearSave(){
+    saveCleared = true;
     try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   }
   function isPlainObj(v){
@@ -6867,6 +6946,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     $("restartAllBtn").addEventListener("click", function(){
       popSound();
       $("restartAllConfirm").hidden = false;
+      $("restartAllConfirm").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
       $("restartAllNoBtn").focus({preventScroll:true});
     });
     $("restartAllNoBtn").addEventListener("click", function(){
@@ -6998,6 +7078,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     guide = adventure.candidate;
     adventure.confirmedGuide = guide;
     adventure.picked = true;
+    saveCleared = false;
     adventure.picking = false;
     popSound();
     updateLockUI();
