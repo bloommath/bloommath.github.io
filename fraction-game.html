@@ -1423,6 +1423,50 @@
     margin-top:.1em; margin-bottom:.1em}
   .options{margin-top:22px}
   .mission-stage{margin-top:14px}
+  /* problem screens auto-fit one phone screen: guide, bubble,
+     tabs, prompt, picture and answers scale with viewport height
+     (vh) so the whole question fits without scrolling on any
+     phone size; type keeps a readable floor via clamp() */
+  @media (pointer:coarse){
+    .wrap{padding:1vh 10px 3vh}
+    .guide{top:4px; gap:8px; padding:1vh 10px}
+    .guide-figure{width:min(13vh,26vw); padding:.6vh 4px .8vh}
+    .guide img{width:min(9.5vh,20vw); height:min(9.5vh,20vw)}
+    .guide-nameplate{font-size:clamp(12px,1.8vh,20px); margin-top:-1.6vh; padding:.3vh 10px}
+    .bubble{padding:1.1vh 14px}
+    .bubble .say{font-size:clamp(14px,min(2.1vh,4.6vw),32px); line-height:1.38; padding-right:44px}
+    .voice-btn{width:clamp(34px,4.6vh,52px); height:clamp(34px,4.6vh,52px)}
+    .topbar{margin:1vh 0}
+    .tabs button{min-height:clamp(38px,5.6vh,64px); font-size:clamp(13px,min(1.9vh,4.2vw),28px); padding:.6vh 4px}
+    .sound-btn{min-height:clamp(38px,5.6vh,64px); font-size:clamp(12px,min(1.8vh,4vw),26px)}
+    .panel{padding:1.6vh 14px}
+    .stage-map.mini{padding:.8vh 4px .6vh; margin-bottom:.8vh}
+    .stage-map.mini .node-flower{width:min(6vh,14vw)}
+    .stage-map.mini .node-name{font-size:clamp(11px,1.7vh,22px)}
+    .mission-top{gap:6px; margin-bottom:.4vh}
+    .mission-top .change-friend,.mission-top .stage-label{font-size:clamp(12px,1.7vh,24px); min-height:clamp(34px,4.6vh,56px); padding:.5vh 12px}
+    .score{min-height:clamp(34px,4.6vh,56px); font-size:clamp(13px,1.9vh,26px); padding:.4vh 14px}
+    .progress .dot{width:min(2.2vh,5vw); height:min(2.2vh,5vw)}
+    .prompt{margin:.8vh 0 0}
+    .prompt .step{font-size:clamp(12px,1.7vh,24px)}
+    .diag-kind{font-size:clamp(12px,1.7vh,24px); padding:.3vh 12px; margin-top:.5vh}
+    .prompt h2{font-size:clamp(19px,min(3.4vh,7vw),46px); line-height:1.5; padding:.1em 0 .16em}
+    .mission-stage{margin-top:.8vh; max-width:min(88vw,31vh,460px)}
+    .mission-stage svg{max-height:31vh}
+    .cookie-groups{gap:8px}
+    .cookie-groups .grp{padding:.7vh 6px .4vh; grid-template-columns:repeat(2,min(3.8vh,8vw))}
+    .cookie-groups .cookie{width:min(3.8vh,8vw); height:min(3.8vh,8vw)}
+    .cakes-row{gap:10px}
+    .cakes-row .one-cake{width:min(34vw,19vh,190px)}
+    .cakes-row .op{padding-bottom:2.6vh; font-size:clamp(20px,3.2vh,40px)}
+    .options{margin-top:1.4vh; gap:10px}
+    .opt-frac{min-width:min(26vw,15vh,150px); min-height:clamp(58px,10vh,120px); padding:.8vh 16px}
+    .opt-frac .frac{font-size:clamp(24px,min(4.2vh,8.5vw),54px)}
+    .opt-cake{width:min(30vw,18vh,170px); padding:.8vh 10px}
+    .opt-cake .opt-label{font-size:clamp(13px,1.9vh,26px); margin-top:.4vh}
+    .feedback{min-height:0; margin-top:1.2vh}
+    .feedback p{font-size:clamp(14px,2vh,28px)}
+  }
 </style>
 </head>
 <body class="needs-friend">
