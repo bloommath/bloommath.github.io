@@ -7009,9 +7009,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     }
     var saveBox =
       '<div class="save-box">' +
-        "<p>이 기기에 <b>자동 저장</b>돼요. 로그인 없이, 같은 기기·같은 브라우저에서 " +
-        "다시 열면 하던 곳에서 이어서 할 수 있어요. " +
-        "(다른 기기와는 이어지지 않고, 브라우저 기록을 지우면 저장도 사라져요.)</p>" +
+        "<p>이 기기에 <b>자동 저장</b>돼요. 다시 열면 이어서 할 수 있어요.</p>" +
         '<div class="btn-row"><button class="btn btn-soft" id="restartAllBtn">' +
         "처음부터 다시 시작</button></div>" +
         '<div class="save-confirm" id="restartAllConfirm" hidden>' +
@@ -7025,7 +7023,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       '<div class="story-head"><h2>꽃 피우기 미션 길</h2>'+
       "<p>미션을 깰 때마다 꽃잎이 하나씩 피어나요. 꽃잎 "+TOTAL_MISSIONS+
       "개를 모두 피우면 <b>분수 마스터</b>가 돼요!</p></div>"+
-      rankPanelHTML() + map + saveBox + goalBox;
+      rankPanelHTML() + map + goalBox + saveBox;
     bindStageMap($("homeMap"));
     if($("goStageBtn")) $("goStageBtn").addEventListener("click", function(){ popSound(); enterStage(next); });
     if($("reportBtn")) $("reportBtn").addEventListener("click", function(){ popSound(); renderReport(); });
