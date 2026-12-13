@@ -539,6 +539,14 @@
   .goal-box p{margin:0 auto 4px; max-width:560px; line-height:1.6; word-break:keep-all; font-size:1.05rem}
   .goal-box p + p{margin-top:8px}
   .goal-box .btn-row{justify-content:center}
+  .save-box{text-align:center; margin:14px auto 0; max-width:640px;
+    background:rgba(255,214,165,.28); border:2px dashed var(--line);
+    border-radius:20px; padding:12px 16px}
+  .save-box p{margin:0 auto 8px; line-height:1.6; word-break:keep-all; font-size:.98rem}
+  .save-box .btn-row{justify-content:center}
+  .save-confirm{margin-top:10px; background:var(--card2); border:2px solid var(--line);
+    border-radius:16px; padding:12px}
+  .save-confirm[hidden]{display:none}
   .btn-big{font-size:1.3rem; padding:16px 38px; min-height:62px}
   .change-friend{background:var(--card2); border:2px solid var(--line); border-radius:999px;
     padding:8px 16px; min-height:44px; font-family:"Jua",sans-serif; font-size:.98rem}
@@ -1644,6 +1652,10 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
      the body clip plays at the guide's own pitch/tempo (guide.rate with
      pitch preservation off) so each friend sounds different. */
   var voiceOn = true;
+  /* true only while a saved game is being put back on screen at
+     load: the bubble text is restored, but no voice, sound effect,
+     petal shower or scroll jump fires without a tap */
+  var saveRestoring = false;
   /* the bubble's voice as segments: one recorded clip per piece of
      text, each carrying its own words for the bubble text */
   var currentSegments = [{key:"choose-friend",
@@ -1912,7 +1924,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     }).join(" ").trim() || speechText(html);
     if(cry && !isHello && fallbackText)
       currentText = guide.cry + " " + currentText;
-    playVoice(segments, currentText, !!force, currentCry);
+    if(!saveRestoring) playVoice(segments, currentText, !!force, currentCry);
   }
   /* Tapping the guide (or switching voice back on) replays the current
      explanation exactly as it was said. The name cry belongs to
@@ -1962,7 +1974,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   /* ---------------- sound ---------------- */
   var audioCtx = null, soundOn = true;
   function tone(freq, t0, dur, type, vol){
-    if(!soundOn) return;
+    if(!soundOn || saveRestoring) return;
     try{
       if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state === "suspended") audioCtx.resume();
@@ -2001,7 +2013,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
 
   /* ---------------- petal confetti ---------------- */
   function petals(n){
-    if(reduced) return;
+    if(reduced || saveRestoring) return;
     var colors = ["#f49bb4","#f7cf6b","#a9cf7e","#bfa9e6","#f8b98a"];
     for(var i=0;i<(n||22);i++){
       var p = document.createElement("span");
@@ -3417,6 +3429,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       var el = cake.querySelector('.slice[data-i="'+refocusSlice+'"]');
       if(el) el.focus();
     }
+    saveProgress();
   }
   function cutTo(d){
     cutLab.d = d;
@@ -3672,6 +3685,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     $("layerHint").innerHTML = layerLab.mode === "cut"
       ? "케이크를 <b>톡톡 눌러 봐!</b> 자를 때마다 <b>아래 숫자</b>가 바뀌어요."
       : "조각 위를 <b>눌러 봐!</b> 꽃을 올릴 때마다 <b>위 숫자</b>가 바뀌어요.";
+    saveProgress();
   }
   function sayLayerDen(d){
     say("좋아, 전체 <b>1</b>을 <b>" + d + "조각</b>으로 똑같이 나눴어. 한 조각은 <b>" +
@@ -3780,6 +3794,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       var el = box.querySelector(focusSel);
       if(el) el.focus();
     }
+    saveProgress();
   }
   function bindLabControls(handler){
     $("labControls").querySelectorAll("[data-act]").forEach(function(btn){
@@ -4639,7 +4654,15 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
      entry), so the voice never switches to the device voice when
      a review or replay variant appears. */
   function fracText(n, d){ return d + "분의 " + n; }
+  var forcedVariantKey = null;
   function pickVariant(pool, orig, exclude){
+    /* rebuilding a saved queue asks for the exact numbers that were
+       on screen, not a fresh random variant */
+    if(forcedVariantKey){
+      for(var fi = 0; fi < pool.length; fi++)
+        if(pool[fi].key === forcedVariantKey) return pool[fi];
+      return null;
+    }
     var banned = {};
     if(orig && orig.paramsKey) banned[orig.paramsKey] = true;
     (exclude || []).forEach(function(k){ banned[k] = true; });
@@ -5044,7 +5067,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
                     /* one bloomed petal per cleared mission;
                        replaying a mission never blooms the same petal twice */
                     bloomed:STAGES.map(function(st){ return st.missions.map(function(){ return false; }); }),
-                    justBloomed:false, justRanked:-1, praiseIdx:1,
+                    justBloomed:false, justRanked:-1, praiseIdx:1, clearedCurrent:false,
                     lessonIdx:0, lessonResume:false, resumeAttempts:0, lessonSeen:{}, lessonGoalSaid:false,
                     /* lessonStage is the stage whose concept cards are on
                        screen: it can sit behind adventure.stage while the
@@ -5061,9 +5084,9 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
                        says the child already knows are "placed": open
                        to play, but no petals earned yet) and the
                        per-concept record behind the parent report.
-                       All of it lives only in this session — progress
-                       is deliberately not saved across a refresh;
-                       the report image is what parents keep. */
+                        Progress auto-saves on this device (see the
+                       on-device save below), so closing and
+                       reopening resumes where the child left off. */
                     placed:[false,false,false], diag:null, diagSkipped:false,
                     diagIdx:0, diagAnswers:[], stats:{}, countedMissions:{},
                     /* final evaluation, only after every petal has
@@ -5072,6 +5095,360 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
                        once this is finished, comparing it with the
                        opening diagnostic. */
                     evalIdx:0, evalAnswers:[], evalResult:null };
+  /* ---------- on-device save: one slot, no login ----------
+     The whole adventure auto-saves to localStorage on this device
+     (one slot only — no per-child slots) and reopening the page
+     resumes the same screen: chosen friend, stage progress and
+     bloomed petals, the concept card or mission on screen (painted
+     pieces included), the diagnostic result, and the evaluation
+     result behind the parent report. It does not follow the child
+     to another device or browser, and clearing browser data
+     clears it. A broken or old-format save is thrown away and the
+     game starts fresh instead of resuming into a broken state.
+     Queue missions carry functions, so only a descriptor (concept,
+     numbers, petal slot, variant/review flags) is stored and the
+     mission is rebuilt from it on load. */
+  var SAVE_KEY = "bloommath-fraction-save-v1";
+  var SAVE_VERSION = 1;
+  function clonePlain(v){
+    return v == null ? v : JSON.parse(JSON.stringify(v));
+  }
+  function saveProgress(){
+    /* nothing to save before a friend is confirmed, and never
+       overwrite the saved screen while the friend picker is open
+       over it or while a save is being restored */
+    if(saveRestoring || !adventure.picked || adventure.picking) return;
+    try{
+      var data = {
+        version:SAVE_VERSION, savedAt:Date.now(), guideId:guide.id,
+        view:adventure.view, unlocked:adventure.unlocked,
+        cleared:adventure.cleared.slice(), placed:adventure.placed.slice(),
+        stickers:adventure.stickers.slice(), stage:adventure.stage,
+        idx:adventure.idx, score:adventure.score,
+        attempts:adventure.attempts, fills:adventure.fills.slice(),
+        queue:adventure.queue.map(function(q){
+          return { conceptId:q.conceptId, paramsKey:q.paramsKey,
+                   bloomIndex:(q.bloomIndex == null ? null : q.bloomIndex),
+                   isVariant:!!q.isVariant, isReview:!!q.isReview };
+        }),
+        playCounts:adventure.playCounts.slice(),
+        reviewQueued:clonePlain(adventure.reviewQueued),
+        bloomed:clonePlain(adventure.bloomed),
+        justBloomed:adventure.justBloomed, justRanked:adventure.justRanked,
+        praiseIdx:adventure.praiseIdx, clearedCurrent:adventure.clearedCurrent,
+        lessonIdx:adventure.lessonIdx, lessonResume:adventure.lessonResume,
+        resumeAttempts:adventure.resumeAttempts,
+        lessonSeen:clonePlain(adventure.lessonSeen),
+        lessonGoalSaid:adventure.lessonGoalSaid,
+        lessonStage:adventure.lessonStage,
+        homeLessonIdx:adventure.homeLessonIdx,
+        missionsStarted:adventure.missionsStarted,
+        stageFinished:adventure.stageFinished,
+        diag:clonePlain(adventure.diag), diagSkipped:adventure.diagSkipped,
+        diagIdx:adventure.diagIdx, diagAnswers:clonePlain(adventure.diagAnswers),
+        stats:clonePlain(adventure.stats),
+        countedMissions:clonePlain(adventure.countedMissions),
+        evalIdx:adventure.evalIdx, evalAnswers:clonePlain(adventure.evalAnswers),
+        evalResult:clonePlain(adventure.evalResult),
+        labState:{ cut:clonePlain(cutLab), layer:clonePlain(layerLab),
+                   lab:clonePlain(lab) }
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    }catch(e){ /* storage full/blocked: the game simply plays unsaved */ }
+  }
+  function clearSave(){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  }
+  function isPlainObj(v){
+    return !!v && typeof v === "object" && !Array.isArray(v);
+  }
+  function isIntIn(v, lo, hi){
+    return typeof v === "number" && isFinite(v) &&
+           Math.floor(v) === v && v >= lo && v <= hi;
+  }
+  function isBoolArr(v, len){
+    return Array.isArray(v) && (len == null || v.length === len) &&
+           v.every(function(x){ return typeof x === "boolean"; });
+  }
+  function isIntArr(v, len, hi){
+    return Array.isArray(v) && v.length === len &&
+           v.every(function(x){ return isIntIn(x, 0, hi); });
+  }
+  function isBoolMap(v){
+    return isPlainObj(v) && Object.keys(v).length <= 400 &&
+           Object.keys(v).every(function(k){ return typeof v[k] === "boolean"; });
+  }
+  function validDiagAnswers(v){
+    return Array.isArray(v) && v.length <= 6 && v.every(function(a){
+      return isPlainObj(a) && isIntIn(a.stage, 0, 2) &&
+             typeof a.meta === "string" && a.meta.length <= 32 &&
+             (a.kind === "pic" || a.kind === "num") &&
+             typeof a.correct === "boolean";
+    });
+  }
+  function validEvalAnswers(v){
+    return Array.isArray(v) && v.length <= 10 && v.every(function(a){
+      return isPlainObj(a) && typeof a.type === "string" && a.type.length <= 32 &&
+             typeof a.meta === "string" && a.meta.length <= 32 &&
+             typeof a.correct === "boolean";
+    });
+  }
+  function validLabState(v){
+    if(!isPlainObj(v) || !isPlainObj(v.cut) || !isPlainObj(v.layer) ||
+       !isPlainObj(v.lab)) return false;
+    if(!isIntIn(v.cut.d, 1, 12) || !isBoolArr(v.cut.painted) ||
+       v.cut.painted.length > 12) return false;
+    if(!isIntIn(v.layer.d, 1, 12) || !isBoolArr(v.layer.flowers) ||
+       v.layer.flowers.length > 12) return false;
+    return Object.keys(v.lab).every(function(k){
+      var x = v.lab[k];
+      return x === null || typeof x === "boolean" || typeof x === "number" ||
+             (typeof x === "string" && x.length <= 32) ||
+             (Array.isArray(x) && x.length <= 12 && x.every(function(y){
+               return typeof y === "boolean" || typeof y === "number";
+             }));
+    });
+  }
+  function validSave(d){
+    if(!isPlainObj(d) || d.version !== SAVE_VERSION) return false;
+    if(!GUIDES.some(function(g){ return g.id === d.guideId; })) return false;
+    var views = ["pick","map","lesson","mission","clear","diagIntro","diag",
+                 "diagResult","evalIntro","eval","evalResult","report"];
+    if(views.indexOf(d.view) < 0) return false;
+    if(!isIntIn(d.unlocked, 1, 3) || !isBoolArr(d.cleared, 3) ||
+       !isBoolArr(d.placed, 3) || !isIntArr(d.stickers, 3, 99) ||
+       !isIntArr(d.playCounts, 3, 999)) return false;
+    if(!isIntIn(d.stage, 0, 2) || !isIntIn(d.lessonStage, 0, 2) ||
+       !isIntIn(d.idx, 0, 40) || !isIntIn(d.score, 0, 99) ||
+       !isIntIn(d.attempts, 0, 99) || !isIntIn(d.resumeAttempts, 0, 99) ||
+       !isIntIn(d.lessonIdx, 0, 20) || !isIntIn(d.homeLessonIdx, 0, 20) ||
+       !isIntIn(d.diagIdx, 0, 5) || !isIntIn(d.evalIdx, 0, 9) ||
+       !isIntIn(d.praiseIdx, 0, 20) || !isIntIn(d.justRanked, -1, 4)) return false;
+    var bools = ["justBloomed","clearedCurrent","lessonResume","lessonGoalSaid",
+                 "missionsStarted","stageFinished","diagSkipped"];
+    if(!bools.every(function(k){ return typeof d[k] === "boolean"; })) return false;
+    if(!Array.isArray(d.bloomed) || d.bloomed.length !== 3 ||
+       !d.bloomed.every(function(row, i){
+         return isBoolArr(row, STAGES[i].missions.length);
+       })) return false;
+    if(!Array.isArray(d.queue) || d.queue.length > 40 ||
+       !d.queue.every(function(q){
+         return isPlainObj(q) && typeof q.conceptId === "string" &&
+                q.conceptId.length <= 32 &&
+                typeof q.paramsKey === "string" && q.paramsKey.length <= 32 &&
+                (q.bloomIndex === null || isIntIn(q.bloomIndex, 0, 20)) &&
+                typeof q.isVariant === "boolean" &&
+                typeof q.isReview === "boolean";
+       })) return false;
+    if((d.view === "mission" || d.lessonResume) &&
+       d.queue.length <= d.idx) return false;
+    if(!Array.isArray(d.fills) || d.fills.length > 12 ||
+       !d.fills.every(function(f){
+         return f === null || (typeof f === "string" && f.length <= 32);
+       })) return false;
+    if(!isBoolMap(d.reviewQueued) || !isBoolMap(d.lessonSeen) ||
+       !isBoolMap(d.countedMissions)) return false;
+    if(!isPlainObj(d.stats) || !Object.keys(d.stats).every(function(k){
+         var st = d.stats[k];
+         return isPlainObj(st) && isIntIn(st.seen, 0, 999) &&
+                isIntIn(st.first, 0, 999) && isIntIn(st.wrong, 0, 999) &&
+                typeof st.lastFirst === "boolean";
+       })) return false;
+    if(!validDiagAnswers(d.diagAnswers) ||
+       !validEvalAnswers(d.evalAnswers)) return false;
+    if(d.diag !== null &&
+       !(isPlainObj(d.diag) && isIntArr(d.diag.per, 3, 2) &&
+         isIntIn(d.diag.total, 0, 6) && isIntIn(d.diag.rec, 0, 2) &&
+         isIntIn(d.diag.pic, 0, 3) && isIntIn(d.diag.num, 0, 3) &&
+         validDiagAnswers(d.diag.answers))) return false;
+    if(d.evalResult !== null &&
+       !(isPlainObj(d.evalResult) && isPlainObj(d.evalResult.per) &&
+         Object.keys(d.evalResult.per).every(function(k){
+           return isIntIn(d.evalResult.per[k], 0, 2);
+         }) && isIntIn(d.evalResult.total, 0, 10) &&
+         validEvalAnswers(d.evalResult.answers))) return false;
+    return validLabState(d.labState);
+  }
+  /* rebuild the saved mission queue from its descriptors; a
+     descriptor that no longer matches this build (concept gone,
+     numbers gone) makes the whole save unusable */
+  function rebuildQueue(d){
+    var out = [];
+    for(var i = 0; i < d.queue.length; i++){
+      var q = d.queue[i], m = null;
+      var orig = q.bloomIndex != null
+        ? STAGES[d.stage].missions[q.bloomIndex] : null;
+      if(!q.isVariant && orig){
+        if(orig.conceptId !== q.conceptId) return null;
+        m = orig;
+      }else{
+        var builder = VARIANT_BUILDERS[q.conceptId];
+        if(!builder) return null;
+        if(!orig){
+          for(var si = 0; si < STAGES.length && !orig; si++)
+            for(var mi = 0; mi < STAGES[si].missions.length; mi++)
+              if(STAGES[si].missions[mi].conceptId === q.conceptId)
+                orig = STAGES[si].missions[mi];
+        }
+        forcedVariantKey = q.paramsKey;
+        try{ m = builder(orig, []); }catch(e){ m = null; }
+        forcedVariantKey = null;
+        if(!m || m.paramsKey !== q.paramsKey) return null;
+      }
+      m.bloomIndex = q.bloomIndex;
+      if(q.isReview){
+        m.isReview = true;
+        m.prompt = "복습 미션! " + m.prompt;
+        m.sayBase = m.say;
+        m.say = "아까 헷갈렸던 개념을 숫자만 바꿔서 다시 해 보자! " + m.say;
+      }
+      out.push(m);
+    }
+    return out;
+  }
+  function applyLabState(saved){
+    var card = LESSONS[adventure.lessonStage][adventure.lessonIdx];
+    if(!card || !saved) return;
+    if(card.cutLab){
+      cutLab.d = saved.cut.d; cutLab.unequal = !!saved.cut.unequal;
+      cutLab.mode = saved.cut.mode === "paint" ? "paint" : "cut";
+      cutLab.unitOnly = !!saved.cut.unitOnly;
+      cutLab.allowUnequal = !!saved.cut.allowUnequal;
+      cutLab.painted = saved.cut.painted.slice();
+      renderCutLab();
+    }else if(card.layerLab){
+      layerLab.d = saved.layer.d;
+      layerLab.mode = saved.layer.mode === "flower" ? "flower" : "cut";
+      layerLab.flowers = saved.layer.flowers.slice();
+      renderLayerLab();
+    }else if(card.lab && saved.lab.kind === card.lab){
+      lab = clonePlain(saved.lab);
+      renderLab();
+    }
+  }
+  /* put a saved game back on screen; false means start fresh
+     (no save, or a broken/old one that has been thrown away) */
+  function restoreProgress(){
+    var raw = null;
+    try{ raw = localStorage.getItem(SAVE_KEY); }catch(e){ return false; }
+    if(!raw) return false;
+    var d = null;
+    try{ d = JSON.parse(raw); }catch(e){ clearSave(); return false; }
+    if(!validSave(d)){ clearSave(); return false; }
+    var queue = rebuildQueue(d);
+    if(!queue){ clearSave(); return false; }
+    guide = GUIDES.filter(function(g){ return g.id === d.guideId; })[0];
+    adventure.confirmedGuide = guide;
+    adventure.candidate = null;
+    adventure.picked = true;
+    adventure.picking = false;
+    adventure.view = d.view;
+    adventure.unlocked = d.unlocked;
+    adventure.cleared = d.cleared.slice();
+    adventure.placed = d.placed.slice();
+    adventure.stickers = d.stickers.slice();
+    adventure.stage = d.stage;
+    adventure.idx = d.idx;
+    adventure.score = d.score;
+    adventure.attempts = d.attempts;
+    adventure.fills = d.fills.slice();
+    adventure.queue = queue;
+    adventure.playCounts = d.playCounts.slice();
+    adventure.reviewQueued = clonePlain(d.reviewQueued);
+    adventure.bloomed = clonePlain(d.bloomed);
+    adventure.justBloomed = d.justBloomed;
+    adventure.justRanked = d.justRanked;
+    adventure.praiseIdx = d.praiseIdx;
+    adventure.clearedCurrent = d.clearedCurrent;
+    adventure.lessonIdx = d.lessonIdx;
+    adventure.lessonResume = d.lessonResume;
+    adventure.resumeAttempts = d.resumeAttempts;
+    adventure.lessonSeen = clonePlain(d.lessonSeen);
+    adventure.lessonGoalSaid = d.lessonGoalSaid;
+    adventure.lessonStage = d.lessonStage;
+    adventure.homeLessonIdx = d.homeLessonIdx;
+    adventure.missionsStarted = d.missionsStarted;
+    adventure.stageFinished = d.stageFinished;
+    adventure.diag = clonePlain(d.diag);
+    adventure.diagSkipped = d.diagSkipped;
+    adventure.diagIdx = d.diagIdx;
+    adventure.diagAnswers = clonePlain(d.diagAnswers);
+    adventure.stats = clonePlain(d.stats);
+    adventure.countedMissions = clonePlain(d.countedMissions);
+    adventure.evalIdx = d.evalIdx;
+    adventure.evalAnswers = clonePlain(d.evalAnswers);
+    adventure.evalResult = clonePlain(d.evalResult);
+    setGuideFigure(guide);
+    updateLockUI();
+    syncSelectionUI();
+    saveRestoring = true;
+    try{
+      if(d.view === "lesson"){
+        showLessonAt(adventure.lessonStage, adventure.lessonIdx);
+        applyLabState(d.labState);
+      }else if(d.view === "mission"){
+        $("adventureHome").hidden = true;
+        $("finishBox").hidden = true;
+        $("missionBody").hidden = false;
+        renderMission();
+        adventure.attempts = d.attempts;
+        var m = currentMission();
+        if(m.kind === "paint" && d.fills.length === m.d){
+          adventure.fills = d.fills.slice();
+          drawPaintStage(m);
+        }
+        if(d.clearedCurrent){
+          adventure.locked = true;
+          document.querySelectorAll("#missionOptions button, #missionStage .nl-point")
+            .forEach(function(b){ b.disabled = true; });
+          say("<b>" + PRAISE[adventure.praiseIdx] + "</b> " + m.ok + " " + m.feedback,
+              [{key:"praise-" + adventure.praiseIdx,
+                text:PRAISE[adventure.praiseIdx]},
+               {key:m.okKey, text:speechText(m.ok)},
+               {key:m.explainKey, text:speechText(m.feedback)}],
+             PRAISE[adventure.praiseIdx] + " " + speechText(m.ok) + " " +
+               speechText(m.feedback), false);
+          showFeedback(m);
+        }
+      }else if(d.view === "diagIntro"){
+        renderDiagIntro();
+      }else if(d.view === "diag"){
+        renderDiagQuestion();
+      }else if(d.view === "diagResult" && d.diagAnswers.length === 6){
+        finishDiag();
+      }else if(d.view === "evalIntro" && isMaster()){
+        renderEvalIntro();
+      }else if(d.view === "eval" && isMaster()){
+        renderEvalQuestion();
+      }else if(d.view === "evalResult" && d.evalAnswers.length === 10){
+        finishEval();
+      }else if(d.view === "report" && adventure.evalResult){
+        renderReport();
+      }else if(d.view === "clear"){
+        stageClear();
+      }else{
+        renderHome("map");
+        sayMapGuide();
+      }
+    }catch(e){
+      /* a save that cannot be put back on screen is thrown away
+         and the game starts fresh rather than half-restored */
+      saveRestoring = false;
+      clearSave();
+      location.reload();
+      return true;
+    }
+    saveRestoring = false;
+    saveProgress();
+    return true;
+  }
+  /* last-chance saves when the tab is hidden or closed, on top of
+     the save after every screen change and tap below */
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") saveProgress();
+  });
+  window.addEventListener("pagehide", saveProgress);
+
   /* 도전하기 opens the stage's concept lesson first (goal clip
      chained into the first concept), so warm those clips up front:
      a chain link still fetching when its turn comes can be refused
@@ -5362,7 +5739,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
      (see below), and only then does the parent report open,
      comparing this diagnostic with that evaluation by type. It
      can be saved/shared as an image so it stays on a parent's
-     phone even though game progress itself is not saved. */
+     phone; game progress itself also auto-saves on the device. */
   var CONCEPT_META = [
     { key:"meaning",    label:"분수의 의미 · 분모와 분자", stage:0, ids:["paint","read"] },
     { key:"equal",      label:"똑같이 나누기",             stage:0, ids:["equal-parts"] },
@@ -5480,6 +5857,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     });
     say("<b>6문제만 풀어볼까?</b> 틀려도 괜찮아!", null);
     scrollToPanel();
+    saveProgress();
   }
   function renderDiagQuestion(){
     adventure.view = "diag";
@@ -5523,6 +5901,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         box.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
         adventure.diagAnswers[adventure.diagIdx] =
           { stage:q.stage, meta:q.meta, kind:q.kind, correct:!!o.ok };
+        saveProgress();
         setTimeout(function(){
           if(adventure.view !== "diag") return;
           if(adventure.diagIdx + 1 < DIAG_QUESTIONS.length){
@@ -5551,6 +5930,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
           : "이번엔 <b>그림 없이 숫자만</b> 보고 골라 봐!") +
         " 틀려도 괜찮으니까 편하게 골라 봐!", null);
     scrollToPanel();
+    saveProgress();
   }
   function finishDiag(){
     var per = diagPerStage();
@@ -5624,6 +6004,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         "단계 " + STAGES[rec].name + " 꽃밭</b>부터 시작하면 딱 좋아!", null);
     petals(20); goodSound();
     scrollToPanel();
+    saveProgress();
   }
   function diagAnswerFor(metaKey){
     if(!adventure.diag) return null;
@@ -5762,6 +6143,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     say("<b>분수 마스터</b> 축하해! 마지막으로 그림 없이 숫자만으로 푸는 " +
         "<b>평가 10문제</b>를 풀어 볼까? 틀려도 괜찮아!", null);
     scrollToPanel();
+    saveProgress();
   }
   function renderEvalQuestion(){
     adventure.view = "eval";
@@ -5802,6 +6184,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         box.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
         adventure.evalAnswers[adventure.evalIdx] =
           { type:q.type, meta:q.meta, correct:!!o.ok };
+        saveProgress();
         setTimeout(function(){
           if(adventure.view !== "eval") return;
           if(adventure.evalIdx + 1 < EVAL_QUESTIONS.length){
@@ -5822,6 +6205,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     say("평가 <b>" + (adventure.evalIdx + 1) + "번째 문제</b>야. " +
         "<b>그림 없이 숫자만</b> 보고 골라 봐! 틀려도 괜찮아.", null);
     scrollToPanel();
+    saveProgress();
   }
   function evalPerType(){
     var per = {};
@@ -5865,6 +6249,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         "이제 <b>부모 리포트</b>를 볼 수 있어!", null);
     petals(30); goodSound();
     scrollToPanel();
+    saveProgress();
   }
   /* report rows grouped by type, not by question: the picture
      type comes from the opening diagnostic, the other five from
@@ -6023,6 +6408,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     say("부모 리포트야! 처음 진단과 마지막 평가를 비교하고, 유형별 강점과 약점을 모았어. " +
         "<b>이미지로 저장</b>하면 핸드폰에 남길 수 있어.", null);
     scrollToPanel();
+    saveProgress();
   }
   /* Draw the report as a PNG on a canvas (fixed cream colours, so
      the saved image looks the same in light and dark mode). */
@@ -6275,11 +6661,25 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
           '<button class="btn btn-soft" id="changeFriendBtn2">친구 바꾸기</button></div></div>';
       }
     }
+    var saveBox =
+      '<div class="save-box">' +
+        "<p>이 기기에 <b>자동 저장</b>돼요. 로그인 없이, 같은 기기·같은 브라우저에서 " +
+        "다시 열면 하던 곳에서 이어서 할 수 있어요. " +
+        "(다른 기기와는 이어지지 않고, 브라우저 기록을 지우면 저장도 사라져요.)</p>" +
+        '<div class="btn-row"><button class="btn btn-soft" id="restartAllBtn">' +
+        "처음부터 다시 시작</button></div>" +
+        '<div class="save-confirm" id="restartAllConfirm" hidden>' +
+          "<p>고른 친구와 피운 꽃잎, 진단·평가 기록을 <b>모두 지우고</b> " +
+          "처음부터 시작할까요?</p>" +
+          '<div class="btn-row">' +
+            '<button class="btn btn-pink" id="restartAllYesBtn">네, 모두 지우고 처음부터</button>' +
+            '<button class="btn btn-soft" id="restartAllNoBtn">취소</button>' +
+          "</div></div></div>";
     home.innerHTML =
       '<div class="story-head"><h2>꽃 피우기 미션 길</h2>'+
       "<p>미션을 깰 때마다 꽃잎이 하나씩 피어나요. 꽃잎 "+TOTAL_MISSIONS+
       "개를 모두 피우면 <b>분수 마스터</b>가 돼요!</p></div>"+
-      rankPanelHTML() + map + goalBox;
+      rankPanelHTML() + map + saveBox + goalBox;
     bindStageMap($("homeMap"));
     if($("goStageBtn")) $("goStageBtn").addEventListener("click", function(){ popSound(); enterStage(next); });
     if($("reportBtn")) $("reportBtn").addEventListener("click", function(){ popSound(); renderReport(); });
@@ -6287,6 +6687,21 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     if($("diagAgainBtn")) $("diagAgainBtn").addEventListener("click", function(){ popSound(); renderDiagIntro(); });
     if($("restartBtn")) $("restartBtn").addEventListener("click", function(){ popSound(); restartAdventure(); });
     if($("changeFriendBtn2")) $("changeFriendBtn2").addEventListener("click", changeFriend);
+    $("restartAllBtn").addEventListener("click", function(){
+      popSound();
+      $("restartAllConfirm").hidden = false;
+      $("restartAllNoBtn").focus({preventScroll:true});
+    });
+    $("restartAllNoBtn").addEventListener("click", function(){
+      popSound();
+      $("restartAllConfirm").hidden = true;
+      $("restartAllBtn").focus({preventScroll:true});
+    });
+    $("restartAllYesBtn").addEventListener("click", function(){
+      clearSave();
+      location.reload();
+    });
+    saveProgress();
   }
 
   /* Tapping a friend only previews it: its voice plays and the
@@ -6489,6 +6904,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     startStage(0);
   }
   function scrollToPanel(){
+    if(saveRestoring) return;
     $("missionPanel").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
   }
   /* 도전하기 opens this stage's concepts first, one card at a
@@ -6715,6 +7131,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     });
     sayLesson();
     scrollToPanel();
+    saveProgress();
   }
   function beginMissions(){
     var resume = adventure.lessonResume;
@@ -6768,6 +7185,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   function renderMission(){
     var m = currentMission(), st = currentStage();
     adventure.attempts = 0; adventure.locked = false;
+    adventure.clearedCurrent = false;
     adventure.view = "mission";
     $("missionPrevBtn").textContent =
       adventure.idx > 0 ? "← 이전 미션" : "← 개념으로";
@@ -6838,6 +7256,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         options.appendChild(b);
       });
     }
+    saveProgress();
   }
 
   function drawPaintStage(m){
@@ -6849,10 +7268,12 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       var n = adventure.fills.filter(Boolean).length;
       speak(n ? m.d+"분의 "+n+"!" : "모두 지웠어요.", n ? "slice-"+m.d+"-"+n : "slice-none");
     });
+    saveProgress();
   }
 
   function missionCleared(m){
     adventure.locked = true;
+    adventure.clearedCurrent = true;
     recordMissionResult(m);
     /* redoing a mission via 이전 미션 blooms no second petal and
        earns no second sticker */
@@ -6886,6 +7307,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
         PRAISE[adventure.praiseIdx] + " " + speechText(m.ok) + " " +
           speechText(m.feedback), false);
     showFeedback(m);
+    saveProgress();
   }
   function checkPaint(m){
     if(adventure.locked) return;
@@ -6906,6 +7328,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       say(hint, [{key:m.isVariant
         ? "var-paint-" + m.paramsKey + "-paintwrong-" + n
         : "paint-wrong-" + n, text:hint}], hint);
+      saveProgress();
     }
   }
   function chooseOption(m, o, btn){
@@ -6929,6 +7352,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       var hint = o.hint || m.hint;
       var hintKey = o.hint ? (o.hintKey || null) : m.hintKey;
       say(hint, [{key:hintKey, text:hint}], hint);
+      saveProgress();
     }
   }
   function showFeedback(m){
@@ -6960,7 +7384,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
       else { adventure.idx++; renderMission(); }
     });
     fb.appendChild(btn);
-    btn.focus({preventScroll:true});
+    if(!saveRestoring) btn.focus({preventScroll:true});
   }
 
   function stageClear(){
@@ -7050,6 +7474,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
     if($("toCookieBtn")) $("toCookieBtn").addEventListener("click", function(){ switchMode("cookie"); });
     if($("toFriendBtn")) $("toFriendBtn").addEventListener("click", changeFriend);
     scrollToPanel();
+    saveProgress();
   }
   $("changeFriendBtn").addEventListener("click", changeFriend);
   $("missionMapBtn").addEventListener("click", goStageMap);
@@ -7234,7 +7659,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   renderCookie();
   renderRatio();
   updateLockUI();
-  renderHome("pick");
+  if(!restoreProgress()) renderHome("pick");
 })();
 </script>
 </body>
