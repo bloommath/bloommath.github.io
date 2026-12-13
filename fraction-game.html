@@ -1336,8 +1336,10 @@
     .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
   }
 
-  /* phone scale: fill the screen like the Space mobile view */
-  @media (max-width:760px){
+  /* phone scale: fill the screen like the Space mobile view.
+     Touch devices get it at any width: phones in desktop-site mode
+     report a wide viewport, so a width-only rule never matches. */
+  @media (max-width:760px), (pointer:coarse){
     html{font-size:18px}
     .wrap{max-width:none; padding:10px 10px 40px}
     .guide{gap:10px; padding:10px}
@@ -1353,6 +1355,14 @@
     .diag-choices{max-width:none; gap:14px}
     .diag-choices .btn{min-height:62px; font-size:1.2rem}
     .btn{min-height:56px}
+  }
+  /* wide touch viewport (desktop-site mode): scale the whole game up
+     so it fills the phone screen instead of shrinking to fit ~980px */
+  @media (min-width:761px) and (pointer:coarse){
+    .wrap{width:45.45%; zoom:2.2}
+    .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px}
+    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
+    .picker-card .nameplate{font-size:1.15rem; padding:6px 16px 4px}
   }
 </style>
 </head>
