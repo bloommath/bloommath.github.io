@@ -63,6 +63,28 @@
     .mission-top{gap:10px 12px; row-gap:10px; margin-bottom:12px}
     .progress{gap:6px}
   }
+
+  /* ---------- caption separation (2026-12-13) ----------
+     Whole-size compare captions were nowrap and wider than the
+     small cake, so the two captions collided in the middle
+     (mission 8). Each caption now wraps inside its own picture
+     column: label on one line, fraction below it. Same rule for
+     the concept-card whole compare and other picture captions. */
+  .whole-compare{align-items:flex-end;gap:18px}
+  .whole-compare .one-whole{min-width:0}
+  .whole-compare .whole-cap{white-space:normal;word-break:keep-all;
+    line-height:1.5;margin-top:6px}
+  .whole-compare .whole-cap .frac{display:flex;margin:2px auto 0}
+  .lab-whole-btn{min-width:0}
+  .lab-whole-btn .lab-cap{white-space:normal;word-break:keep-all;line-height:1.5}
+  .lab-whole-btn .lab-cap .frac{display:flex;margin:2px auto 0}
+  .lab-cake .lab-cap{white-space:normal;word-break:keep-all;line-height:1.5}
+  .cakes-row .one-cake{min-width:0}
+  .eq-row span.note{min-width:0}
+  @media (pointer:coarse){
+    .mission-stage .whole-compare{gap:16px}
+    .whole-compare .whole-cap{font-size:.92rem}
+  }
 </style>
 <style>
   :root{
