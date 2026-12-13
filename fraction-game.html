@@ -1509,12 +1509,6 @@
   <!-- Concepts live inside each stage now (read first, then solve),
        so there is no fixed concept block below the game. -->
 
-  <!-- ===== friends / guide picker ===== -->
-  <section class="section" aria-label="함께하는 친구들">
-    <h2>함께하는 친구들</h2>
-    <p class="sub">친구를 누르면 이름을 외치며 소개해 줘요. 고른 뒤 위 말풍선의 완료를 눌러 주세요!</p>
-    <div class="friends" id="friends"></div>
-  </section>
 
   <!-- ===== lesson ===== -->
   <section class="section" aria-label="떡케이크로 배우는 분수">
@@ -7650,24 +7644,6 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,3020],"bundle-bag-5-1":[3020,5823],"bundl
   $("tabPlay").addEventListener("click", function(){ tabClick("play"); });
   $("tabCookie").addEventListener("click", function(){ tabClick("cookie"); });
 
-  /* ---------------- friends ---------------- */
-  var friendsBox = $("friends");
-  GUIDES.forEach(function(g){
-    var b = document.createElement("button");
-    b.className = "friend";
-    b.dataset.guide = g.id;
-    b.style.setProperty("--face-bg", g.tagBg);
-    b.style.setProperty("--face-fg", g.tagFg);
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", g.name+" 목소리 들어보고 고르기");
-    b.innerHTML = '<span class="selected-badge" aria-hidden="true">✓ 골랐어요</span>' +
-      '<span class="face"><img src="'+g.img+'" alt="" loading="lazy" />' +
-      '<span class="nameplate">'+g.name+"</span></span>" +
-      '<span class="trait">'+g.trait+"</span>" +
-      '<span class="tag" style="background:'+g.tagBg+";color:"+g.tagFg+'">'+g.tag+"</span>";
-    b.addEventListener("click", function(){ previewGuide(g); });
-    friendsBox.appendChild(b);
-  });
   $("confirmFriendBtn").addEventListener("click", confirmGuide);
   syncSelectionUI();
 
