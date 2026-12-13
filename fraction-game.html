@@ -8,7 +8,7 @@
 <title>꽃셈수학 분수 게임</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -1540,6 +1540,14 @@
     .opt-text .frac{font-size:1.05rem}
     .lab-controls .chip{white-space:normal;word-break:keep-all}
   }
+
+  /* refined tone + unified font (2026-12-13) */
+  :root{--bg:#FBF7F0;--bg2:#F6EFE3;--card:#FFFDF9;--card2:#FAF3E8;--ink:#57453A;--ink-soft:#8B7767;--line:#EADFCB;--pink:#D8A3B1;--pink-deep:#BE7C8E;--pink-soft:#F7E8EC;--yellow:#D9BC83;--yellow-soft:#F6ECD4;--green:#A7B795;--green-soft:#EDF1E4;--lav:#B3A6CC;--lav-soft:#EFEAF6;--peach:#D9A98F;--green-deep:#71875E;--shadow:0 8px 24px rgba(120,92,64,.10);--radius:22px}
+  @media (prefers-color-scheme:dark){:root{--bg:#2A2226;--bg2:#241D21;--card:#352B31;--card2:#3B3038;--ink:#F2E6D8;--ink-soft:#C9B6A4;--line:#4E3F48;--pink:#D8A3B1;--pink-deep:#DFA9B8;--pink-soft:#46333D;--yellow:#D9BC83;--yellow-soft:#453B2A;--green:#A7B795;--green-soft:#333D2C;--lav:#B3A6CC;--lav-soft:#3B344A;--peach:#D9A98F;--green-deep:#B9C9A6;--shadow:0 8px 24px rgba(0,0,0,.28)}}
+  body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;letter-spacing:-.01em}
+  h1,h2,h3,.jua,button,.site-nav a,.site-nav .here{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;letter-spacing:-.02em}
+  h1,h2,h3{font-weight:700}
+  button{font-weight:500}
 </style>
 </head>
 <body class="needs-friend">
