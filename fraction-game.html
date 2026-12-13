@@ -1324,6 +1324,17 @@
     .cut-line{stroke-dashoffset:0}
     *{transition:none !important}
   }
+
+  /* mobile friend cards: always 2x2 on phones and wide touch screens */
+  @media (max-width:760px){
+    .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px}
+    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
+    .picker-card .nameplate{font-size:1.15rem; padding:6px 16px 4px}
+  }
+  @media (min-width:761px) and (max-width:1100px) and (pointer:coarse){
+    .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px}
+    .picker-card img{width:clamp(84px,13vh,108px) !important; height:clamp(84px,13vh,108px) !important}
+  }
 </style>
 </head>
 <body class="needs-friend">
