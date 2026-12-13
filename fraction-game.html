@@ -1945,7 +1945,7 @@ function ensureVoicePack(done){
     var tries = 0;
     (function load(){
       var sc = document.createElement("script");
-      sc.src = "fraction-voice-" + n + ".js";
+      sc.src = "fraction-voice-" + n + ".js?v=cute3-20261213";
       sc.onerror = function(){
         if(++tries < 3){ setTimeout(load, 800 * tries); return; }
         done();
