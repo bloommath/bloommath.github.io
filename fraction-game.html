@@ -51,6 +51,18 @@
     .picker-card img,.friend img{width:62px; height:62px}
     .picker-card .trait,.friend .trait{font-size:.78rem}
   }
+  /* character without its box; roomier mission header (2026-12-13) */
+  .guide-figure{background:transparent; border:0; box-shadow:none; padding:2px 2px 6px}
+  .stage-map.mini{margin-bottom:16px; padding:18px 10px 14px}
+  .mission-top{gap:14px 16px; margin-bottom:14px; row-gap:12px}
+  .progress{gap:8px}
+  .rank-chip,.score{padding-top:8px; padding-bottom:8px}
+  @media (max-width:760px),(pointer:coarse){
+    .guide-figure{background:transparent; border:0; box-shadow:none; padding:2px 2px 5px}
+    .stage-map.mini{margin-bottom:12px; padding:12px 6px 10px}
+    .mission-top{gap:10px 12px; row-gap:10px; margin-bottom:12px}
+    .progress{gap:6px}
+  }
 </style>
 <style>
   :root{
