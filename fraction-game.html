@@ -1402,6 +1402,27 @@
     .bubble .say{padding-right:3.2rem}
     .lesson img{max-height:16rem}
   }
+  /* inline fractions are taller than one text line (numerator + bar +
+     denominator), so every title/sentence that can contain one gets
+     generous line-height and breathing room above and below: the
+     fraction must never touch the line above or below it (seen on
+     the diagnostic question title, e.g. 3/4 in the prompt) */
+  .prompt h2{line-height:1.9; padding:.22em 0 .3em; margin-top:.12em}
+  .prompt .step{margin-bottom:.3em}
+  .diag-kind{margin-bottom:.35em}
+  .story-head h2,.study-head h2,.diag-box h3{line-height:1.8; padding:.15em 0 .22em}
+  .bubble .say,.study-body,.study-note,.feedback p,.practice-text,
+  .readout p,.concept-card p,.promise p,.hint,.nl-hint,.cut-hint,
+  .lesson p,.goal-box p,.finish p,.step-card p,.story-head p,
+  .section > p.sub,.opt-text,.bloom-note,.diag-box p,.report-sec p,
+  .report-head p,.formula p{line-height:1.85}
+  .bubble .say .frac,.prompt h2 .frac,.study-body .frac,.feedback p .frac,
+  .practice-text .frac,.readout p .frac,.concept-card p .frac,
+  .promise p .frac,.hint .frac,.lesson p .frac,.goal-box p .frac,
+  .finish p .frac,.opt-text .frac,.diag-box p .frac,.report-sec p .frac{
+    margin-top:.1em; margin-bottom:.1em}
+  .options{margin-top:22px}
+  .mission-stage{margin-top:14px}
 </style>
 </head>
 <body class="needs-friend">
