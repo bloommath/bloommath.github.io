@@ -797,11 +797,11 @@
                 const size=44+(d-2)*11; // 지름 2~20cm → 화면 44~242px (손잡이까지 화면 안)
                 const flowers=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:calc(50% + ${(size/2*Math.cos(a)).toFixed(1)}px);top:calc(50% + ${(size/2*Math.sin(a)).toFixed(1)}px)">${cookie(i%3===0?'star':i%3===1?'planet':'bolt')}</div>`}).join('');
                 canvas.innerHTML = boardWrap(`<div id="circle-board" class="relative h-[300px] rounded-2xl bg-[#fffaf3] border border-[#efe4da] overflow-hidden touch-none">
-                    <div class="absolute rounded-full border-4 border-[#bcd8ea] bg-[#fff8ef] -translate-x-1/2 -translate-y-1/2" style="width:${size}px;height:${size}px;left:50%;top:50%"></div>
-                    <div class="absolute h-1 bg-brand-navy -translate-y-1/2" style="left:calc(50% - ${size/2}px);width:${size}px;top:50%"></div>
-                    ${flowers}
+                    <div id="diameter-ring" class="absolute rounded-full border-4 border-[#bcd8ea] bg-[#fff8ef] -translate-x-1/2 -translate-y-1/2" style="width:${size}px;height:${size}px;left:50%;top:50%"></div>
+                    <div id="diameter-line" class="absolute h-1 bg-brand-navy -translate-y-1/2" style="left:calc(50% - ${size/2}px);width:${size}px;top:50%"></div>
+                    <div id="diameter-flowers">${flowers}</div>
                     <div id="diameter-handle" class="absolute w-14 h-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none" style="left:calc(50% + ${size/2}px);top:50%">${cookie('rocket')}</div>
-                </div>${equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`)}`);
+                </div><div id="diameter-equation">${equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`)}</div>`);
                 attachDiameterDrag();
             }
             attachCookieDrag();
@@ -842,7 +842,31 @@
         }
         function attachDiameterDrag(){
             const board=document.getElementById('circle-board'), handle=document.getElementById('diameter-handle'); if(!board||!handle) return;
-            handle.addEventListener('pointerdown',e=>{handle.setPointerCapture(e.pointerId); const move=ev=>{const r=board.getBoundingClientRect(); const ratio=Math.abs(ev.clientX-(r.left+r.width/2))/(r.width/2); const px=ratio*r.width; const d=Math.max(2,Math.min(20,Math.round((px-44)/11)+2)); if(d!==simState.g6b_diameter){simState.g6b_diameter=d;refreshSim();}}; const up=()=>{handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',up);}; handle.addEventListener('pointermove',move); handle.addEventListener('pointerup',up);});
+            // 드래그 중에는 전체를 다시 그리지 않고 원·손잡이·수식만 갱신한다.
+            // (다시 그리면 손잡이 요소가 교체되어 드래그가 중간에 끊긴다.)
+            const paint=d=>{
+                const size=44+(d-2)*11;
+                const ring=document.getElementById('diameter-ring'), line=document.getElementById('diameter-line'),
+                      fl=document.getElementById('diameter-flowers'), eq=document.getElementById('diameter-equation');
+                if(ring){ring.style.width=size+'px';ring.style.height=size+'px';}
+                if(line){line.style.left=`calc(50% - ${size/2}px)`;line.style.width=size+'px';}
+                if(fl){fl.innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:calc(50% + ${(size/2*Math.cos(a)).toFixed(1)}px);top:calc(50% + ${(size/2*Math.sin(a)).toFixed(1)}px)">${cookie(i%3===0?'star':i%3===1?'planet':'bolt')}</div>`}).join('');}
+                handle.style.left=`calc(50% + ${size/2}px)`;
+                if(eq) eq.innerHTML=equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`);
+            };
+            handle.addEventListener('pointerdown',e=>{
+                e.preventDefault();
+                const startX=e.clientX, startD=simState.g6b_diameter;
+                // 6px 끌 때마다 지름 1cm: 조금만 끌어도 2cm~20cm 끝까지 닿는다.
+                const move=ev=>{
+                    const d=Math.max(2,Math.min(20,Math.round(startD+(ev.clientX-startX)/6)));
+                    if(d!==simState.g6b_diameter){simState.g6b_diameter=d;paint(d);}
+                };
+                const up=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);};
+                document.addEventListener('pointermove',move);
+                document.addEventListener('pointerup',up);
+                document.addEventListener('pointercancel',up);
+            });
         }
 
     </script>
