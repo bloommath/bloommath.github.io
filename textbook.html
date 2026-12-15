@@ -732,7 +732,7 @@
                     <div class="flex justify-center">${tray('mint','민트 꽃 쿠키','')}</div>`;
                 const cells = [];
                 for (let r=0;r<4;r++) for (let c=0;c<6;c++) {
-                    const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${c}`;
+                    const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${5-c}`;
                     const filled = left ? simState.g5_cells.includes(key) : (simState.g5_type==='선대칭' ? simState.g5_cells.includes(key) : simState.g5_cells.includes(pointKey));
                     cells.push(`<button type="button" ${left?`data-drop="g5:${key}" onclick="g5Remove('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#5aa88a]':''} border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%2?'star':'mint'):''}</button>`);
                 }
