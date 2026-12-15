@@ -124,7 +124,7 @@
   footer .copyright{ font-size:13.5px; color:var(--ink-soft); }
 
   @media (max-width: 760px){
-    nav.links{ display:none; }
+    .nav-inner{ flex-wrap:wrap; padding:12px 16px; gap:8px 14px; } nav.links{ display:flex; gap:16px; flex-wrap:wrap; } nav.links a{ font-size:14px; white-space:nowrap; }
     .greeting-panel{ grid-template-columns:1fr; padding:34px 26px; text-align:center; }
     .signature{ text-align:center; }
     .value-row{ grid-template-columns:1fr; }
@@ -144,6 +144,7 @@
       <a href="index.html#brand">브랜드 소개</a>
       <a href="greeting.html" class="active">인사말</a>
       <a href="textbook.html">교재안</a>
+      <a href="game.html">분수 게임</a>
     </nav>
   </div>
 </header>
