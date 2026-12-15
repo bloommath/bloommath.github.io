@@ -104,6 +104,12 @@
     box-shadow:0 30px 60px -20px rgba(107,74,58,0.25); border:1px solid rgba(255,255,255,0.6);
   }
   .hero-visual .frame img{ border-radius:20px; }
+  .hero-characters{ display:flex; align-items:flex-end; justify-content:center; gap:2%; min-height:340px; padding:34px 8px 18px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7 0%,#FFF6EA 100%); overflow:hidden; }
+  .hero-characters img{ width:23%; height:auto; border-radius:0; transform-origin:50% 100%; animation:hero-hop 1.8s ease-in-out infinite; will-change:transform; }
+  .hero-characters img:nth-child(2){ animation-duration:1.65s; animation-delay:.22s; }
+  .hero-characters img:nth-child(3){ animation-duration:1.95s; animation-delay:.45s; }
+  .hero-characters img:nth-child(4){ animation-duration:1.75s; animation-delay:.68s; }
+  @keyframes hero-hop{ 0%,100%{ transform:translateY(0) rotate(0deg);} 35%{ transform:translateY(-11px) rotate(-1.2deg);} 55%{ transform:translateY(-13px) rotate(1deg);} 75%{ transform:translateY(-3px) rotate(0deg);} }
   .hero-visual .caption{ text-align:center; margin-top:16px; font-size:14.5px; color:var(--ink-soft); }
   .float-dot{ position:absolute; border-radius:50%; opacity:.85; }
   .fd1{ width:20px; height:20px; background:var(--yellow); top:-8px; left:30%; animation: bob 6s ease-in-out infinite; }
@@ -235,6 +241,7 @@
     .hero-ctas{ justify-content:center; }
     .tag-row{ justify-content:center; }
     .hero-visual{ max-width:460px; margin:24px auto 0; }
+    .hero-characters{ min-height:240px; padding-top:24px; }
     .brand-grid{ grid-template-columns:1fr; }
     .mini-grid{ grid-template-columns:1fr; }
     .week-grid{ grid-template-columns:1fr; }
@@ -290,7 +297,12 @@
       <div class="float-dot fd1"></div>
       <div class="float-dot fd2"></div>
       <div class="frame">
-        <img src="assets/hero-cake.svg" alt="꽃셈수학 캐릭터들이 케이크 모형 앞에 모여있는 모습">
+        <div class="hero-characters" role="img" aria-label="꽃분이, 셈이, 블루미, 피오니가 살짝 뛰어노는 모습">
+          <img src="assets/hero-kkotbuni.svg" alt="">
+          <img src="assets/hero-semi.svg" alt="">
+          <img src="assets/hero-bloomi.svg" alt="">
+          <img src="assets/hero-peony.svg" alt="">
+        </div>
       </div>
       <p class="caption">🌸 함께 배우고, 함께 피우는 우리들의 수학 정원 🌸</p>
     </div>
