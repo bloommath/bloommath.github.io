@@ -106,12 +106,12 @@
     box-shadow:0 30px 60px -20px rgba(107,74,58,0.25); border:1px solid rgba(255,255,255,0.6);
   }
   .hero-visual .frame img{ border-radius:20px; }
-  .hero-characters{ position:relative; display:flex; align-items:flex-end; justify-content:center; gap:2%; min-height:340px; padding:34px 8px 78px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7 0%,#FFF6EA 100%); overflow:hidden; }
+  .hero-characters{ position:relative; display:flex; align-items:flex-end; justify-content:center; gap:2%; min-height:340px; padding:34px 8px 92px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7 0%,#FFF6EA 100%); overflow:hidden; }
   .hero-characters .hero-character{ position:relative; z-index:1; width:23%; height:auto; border-radius:0; transform-origin:50% 100%; animation:hero-hop 1.8s ease-in-out infinite; }
   .hero-characters .hero-character:nth-child(2){ animation-duration:1.65s; animation-delay:.22s; }
   .hero-characters .hero-character:nth-child(3){ animation-duration:1.95s; animation-delay:.45s; }
   .hero-characters .hero-character:nth-child(4){ animation-duration:1.75s; animation-delay:.68s; }
-  .hero-characters .hero-cake{ position:absolute; z-index:2; left:50%; bottom:8px; width:44%; max-width:270px; height:auto; border-radius:0; transform:translateX(-50%); pointer-events:none; }
+  .hero-characters .hero-cake{ position:absolute; z-index:2; left:50%; bottom:6px; width:36%; max-width:210px; height:auto; border-radius:0; transform:translateX(-50%); pointer-events:none; }
   .hero-characters.paused .hero-character,.hero-characters.paused ~ .float-dot{ animation-play-state:paused; }
   @keyframes hero-hop{ 0%,100%{ transform:translateY(0) rotate(0deg);} 35%{ transform:translateY(-11px) rotate(-1.2deg);} 55%{ transform:translateY(-13px) rotate(1deg);} 75%{ transform:translateY(-3px) rotate(0deg);} }
   .hero-visual .caption{ text-align:center; margin-top:16px; font-size:15.5px; color:var(--ink-soft); }
@@ -248,8 +248,8 @@
     .hero-ctas{ order:5; justify-content:center; margin-top:20px; }
     .tag-row{ order:6; justify-content:center; margin-top:18px; }
     .hero-visual .frame{ padding:10px; border-radius:26px; }
-    .hero-characters{ min-height:185px; padding:14px 4px 48px; }
-    .hero-characters .hero-cake{ width:42%; bottom:4px; }
+    .hero-characters{ min-height:185px; padding:14px 4px 56px; }
+    .hero-characters .hero-cake{ width:38%; bottom:4px; }
     .hero-visual .caption{ margin-top:8px; font-size:13.5px; line-height:1.5; }
     .brand-grid{ grid-template-columns:1fr; }
     .mini-grid{ grid-template-columns:1fr; }
