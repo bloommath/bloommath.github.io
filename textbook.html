@@ -146,8 +146,8 @@
                     <i class="fa-solid fa-lightbulb"></i> 시각화 가이드
                 </h3>
                 <p class="text-sm text-[#8c6e58] leading-relaxed">
-                    오른쪽 패널의 <strong>'수학 기하 시뮬레이터'</strong>를 조작하여 수량 배합, 각도, 대칭, 비례 관계를 앙금 모델로 시각화해 보세요.
-                    <strong>'AI 실물 사진 생성기'</strong>를 통해 단원별 실제 앙금플라워 사진을 AI 기술로 실시간 도출할 수 있습니다.
+                    가운데 패널의 <strong>'실시간 기하학 앙금 시뮬레이터'</strong>를 조작하여 선택한 학년의 수학 주제를 앙금 모델로 시각화해 보세요.
+                    오른쪽 <strong>'AI 앙금플라워 사진 생성기'</strong>에서는 같은 학년의 주차별 앙금플라워 사진을 AI로 만들 수 있습니다.
                 </p>
             </div>
         </aside>
@@ -201,7 +201,7 @@
                         <h3 class="font-serif font-bold text-lg text-brand-clay flex items-center gap-2">
                             <i class="fa-solid fa-wand-magic-sparkles text-brand-rose"></i> AI 앙금플라워 사진 생성기
                         </h3>
-                        <span class="text-sm bg-brand-warm text-brand-gold px-2 py-1 rounded">Gemini 2.5 Flash Image</span>
+                        <span class="text-sm bg-brand-warm text-brand-gold px-2 py-1 rounded">AI 이미지 생성</span>
                     </div>
 
                     <div class="space-y-4 flex-grow flex flex-col justify-between">
@@ -532,6 +532,8 @@
 
         // Active Grade State Track
         let currentGrade = 1;
+        // Keep the generator's first choice aligned with each grade's simulator topic.
+        const defaultAiWeekByGrade = { 1: 6, 2: 3, 3: 11, 4: 6, 5: 17, 6: 6 };
 
         // Initialize Workspace with Grade 1 on Load
         window.onload = function() {
@@ -570,6 +572,7 @@
                 const opt = document.createElement("option");
                 opt.value = item.week;
                 opt.text = `${item.week}주차: ${item.concept} (${item.activity})`;
+                opt.selected = item.week === defaultAiWeekByGrade[gradeNum];
                 weekSelect.appendChild(opt);
             });
 
@@ -1102,11 +1105,15 @@
         async function triggerAiGeneration() {
             const container = document.getElementById("ai-photo-container");
             const select = document.getElementById("ai-week-select");
+            const generateButton = document.getElementById("ai-generate-btn");
+            if (generateButton.disabled) return;
+            generateButton.disabled = true;
             const activeWeek = select.value;
             const gradeData = db[currentGrade];
             const timelineItem = gradeData.timeline.find(item => item.week == activeWeek);
 
             if (!timelineItem) {
+                generateButton.disabled = false;
                 openModal("오류", "선택된 주차 데이터를 찾을 수 없습니다.");
                 return;
             }
@@ -1137,7 +1144,7 @@
                     <div class="relative w-full h-full flex flex-col items-center justify-center animate-fade-in">
                         <img src="${generatedImgUrl}" alt="${timelineItem.concept}" class="w-full h-auto max-h-[220px] object-cover rounded-xl border border-[#e8e2da] shadow-sm">
                         <div class="absolute bottom-2 left-2 bg-brand-clay bg-opacity-80 text-white px-2 py-1 rounded text-[12px] font-bold">
-                            실제 AI 도출 사진 (${timelineItem.concept})
+                            AI 생성 사진 (${timelineItem.concept})
                         </div>
                     </div>
                 `;
@@ -1151,49 +1158,83 @@
                         <p class="text-[12px] text-brand-gold leading-relaxed break-all">
                             오류 내용: ${(error && error.message) ? error.message : String(error)}
                         </p>
-                        <button onclick="resetAiPhotoPlaceholder()" class="bg-brand-gold text-white px-3 py-1 rounded-lg text-[12px]">
+                        <button onclick="triggerAiGeneration()" class="bg-brand-gold text-white px-3 py-1 rounded-lg text-[12px]">
                             다시 시도
                         </button>
                     </div>
                 `;
+            } finally {
+                generateButton.disabled = false;
             }
         }
 
-        // Gemini 2.5 Flash Image ("Nano Banana") generation, routed through
-        // our own proxy server so the real API key stays server-side.
+        // Primary path: our own proxy, so the Gemini API key stays server-side.
+        // If that proxy is unreachable (for example its CORS origin setting
+        // does not match this site yet), fall back to a keyless image service
+        // with stricter content filtering. No API key is ever placed in this
+        // public page. The fallback is rate-limited and may add a small logo.
         async function generateImage(promptText) {
+            try {
+                return await generateImageViaProxy(promptText);
+            } catch (proxyError) {
+                console.warn("Image proxy unavailable; using keyless fallback.", proxyError);
+                return generateImageViaKeylessFallback(promptText);
+            }
+        }
+
+        async function generateImageViaProxy(promptText) {
             if (!PROXY_URL) {
                 throw new Error("PROXY_URL is not configured yet.");
             }
-            let delay = 1000;
-            for (let i = 0; i < 5; i++) {
-                try {
-                    const response = await fetch(PROXY_URL, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ prompt: promptText })
-                    });
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 45000);
+            try {
+                const response = await fetch(PROXY_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt: promptText }),
+                    signal: controller.signal
+                });
 
-                    if (!response.ok) {
-                        let detail = "";
-                        try {
-                            const errJson = await response.json();
-                            detail = errJson?.error || "";
-                        } catch {}
-                        throw new Error("HTTP " + response.status + (detail ? " - " + detail : ""));
-                    }
-
-                    const result = await response.json();
-                    if (result?.data) {
-                        const mime = result.mimeType || "image/png";
-                        return `data:${mime};base64,${result.data}`;
-                    }
-                    throw new Error("Invalid response format");
-                } catch (error) {
-                    if (i === 4) throw error; // All retries failed, bubble up error
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2; // Double delay for exponential backoff
+                if (!response.ok) {
+                    let detail = "";
+                    try {
+                        const errJson = await response.json();
+                        detail = errJson?.error || "";
+                    } catch {}
+                    throw new Error("HTTP " + response.status + (detail ? " - " + detail : ""));
                 }
+
+                const result = await response.json();
+                if (result?.data) {
+                    const mime = result.mimeType || "image/png";
+                    return `data:${mime};base64,${result.data}`;
+                }
+                throw new Error("Invalid response format");
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        }
+
+        async function generateImageViaKeylessFallback(promptText) {
+            const seed = Math.floor(Date.now() / 1000) % 1000000;
+            const fallbackUrl = "https://image.pollinations.ai/prompt/" +
+                encodeURIComponent(promptText) +
+                `?width=768&height=576&seed=${seed}&safe=true`;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 90000);
+            try {
+                const response = await fetch(fallbackUrl, { signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error("무료 AI 생성 한도에 걸렸을 수 있어요. 잠시 뒤 다시 눌러 주세요. (HTTP " + response.status + ")");
+                }
+                const blob = await response.blob();
+                if (!blob.type.startsWith("image/") || blob.size < 1024) {
+                    throw new Error("생성된 이미지를 받지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+                }
+                return URL.createObjectURL(blob);
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
     </script>
