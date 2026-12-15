@@ -107,11 +107,11 @@
   }
   .hero-visual .frame img{ border-radius:20px; }
   .hero-characters{ position:relative; display:flex; align-items:flex-end; justify-content:center; gap:2%; min-height:340px; padding:34px 8px 92px; border-radius:20px; background:linear-gradient(180deg,#FFFDF7 0%,#FFF6EA 100%); overflow:hidden; }
-  .hero-characters .hero-character{ position:relative; z-index:1; width:23%; height:auto; border-radius:0; transform-origin:50% 100%; animation:hero-hop 1.8s ease-in-out infinite; }
+  .hero-characters .hero-character{ position:relative; z-index:2; width:23%; height:auto; border-radius:0; transform-origin:50% 100%; animation:hero-hop 1.8s ease-in-out infinite; }
   .hero-characters .hero-character:nth-child(2){ animation-duration:1.65s; animation-delay:.22s; }
   .hero-characters .hero-character:nth-child(3){ animation-duration:1.95s; animation-delay:.45s; }
   .hero-characters .hero-character:nth-child(4){ animation-duration:1.75s; animation-delay:.68s; }
-  .hero-characters .hero-cake{ position:absolute; z-index:2; left:50%; bottom:6px; width:36%; max-width:210px; height:auto; border-radius:0; transform:translateX(-50%); pointer-events:none; }
+  .hero-characters .hero-cake{ position:absolute; z-index:1; left:50%; bottom:6px; width:38%; max-width:210px; height:auto; border-radius:0; transform:translateX(-50%); pointer-events:none; }
   .hero-characters.paused .hero-character,.hero-characters.paused ~ .float-dot{ animation-play-state:paused; }
   @keyframes hero-hop{ 0%,100%{ transform:translateY(0) rotate(0deg);} 35%{ transform:translateY(-11px) rotate(-1.2deg);} 55%{ transform:translateY(-13px) rotate(1deg);} 75%{ transform:translateY(-3px) rotate(0deg);} }
   .hero-visual .caption{ text-align:center; margin-top:16px; font-size:15.5px; color:var(--ink-soft); }
@@ -311,7 +311,7 @@
           <img class="hero-character" src="assets/hero-semi.svg" srcset="assets/hero-semi.svg 240w, assets/hero-semi-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="362" decoding="async">
           <img class="hero-character" src="assets/hero-bloomi.svg" srcset="assets/hero-bloomi.svg 240w, assets/hero-bloomi-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="313" decoding="async">
           <img class="hero-character" src="assets/hero-peony.svg" srcset="assets/hero-peony.svg 240w, assets/hero-peony-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="324" decoding="async">
-          <img class="hero-cake" src="assets/hero-cake-front.svg" srcset="assets/hero-cake-front.svg 420w, assets/hero-cake-front-hq.svg 548w" sizes="(max-width:900px) 160px, 240px" alt="" width="548" height="300" decoding="async">
+          <img class="hero-cake" src="assets/hero-cake-front-v2.svg" srcset="assets/hero-cake-front-v2.svg 420w, assets/hero-cake-front-v2-hq.svg 548w" sizes="(max-width:900px) 160px, 240px" alt="" width="548" height="300" decoding="async">
         </div>
       </div>
       <p class="caption">🌸 함께 배우고, 함께 피우는 우리들의 수학 정원 🌸</p>
