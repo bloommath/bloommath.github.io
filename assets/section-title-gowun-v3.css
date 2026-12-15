@@ -6,3 +6,11 @@
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+
+.page-hero h1.greeting-title {
+  font-family: 'Gowun Dodum', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(17px, 5.6vw, 30px) !important;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
