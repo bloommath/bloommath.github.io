@@ -267,7 +267,7 @@
       <a href="game.html">분수 게임</a>
       <a href="franchise.html">가맹점 모집</a>
     </nav>
-    <a href="#contact" class="btn btn-primary btn-sm">문의하기</a>
+    <a href="#contact" class="btn btn-primary btn-sm">수학 고민 상담</a>
   </div>
 </header>
 
@@ -395,71 +395,10 @@
 
 <section class="section reveal" id="contact">
   <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h3>문의하기</h3>
-        <p class="desc">시범 수업, 학년별 커리큘럼 상담, 공방·체험 문의를 받을 수 있도록 구성한 영역입니다. 현재는 정적 HTML 시안이며, 실제 접수 기능은 추가 연동이 필요합니다.</p>
-        <div class="info-block">
-          <h5>상담 가능 주제</h5>
-          <p>시범 수업, 학년별 상담, 재료 문의, 프로그램 도입 상담</p>
-        </div>
-        <div class="info-block">
-          <h5>페이지 상태</h5>
-          <p>실제 HTML 텍스트·버튼 기반 재구성 완료</p>
-        </div>
-        <div class="info-block">
-          <h5>다음 작업 예시</h5>
-          <p>실제 연락처 삽입, 카카오채널 연결, 문의 흐름 전송 기능 추가</p>
-        </div>
-      </div>
-
-      <div class="contact-card">
-        <h3>상담 남기기</h3>
-        <form id="inquiryForm">
-          <div class="field-grid">
-            <div class="field">
-              <label for="parentName">학부모 성함</label>
-              <input id="parentName" type="text" placeholder="예: 김민지">
-            </div>
-            <div class="field">
-              <label for="childGrade">자녀 학년</label>
-              <select id="childGrade">
-                <option>초등 1학년</option>
-                <option>초등 2학년</option>
-                <option>초등 3학년</option>
-                <option>초등 4학년</option>
-                <option>초등 5학년</option>
-                <option>초등 6학년</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-grid">
-            <div class="field">
-              <label for="phone">연락처</label>
-              <input id="phone" type="text" placeholder="예: 010-0000-0000">
-            </div>
-            <div class="field">
-              <label for="topic">문의 주제</label>
-              <select id="topic">
-                <option>시범 수업 문의</option>
-                <option>학년별 커리큘럼 상담</option>
-                <option>재료·조형 문의</option>
-                <option>프로그램 도입 상담</option>
-              </select>
-            </div>
-          </div>
-          <div class="field" style="margin-bottom:16px;">
-            <label for="message">문의 내용</label>
-            <textarea id="message" placeholder="상담 받고 싶은 내용을 적어주세요."></textarea>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">문의 남기기</button>
-            <a href="#top" class="btn btn-ghost">맨 위로</a>
-          </div>
-          <p class="form-success" id="formSuccess">문의가 접수되었습니다. 빠르게 연락드릴게요 🌸</p>
-        </form>
-        <p class="form-note">본 페이지는 정적 시안으로, 실제 운영 시에는 개인정보 수집 문구와 전송 동의 절차가 함께 추가되어야 합니다.</p>
-      </div>
+    <div class="contact-card" style="max-width:720px; margin:0 auto; text-align:center;">
+      <h3>수학 고민 상담</h3>
+      <p class="desc">아이 수학 때문에 고민이 있으시면 네이버 블로그에 비밀댓글로 남겨 주세요. 다른 사람에게 보이지 않게 읽고 답해 드릴게요.</p>
+      <a href="https://blog.naver.com/seryue" class="btn btn-primary" target="_blank" rel="noopener noreferrer">네이버 블로그에서 비밀댓글 남기기</a>
     </div>
   </div>
 </section>
@@ -572,11 +511,6 @@ curriculum.forEach((g,i)=>{
 });
 renderGrade(0);
 
-// ---- Contact form ----
-document.getElementById('inquiryForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  document.getElementById('formSuccess').style.display = 'block';
-});
 
 // ---- Scroll reveal ----
 const revealEls = document.querySelectorAll('.reveal');
