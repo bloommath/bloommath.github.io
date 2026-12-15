@@ -577,16 +577,18 @@
             table.innerHTML = tableHTML;
         }
 
-        // ----------------- 파스텔 클레이 꽃쿠키 그래픽 직접 조작 시뮬레이터 -----------------
-        const COOKIE_COLORS = {
-            pink:     { petal:'#f7c3d4', deep:'#e58ca8', light:'#ffe3ee', center:'#fff3f7', dot:'#d96e86' },
-            blue:     { petal:'#bcdcf5', deep:'#84b8dd', light:'#e3f2fd', center:'#f2f9ff', dot:'#6ea8cf' },
-            purple:   { petal:'#d9c8f2', deep:'#b198dd', light:'#efe7fc', center:'#faf6ff', dot:'#9a7fc9' },
-            lavender: { petal:'#e2d5f5', deep:'#bda6e0', light:'#f4eefc', center:'#fcf9ff', dot:'#a68ccb' },
-            sky:      { petal:'#c4e2f7', deep:'#8fc0e4', light:'#e8f4fd', center:'#f4fbff', dot:'#72a9d2' },
-            peri:     { petal:'#c3cbf2', deep:'#939fd9', light:'#e7eafc', center:'#f6f7ff', dot:'#7d8bc7' }
+        // ----------------- 누끼 꽃쿠키 직접 조작 시뮬레이터 -----------------
+        const COOKIE_IMG = {
+            pink: 'assets/cookie-pink.svg',
+            blue: 'assets/cookie-blue.svg',
+            purple: 'assets/cookie-purple.svg',
+            lavender: 'assets/cookie-lavender.svg',
+            sky: 'assets/cookie-sky.svg',
+            peri: 'assets/cookie-periwinkle.svg'
         };
-        let cookieUid = 0;
+        function cookie(color, cls='w-full h-full') {
+            return `<img src="${COOKIE_IMG[color]}" alt="앙금 꽃쿠키" draggable="false" class="${cls} object-contain pointer-events-none select-none" style="display:block;background:transparent;filter:drop-shadow(0 3px 3px rgba(122,90,70,.20))">`;
+        }
         let simState = {
             g1_slots: ['pink','pink','pink','pink','pink','pink','pink','blue','blue','blue'],
             g1_color: 'pink',
@@ -603,18 +605,6 @@
             g6b_diameter: 10
         };
 
-        function cookie(color, cls='w-full h-full') {
-            const c = COOKIE_COLORS[color] || COOKIE_COLORS.pink;
-            const id = 'ck' + (++cookieUid);
-            const petal = 'M50 53 C37 46 32 30 38.5 17 C42.5 8.5 57.5 8.5 61.5 17 C68 30 63 46 50 53 Z';
-            const shine = 'M50 44 C43 38 40.5 28 43.5 19 C45.5 14 50 12.5 52 15 C47 21 46 33 50 44 Z';
-            const petals = [0,90,180,270].map(a =>
-                `<g transform="rotate(${a} 50 50)"><path d="${petal}" fill="url(#${id})" stroke="${c.deep}" stroke-width="1.6" stroke-linejoin="round"/><path d="${shine}" fill="#ffffff" opacity="0.35"/></g>`
-            ).join('');
-            const dots = [[50,50],[43.5,46],[56.5,46],[43.5,54],[56.5,54],[50,43],[50,57]]
-                .map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===0?4.6:3.1}" fill="${i===0?c.center:c.dot}" opacity="${i===0?1:0.75}"/>`).join('');
-            return `<svg viewBox="0 0 100 100" role="img" aria-label="파스텔 꽃쿠키" class="${cls} pointer-events-none select-none" style="display:block;overflow:visible;filter:drop-shadow(0 3px 3px rgba(122,90,70,.22))"><defs><radialGradient id="${id}" cx="42%" cy="34%" r="78%"><stop offset="0%" stop-color="${c.light}"/><stop offset="62%" stop-color="${c.petal}"/><stop offset="100%" stop-color="${c.deep}"/></radialGradient></defs>${petals}<circle cx="50" cy="50" r="10.5" fill="${c.center}" stroke="${c.deep}" stroke-width="1.2"/>${dots}</svg>`;
-        }
         function tray(color, label, action, selected=false) {
             return `<button type="button" onclick="${action}" class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#d96e86] bg-[#fff3f6]':'border-[#e8e2da] bg-[#fffaf3]'} px-3 py-2 touch-none" data-drag-color="${color}" aria-label="${label} 쿠키 고르기">
                 <span class="block w-14 h-14">${cookie(color)}</span><span class="text-xs font-bold text-brand-clay">${label}</span></button>`;
@@ -679,8 +669,7 @@
                 const [h,t,o] = simState.g2_counts;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키를 끌어 백·십·일 칸에 놓으세요. 칸 속 쿠키를 누르면 하나 빠져요.</div>
                     <div class="flex justify-center">${tray('lavender','꽃 쿠키',"g2Add(2)")}</div>`;
-                canvas.innerHTML = boardWrap(`<div class="flex flex-col items-center mb-3"><img src="assets/place-value-board.svg" alt="앙금꽃 자릿값 판 참고 사진" class="w-44 max-w-full rounded-2xl border border-[#efe4da]"><span class="text-[11px] text-brand-gold mt-1">참고 사진</span></div>
-                    <div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
                     <div data-drop="g2:${col}" class="rounded-2xl bg-white border border-[#e8e2da] p-2 min-h-[150px]">
                         <div class="text-center font-bold text-brand-clay mb-2">${label}의 자리 · ${simState.g2_counts[col]}</div>
                         <div class="grid grid-cols-3 gap-1">${Array.from({length:simState.g2_counts[col]},(_,i)=>`<button type="button" onclick="g2Remove(${col})" class="aspect-square" aria-label="${label}의 자리 쿠키 빼기">${cookie(col===0?'lavender':col===1?'peri':'sky')}</button>`).join('')}</div>
