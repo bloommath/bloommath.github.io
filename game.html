@@ -3527,7 +3527,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
     { name:"개념", title:"1단계 · 개념 꽃밭", color:"#f49bb4",
       goal:"<b>1단계 개념!</b> 분수의 뜻을 배워 보자!",
       goalKey:"stage1-goal",
-      concepts:["분수의 의미","똑같이 나누기","단위분수","진분수·가분수·대분수","크기 비교","전체가 다르면"],
+      concepts:["분수의 의미","단위분수","진분수·가분수·대분수","크기 비교","전체가 다르면"],
       clear:"<b>1단계 개념 완성!</b> 분수의 약속을 잘 알게 됐어. 이제 2단계 활용이 열렸어!",
       clearKey:"stage1-clear",
       missions:[
@@ -3767,7 +3767,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
   /* ---------- stage concepts: read first, then solve ----------
      Every mission was checked against these cards so no mission
      needs a concept its stage never taught:
-       1단계 paint/read(의미) · equal-parts(똑같이 나누기) ·
+       1단계 paint/read/equal-parts(의미: 전체는 1·똑같이 나누기) ·
              unit big/small(단위분수) · mixed(진·가·대분수) ·
              compare(크기 비교) · whole-size(전체가 다르면)
        2단계 cookie bundle(묶음 분수) · amount x2 + life(전체의
@@ -3796,8 +3796,8 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
      that many equal pieces at once, 조각 칠하기 paints slices so
      the numerator is felt in the fingers. 똑같지 않게 잘라 보기,
      which shows unequal pieces that are not a fraction, lives only
-     on the 똑같이 나누기 card where that contrast is the concept;
-     the 전체는 1 and 단위분수 cards never offer it. Every cut
+     on the merged 전체는 1·똑같이 나누기 card, where that contrast
+     is the concept; the 단위분수 card never offers it. Every cut
      is explained in the bubble in the guide's recorded voice,
      reusing the free-play denom clips ("좋아, 전체 1을 4조각으로
      똑같이 나눴어. 한 조각은 4분의 1이야.") so the voice never
@@ -3918,7 +3918,8 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
       : "케이크를 톡톡 누르면 자르는 선이 하나씩 생겨요");
     if(paintMode) bindSlices(cake, paintCutSlice);
     $("cutCaption").innerHTML = cutCaptionHTML();
-    /* 전체는 1 card only (the span exists nowhere else): its body
+    /* merged 전체는 1·똑같이 나누기 card only (the span exists
+       nowhere else): its body
        follows the cake as it is cut and painted, so the words
        never keep saying "나누기 전" over a cut, painted cake */
     var paintedCount = cutLab.painted.filter(Boolean).length;
@@ -5050,14 +5051,23 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
   }
 
   var LESSONS = [
-    [ { title:"분수의 의미 · 전체는 1", nav:"전체는 1", chip:0,
-        keys:["listen-promise-0"],
+    [ { title:"분수의 의미 · 전체는 1, 똑같이 나누기", nav:"전체는 1·똑같이 나누기", chip:0,
+        /* one card, one flow: the whole is 1, and a fraction is
+           that whole cut into equal pieces. Both recorded clips
+           chain in order, so the voice is unchanged; keyTexts
+           keeps each segment's words matching its own clip */
+        keys:["listen-promise-0","listen-equal-parts"],
+        keyTexts:["나누기 전 떡케이크 한 개가 전체, 즉 1이에요.",
+                  "분수는 전체를 똑같이 나눈 조각으로 나타내요. 조각 크기가 다르면 조각 수만 세어서 분수로 나타낼 수 없어요."],
         /* live numbers (renderCutLab rewrites .whole-one-body-live
            as the cake is cut and painted); opens uncut, matching
-           the recorded voice */
-        body:'<span class="whole-one-body-live">나누기 전 떡케이크 한 개가 전체, 즉 <b>1</b>이에요.</span>',
-        cutLab:{d:1, painted:0, mode:"cut"},
-        visual:function(){ return cutLabHTML(); } },
+           the recorded voice, and 똑같지 않게 잘라 보기 keeps the
+           unequal-pieces contrast from the old second card */
+        body:'<span class="whole-one-body-live">나누기 전 떡케이크 한 개가 전체, 즉 <b>1</b>이에요.</span> 분수는 전체를 <b>똑같이 나눈</b> 조각으로 나타내요. 조각 크기가 다르면 조각 수만 세어서 분수로 나타낼 수 없어요.',
+        note:"먼저 조각 크기가 모두 같은지 살펴보세요!",
+        noteKey:"note-equal-parts",
+        cutLab:{d:1, painted:0, mode:"cut", allowUnequal:true},
+        visual:function(){ return cutLabHTML(true); } },
       { title:"분수의 의미 · 아래 숫자, 분모", nav:"분모", chip:0,
         keys:["layer-den"],
         body:"아래층은 떡케이크, 위층은 앙금꽃! <b>전체 자른 개수</b>는 <b>아래</b>에 써요. 그게 <b>분모</b>예요.",
@@ -5072,31 +5082,24 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
         say:"위층 앙금꽃을 세어 봐! 꽃 올린 개수는 위에 써요. 그게 분자예요. 꽃 세 개면 사분의 삼이 돼요.",
         layerLab:{d:4, flowers:3, mode:"flower"},
         visual:function(){ return layerLabHTML("flower"); } },
-      { title:"똑같이 나누기", nav:"똑같이 나누기", chip:1,
-        keys:["listen-equal-parts"],
-        body:"분수는 전체를 <b>똑같이 나눈</b> 조각으로 나타내요. 조각 크기가 다르면 조각 수만 세어서 분수로 나타낼 수 없어요.",
-        note:"먼저 조각 크기가 모두 같은지 살펴보세요!",
-        noteKey:"note-equal-parts",
-        cutLab:{d:4, painted:1, mode:"cut", allowUnequal:true},
-        visual:function(){ return cutLabHTML(true); } },
-      { title:"단위분수", nav:"단위분수", chip:2,
+      { title:"단위분수", nav:"단위분수", chip:1,
         keys:["listen-unit"],
         body:"분자가 <b>1</b>인 분수예요. 많이 나눌수록 한 조각이 작아져서 2분의 1이 4분의 1보다, 4분의 1이 8분의 1보다 커요.",
         note:"단위분수는 한 조각만!",
         noteKey:"unit-one",
         cutLab:{d:2, painted:1, mode:"cut", unitOnly:true},
         visual:function(){ return cutLabHTML(); } },
-      { title:"진분수·가분수·대분수", nav:"진·가·대분수", chip:3,
+      { title:"진분수·가분수·대분수", nav:"진·가·대분수", chip:2,
         keys:["listen-types"],
         body:"<b>진분수</b>는 1보다 작고, <b>가분수</b>는 1과 같거나 커요. <b>대분수</b>는 자연수와 진분수를 함께 쓴 분수예요.",
         lab:"types",
         visual:function(){ return labHTML("types"); } },
-      { title:"크기 비교", nav:"크기 비교", chip:4,
+      { title:"크기 비교", nav:"크기 비교", chip:3,
         keys:["listen-compare"],
         body:"분모가 같으면 <b>분자가 큰 쪽</b>이 커요. 단위분수는 <b>분모가 작은 쪽</b>이 커요.",
         lab:"compare",
         visual:function(){ return labHTML("compare"); } },
-      { title:"전체가 다르면 양도 달라요", nav:"전체가 다르면", chip:5,
+      { title:"전체가 다르면 양도 달라요", nav:"전체가 다르면", chip:4,
         keys:["listen-whole-size"],
         /* live numbers (renderWhole rewrites .whole-size-body-live);
            opens at 2분의 1, matching the recorded voice */
@@ -5642,7 +5645,7 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
      numbers, petal slot, variant/review flags) is stored and the
      mission is rebuilt from it on load. */
   var SAVE_KEY = "bloommath-fraction-save-v1";
-  var SAVE_VERSION = 1;
+  var SAVE_VERSION = 2;
   function clonePlain(v){
     return v == null ? v : JSON.parse(JSON.stringify(v));
   }
@@ -5855,8 +5858,8 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
     if(card.cutLab){
       cutLab.d = saved.cut.d; cutLab.unequal = !!saved.cut.unequal;
       cutLab.mode = saved.cut.mode === "paint" ? "paint" : "cut";
-      cutLab.unitOnly = !!saved.cut.unitOnly;
-      cutLab.allowUnequal = !!saved.cut.allowUnequal;
+      cutLab.unitOnly = !!card.cutLab.unitOnly;
+      cutLab.allowUnequal = !!card.cutLab.allowUnequal;
       cutLab.painted = saved.cut.painted.slice();
       renderCutLab();
     }else if(card.layerLab){
@@ -5877,6 +5880,27 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
     if(!raw) return false;
     var d = null;
     try{ d = JSON.parse(raw); }catch(e){ clearSave(); return false; }
+    /* v1 -> v2: 전체는 1 and 똑같이 나누기 merged into one card,
+       so stage 1 lesson indices after the removed card shift by
+       one (old 3, the removed card itself, lands on the merged
+       card at 0). Remap instead of discarding the child's save. */
+    if(isPlainObj(d) && d.version === 1){
+      var mapLessonIdx = function(n){
+        return !isIntIn(n, 0, 20) ? n : n <= 2 ? n : n === 3 ? 0 : n - 1;
+      };
+      if(d.lessonStage === 0) d.lessonIdx = mapLessonIdx(d.lessonIdx);
+      if(d.stage === 0) d.homeLessonIdx = mapLessonIdx(d.homeLessonIdx);
+      if(isPlainObj(d.lessonSeen)){
+        var remappedSeen = {};
+        Object.keys(d.lessonSeen).forEach(function(k){
+          var m = /^0:(\d+)$/.exec(k);
+          remappedSeen[m ? "0:" + mapLessonIdx(parseInt(m[1], 10)) : k] =
+            d.lessonSeen[k];
+        });
+        d.lessonSeen = remappedSeen;
+      }
+      d.version = SAVE_VERSION;
+    }
     if(!validSave(d)){ clearSave(); return false; }
     var queue = rebuildQueue(d);
     if(!queue){ clearSave(); return false; }
@@ -7542,7 +7566,9 @@ var VOICE_INDEX = {"bundle-bag-5-0":[0,8204,"bundle"],"bundle-bag-5-1":[8204,159
     var st = STAGES[adventure.lessonStage];
     var card = LESSONS[adventure.lessonStage][adventure.lessonIdx];
     var text = card.say || speechText(card.body);
-    var segments = card.keys.map(function(k){ return {key:k, text:text}; });
+    var segments = card.keys.map(function(k, i){
+      return {key:k, text:(card.keyTexts && card.keyTexts[i]) || text};
+    });
     /* the note under the card is spoken too: it joins the bubble
        words and its clip chains right after the body clip */
     var noteText = card.note ? speechText(card.note) : "";
