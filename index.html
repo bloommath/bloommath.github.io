@@ -6,7 +6,8 @@
 <title>꽃셈수학 | Bloom Math — 아이들의 손끝에서 수학과 상상력이 꽃핀다</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --cream:#FCF8EF;
@@ -41,7 +42,7 @@
   .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
 
   body::before{
-    content:""; position:fixed; inset:0;
+    content:""; position:absolute; top:0; left:0; right:0; height:100svh;
     background-image:
       radial-gradient(circle at 20% 30%, rgba(255,255,255,0.7) 0, transparent 45%),
       radial-gradient(circle at 80% 70%, rgba(255,255,255,0.55) 0, transparent 40%);
@@ -111,6 +112,7 @@
   .hero-characters .hero-character:nth-child(3){ animation-duration:1.95s; animation-delay:.45s; }
   .hero-characters .hero-character:nth-child(4){ animation-duration:1.75s; animation-delay:.68s; }
   .hero-characters .hero-cake{ position:absolute; z-index:2; left:50%; bottom:8px; width:44%; max-width:270px; height:auto; border-radius:0; transform:translateX(-50%); pointer-events:none; }
+  .hero-characters.paused .hero-character,.hero-characters.paused ~ .float-dot{ animation-play-state:paused; }
   @keyframes hero-hop{ 0%,100%{ transform:translateY(0) rotate(0deg);} 35%{ transform:translateY(-11px) rotate(-1.2deg);} 55%{ transform:translateY(-13px) rotate(1deg);} 75%{ transform:translateY(-3px) rotate(0deg);} }
   .hero-visual .caption{ text-align:center; margin-top:16px; font-size:15.5px; color:var(--ink-soft); }
   .float-dot{ position:absolute; border-radius:50%; opacity:.85; }
@@ -119,7 +121,7 @@
   @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-12px);} }
 
   /* ---------- SECTION shared ---------- */
-  .section{ position:relative; z-index:1; padding:78px 0; }
+  .section{ position:relative; z-index:1; padding:78px 0; content-visibility:auto; contain-intrinsic-size:auto 900px; }
   .section-head{ text-align:center; max-width:640px; margin:0 auto 46px; }
   .section-head h2{ font-family:'Gaegu', sans-serif; font-weight:700; font-size:34px; color:var(--ink); line-height:1.3; }
   .section-head p{ margin-top:14px; color:var(--ink-soft); font-size:16.5px; line-height:1.85; }
@@ -256,6 +258,7 @@
     .philo-grid{ grid-template-columns:1fr; }
     .contact-grid{ grid-template-columns:1fr; }
     .field-grid{ grid-template-columns:1fr; }
+    .hero-visual .frame,.craft-panel,.curr-card,.philo-card,.contact-card{ box-shadow:0 12px 28px -18px rgba(107,74,58,0.28); }
     .nav-inner{ flex-wrap:wrap; padding:9px 16px; gap:6px 14px; } nav.links{ display:flex; gap:16px; flex-wrap:wrap; } nav.links a{ font-size:14px; line-height:1.4; white-space:nowrap; }
   }
   @media (prefers-reduced-motion: reduce){
@@ -284,7 +287,7 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div>
-      <img class="hero-logo-img" src="assets/hero-logo.svg" alt="꽃셈수학 Bloom Math 로고" width="380" height="322" fetchpriority="high" decoding="async">
+      <img class="hero-logo-img" src="assets/hero-logo.svg" srcset="assets/hero-logo.svg 380w, assets/hero-logo-hq.svg 600w" sizes="(max-width:900px) 160px, 300px" alt="꽃셈수학 Bloom Math 로고" width="600" height="508" fetchpriority="high" decoding="async">
       <p class="tagline">아이들의 손끝에서 수학과 상상력이 <span class="hl">꽃핀다</span></p>
       <p class="hero-copy">숫자와 도형이 꽃잎처럼 피어나는 곳. 꽃셈수학은 아이들이 직접 만지고, 꾸미고, 상상하며 수학 개념과 친해지는 감각적인 학습 공간이에요. 어렵고 딱딱한 수학 대신, 손끝에서 자라나는 나만의 수학 정원을 만나보세요.</p>
       <div class="hero-ctas">
@@ -304,11 +307,11 @@
       <div class="float-dot fd2"></div>
       <div class="frame">
         <div class="hero-characters" role="img" aria-label="꽃분이, 셈이, 블루미, 피오니가 케이크 앞에서 살짝 뛰어노는 모습">
-          <img class="hero-character" src="assets/hero-kkotbuni.svg" alt="" width="240" height="262" decoding="async">
-          <img class="hero-character" src="assets/hero-semi.svg" alt="" width="240" height="256" decoding="async">
-          <img class="hero-character" src="assets/hero-bloomi.svg" alt="" width="240" height="221" decoding="async">
-          <img class="hero-character" src="assets/hero-peony.svg" alt="" width="240" height="229" decoding="async">
-          <img class="hero-cake" src="assets/hero-cake-front.svg" alt="" width="420" height="230" decoding="async">
+          <img class="hero-character" src="assets/hero-kkotbuni.svg" srcset="assets/hero-kkotbuni.svg 240w, assets/hero-kkotbuni-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="371" decoding="async">
+          <img class="hero-character" src="assets/hero-semi.svg" srcset="assets/hero-semi.svg 240w, assets/hero-semi-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="362" decoding="async">
+          <img class="hero-character" src="assets/hero-bloomi.svg" srcset="assets/hero-bloomi.svg 240w, assets/hero-bloomi-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="313" decoding="async">
+          <img class="hero-character" src="assets/hero-peony.svg" srcset="assets/hero-peony.svg 240w, assets/hero-peony-hq.svg 340w" sizes="(max-width:900px) 80px, 120px" alt="" width="340" height="324" decoding="async">
+          <img class="hero-cake" src="assets/hero-cake-front.svg" srcset="assets/hero-cake-front.svg 420w, assets/hero-cake-front-hq.svg 548w" sizes="(max-width:900px) 160px, 240px" alt="" width="548" height="300" decoding="async">
         </div>
       </div>
       <p class="caption">🌸 함께 배우고, 함께 피우는 우리들의 수학 정원 🌸</p>
@@ -325,7 +328,7 @@
     </div>
     <div class="brand-grid">
       <div class="craft-panel">
-        <img loading="lazy" decoding="async" src="assets/craft.svg" alt="앙금플라워 케이크로 1/2 더하기 1/4은 3/4을 표현한 조형 활동 사진">
+        <img loading="lazy" decoding="async" src="assets/craft.svg" srcset="assets/craft.svg 680w, assets/craft-hq.svg 800w" sizes="(max-width:900px) 100vw, 520px" width="800" height="612" alt="앙금플라워 케이크로 1/2 더하기 1/4은 3/4을 표현한 조형 활동 사진">
         <div class="craft-caption">앙금플라워 케이크로 분수 개념을 눈과 손으로 비교해요</div>
       </div>
       <div>
@@ -383,7 +386,7 @@
         <div class="curr-visual v1" aria-hidden="true">
           <div class="cookies"><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""><img loading="lazy" decoding="async" src="assets/cookie3-mint.svg" alt=""></div>
           <span class="arrow">→</span>
-          <img class="big-cookie" loading="lazy" decoding="async" src="assets/cookie3-lavflower.svg" alt="">
+          <img class="big-cookie" loading="lazy" decoding="async" src="assets/cookie3-lavflower.svg" srcset="assets/cookie3-lavflower.svg 192w, assets/cookie3-lavflower-hq.svg 240w" sizes="92px" width="240" height="227" alt="">
         </div>
         <span class="curr-grade">1~2학년</span>
         <h3>수 감각과 자릿값</h3>
@@ -397,7 +400,7 @@
       </article>
       <article class="curr-card">
         <div class="curr-visual v2" aria-hidden="true">
-          <img class="cake" loading="lazy" decoding="async" src="assets/round-cake.svg" alt="">
+          <img class="cake" loading="lazy" decoding="async" src="assets/round-cake.svg" srcset="assets/round-cake.svg 360w, assets/round-cake-hq.svg 484w" sizes="132px" width="484" height="484" alt="">
         </div>
         <span class="curr-grade">3~4학년</span>
         <h3>등분과 분수, 각도와 도형</h3>
@@ -487,6 +490,8 @@ const io = new IntersectionObserver((entries)=>{
   });
 }, { threshold:0.12 });
 revealEls.forEach(el=> io.observe(el));
+const heroChars=document.querySelector('.hero-characters');
+if(heroChars){ new IntersectionObserver(es=>{ es.forEach(e=>heroChars.classList.toggle('paused',!e.isIntersecting)); }).observe(heroChars); }
 </script>
 </body>
 </html>
