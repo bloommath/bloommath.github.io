@@ -605,8 +605,9 @@
         };
 
         function tray(color, label, action, selected=false) {
-            return `<button type="button" onclick="${action}" class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#5aa88a] bg-[#eefaf3]':'border-[#e8e2da] bg-[#fffaf3]'} px-3 py-2 touch-none" data-drag-color="${color}" aria-label="${label} 쿠키 고르기">
-                <span class="block w-14 h-14">${cookie(color)}</span><span class="text-xs font-bold text-brand-clay">${label}</span></button>`;
+            // 쿠키는 클릭이 아니라 직접 끌어다 놓을 때만 추가된다.
+            return `<div class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#5aa88a] bg-[#eefaf3]':'border-[#e8e2da] bg-[#fffaf3]'} px-3 py-2 touch-none cursor-grab select-none" data-drag-color="${color}" role="img" aria-label="${label} 쿠키 끌어다 놓기">
+                <span class="block w-14 h-14">${cookie(color)}</span><span class="text-xs font-bold text-brand-clay">${label}</span></div>`;
         }
         function choice(label, action, active=false) {
             return `<button type="button" onclick="${action}" class="py-2 px-3 rounded-xl text-sm font-bold border transition ${active?'bg-brand-navy text-white border-brand-navy':'bg-white border-[#e8e2da] text-brand-clay'}">${label}</button>`;
@@ -628,26 +629,35 @@
                     ghost.innerHTML = cookie(color);
                     ghost.style.cssText = `position:fixed;z-index:9999;width:64px;height:64px;pointer-events:none;left:${e.clientX-32}px;top:${e.clientY-32}px;filter:drop-shadow(0 8px 12px rgba(74,61,50,.25))`;
                     document.body.appendChild(ghost);
+                    const startX = e.clientX, startY = e.clientY;
                     const move = ev => { ghost.style.left = (ev.clientX-32)+'px'; ghost.style.top = (ev.clientY-32)+'px'; };
                     const up = ev => {
                         document.removeEventListener('pointermove', move);
                         document.removeEventListener('pointerup', up);
+                        document.removeEventListener('pointercancel', up);
                         ghost.remove();
+                        // 실제로 끌어 움직였을 때만 놓는다. 그냥 클릭으로는 추가되지 않는다.
+                        if (Math.hypot(ev.clientX-startX, ev.clientY-startY) < 10) return;
                         const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-drop]');
                         if (target) handleDrop(target.dataset.drop, color);
                     };
                     document.addEventListener('pointermove', move);
                     document.addEventListener('pointerup', up);
+                    document.addEventListener('pointercancel', up);
                 });
             });
         }
         function handleDrop(drop, color) {
-            const [kind, idx] = drop.split(':');
+            const [kind, idx, idx2] = drop.split(':');
             if (kind === 'g1') { simState.g1_slots[+idx] = color === 'star' ? 'star' : 'mint'; }
             else if (kind === 'g1b') { simState.g1b_seq[+idx] = color === 'star' ? 'star' : 'mint'; }
             else if (kind === 'g2') { if (simState.g2_counts[+idx] < 9) simState.g2_counts[+idx]++; }
             else if (kind === 'g3') { if (!simState.g3_selected.includes(+idx)) simState.g3_selected.push(+idx); }
             else if (kind === 'g3b') { sim3bPlace(+idx); return; }
+            else if (kind === 'g2b') { simState.g2b_rows = +idx; simState.g2b_cols = +idx2; }
+            else if (kind === 'g5') { if (!simState.g5_cells.includes(idx)) simState.g5_cells.push(idx); }
+            else if (kind === 'g5b') { if (!simState.g5b_selected.includes(+idx)) simState.g5b_selected.push(+idx); }
+            else if (kind === 'g6') { simState.g6_slots[+idx] = color === 'planet' ? 'planet' : 'mint'; }
             else return;
             refreshSim();
         }
@@ -660,26 +670,25 @@
                 const pink = simState.g1_slots.filter(v=>v==='mint').length;
                 const blue = simState.g1_slots.filter(v=>v==='star').length;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 10칸에 놓고, 놓인 쿠키를 누르면 빼요.</div>
-                    <div class="flex justify-center gap-3">${tray('mint','민트 꽃 쿠키',"simState.g1_color='mint';refreshSim()",simState.g1_color==='mint')}${tray('star','별 쿠키',"simState.g1_color='star';refreshSim()",simState.g1_color==='star')}</div>`;
+                    <div class="flex justify-center gap-3">${tray('mint','민트 꽃 쿠키','')}${tray('star','별 쿠키','')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g1_slots.map((v,i)=>`
                     <button type="button" data-drop="g1:${i}" onclick="g1Slot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-[#f0e2d8] bg-transparent':'border-dashed border-[#d8c8b8] bg-white/50'} p-0.5" aria-label="${i+1}번째 칸">${v?cookie(v):'<span class="text-[#cbb8a5] font-bold">'+(i+1)+'</span>'}</button>`).join('')}</div>
                     ${equation(`민트 꽃 ${pink}개 + 별 ${blue}개 = ${pink+blue}개 · 10까지 ${10-pink-blue}개 남았어요`)}`);
             } else if (currentGrade === 2) {
                 const [h,t,o] = simState.g2_counts;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 백·십·일 칸에 놓으세요. 칸 속 쿠키를 누르면 하나 빠져요.</div>
-                    <div class="flex justify-center">${tray('lavflower','꽃 쿠키',"g2Add(2)")}</div>`;
+                    <div class="flex justify-center">${tray('lavflower','꽃 쿠키','')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
                     <div data-drop="g2:${col}" class="rounded-2xl bg-white border border-[#e8e2da] p-2 min-h-[150px]">
                         <div class="text-center font-bold text-brand-clay mb-2">${label}의 자리 · ${simState.g2_counts[col]}</div>
                         <div class="grid grid-cols-3 gap-1">${Array.from({length:simState.g2_counts[col]},(_,i)=>`<button type="button" onclick="g2Remove(${col})" class="aspect-square" aria-label="${label}의 자리 쿠키 빼기">${cookie(col===0?'lavflower':col===1?'planet':'mint')}</button>`).join('')}</div>
-                        <button type="button" onclick="g2Add(${col})" class="mt-2 w-full py-1 rounded-lg bg-brand-peach text-sm font-bold">+ 놓기</button>
                     </div>`).join('')}</div>
                     ${equation(`${h}백 ${t}십 ${o}일 = ${h*100}+${t*10}+${o} = ${h*100+t*10+o}`)}`);
             } else if (currentGrade === 3) {
                 const n = simState.g3_selected.length, d = simState.g3_denom;
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">케이크 조각을 눌러 쿠키를 올리거나 빼세요.</div>
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 케이크 조각에 올리세요. 올라간 쿠키를 누르면 빼요.</div>
                     <div class="grid grid-cols-3 gap-2">${[4,6,8].map(v=>choice(v+'등분',`g3Denom(${v})`,d===v)).join('')}</div>
-                    <div class="flex justify-center">${tray('mint','민트 꽃 쿠키',"g3AddNext()")}</div>`;
+                    <div class="flex justify-center">${tray('mint','민트 꽃 쿠키','')}</div>`;
                 const slicePath = i => {
                     const a0 = (i/d)*Math.PI*2 - Math.PI/2, a1 = ((i+1)/d)*Math.PI*2 - Math.PI/2, R = 46;
                     const x0 = 50+R*Math.cos(a0), y0 = 50+R*Math.sin(a0), x1 = 50+R*Math.cos(a1), y1 = 50+R*Math.sin(a1);
@@ -702,7 +711,7 @@
                         ${sliceCookies}
                         <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[13%] aspect-square pointer-events-none">${cookie('lavflower')}</div>
                     </div>
-                    <div class="text-center text-xs font-bold text-brand-gold mt-1">케이크 조각을 누르면 쿠키가 올라가요</div>
+                    <div class="text-center text-xs font-bold text-brand-gold mt-1">쿠키를 끌어 조각 위에 놓아 보세요</div>
                     ${equation(`전체를 ${d}조각으로 나눈 중 ${n}조각 = ${n}/${d}`)}`);
             } else if (currentGrade === 4) {
                 const a = simState.g4_angle;
@@ -718,19 +727,21 @@
                 </div>${equation(`${a}° · ${type}`)}`);
                 attachAngleDrag();
             } else if (currentGrade === 5) {
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">왼쪽 칸을 눌러 쿠키를 놓으면 반대쪽에도 나타나요.</div>
-                    <div class="grid grid-cols-2 gap-2">${['선대칭','점대칭'].map(v=>choice(v,`simState.g5_type='${v}';refreshSim()`,simState.g5_type===v)).join('')}</div>`;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 왼쪽 칸에 놓으면 반대쪽에도 나타나요. 놓인 쿠키를 누르면 빼요.</div>
+                    <div class="grid grid-cols-2 gap-2">${['선대칭','점대칭'].map(v=>choice(v,`simState.g5_type='${v}';refreshSim()`,simState.g5_type===v)).join('')}</div>
+                    <div class="flex justify-center">${tray('mint','민트 꽃 쿠키','')}</div>`;
                 const cells = [];
                 for (let r=0;r<4;r++) for (let c=0;c<6;c++) {
-                    const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${c}`;
+                    const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${5-c}`;
                     const filled = left ? simState.g5_cells.includes(key) : (simState.g5_type==='선대칭' ? simState.g5_cells.includes(key) : simState.g5_cells.includes(pointKey));
-                    cells.push(`<button type="button" ${left?`onclick="g5Toggle('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#5aa88a]':''} border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%2?'star':'mint'):''}</button>`);
+                    cells.push(`<button type="button" ${left?`data-drop="g5:${key}" onclick="g5Remove('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#5aa88a]':''} border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%2?'star':'mint'):''}</button>`);
                 }
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`${simState.g5_type} · 내가 놓은 쿠키 ${simState.g5_cells.length}개, 짝까지 모두 ${simState.g5_cells.length*2}개`)}`);
             } else if (currentGrade === 6) {
                 const pink = simState.g6_slots.filter(v=>v==='mint').length, blue = 10-pink, g = gcd(pink,blue)||1;
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 눌러 민트 꽃과 행성 쿠키를 바꿔 보세요.</div>`;
-                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g6_slots.map((v,i)=>`<button type="button" onclick="g6Toggle(${i})" class="aspect-square rounded-2xl bg-transparent border border-[#efe4da] p-0.5">${cookie(v)}</button>`).join('')}</div>
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 칸에 놓아 민트 꽃과 행성 쿠키를 바꿔 보세요.</div>
+                    <div class="flex justify-center gap-3">${tray('mint','민트 꽃 쿠키','')}${tray('planet','행성 쿠키','')}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g6_slots.map((v,i)=>`<div data-drop="g6:${i}" class="aspect-square rounded-2xl bg-transparent border border-[#efe4da] p-0.5">${cookie(v)}</div>`).join('')}</div>
                     ${equation(`민트 꽃 : 행성 = ${pink} : ${blue}${pink&&blue?` = ${pink/g} : ${blue/g}`:''} · 민트 꽃 비율 ${pink*10}%`)}`);
             }
             attachCookieDrag();
@@ -747,16 +758,17 @@
                 const correct = simState.g1b_seq.every((v,i)=>!v||v===expected[i]);
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 골라 순서대로 끌어 놓으세요.</div>
                     <div class="grid grid-cols-3 gap-2">${['ABAB','AAB','ABB'].map(p=>choice(p,`g1bPattern('${p}')`,pat===p)).join('')}</div>
-                    <div class="flex justify-center gap-3">${tray('mint','민트 꽃 A',"g1bPlace('mint')")}${tray('star','별 B',"g1bPlace('star')")}</div>`;
+                    <div class="flex justify-center gap-3">${tray('mint','민트 꽃 A','')}${tray('star','별 B','')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${simState.g1b_seq.map((v,i)=>`<button type="button" data-drop="g1b:${i}" onclick="g1bSlot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-[#f0e2d8] bg-transparent':'border-dashed border-[#d8c8b8] bg-white/50'} p-0.5">${v?cookie(v):'<span class="font-bold text-[#cbb8a5]">'+(i+1)+'</span>'}</button>`).join('')}</div>
                     <div class="flex justify-center gap-2 mt-3">${choice('하나 빼기','g1bUndo()')}${choice('처음부터','g1bClear()')}</div>
                     ${equation(done===8&&correct?`완성! ${pat} 규칙이 반복돼요`:`${done}/8개 놓았어요 · ${correct?'규칙대로 잘 가고 있어요':'규칙과 다른 쿠키가 있어요'}`)}`);
             } else if (currentGrade === 2) {
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">칸을 누르면 그만큼 쿠키가 줄과 칸으로 배열돼요.</div>`;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 칸에 놓으면 그만큼 줄과 칸으로 배열돼요.</div>
+                    <div class="flex justify-center">${tray('mint','민트 꽃 쿠키','')}</div>`;
                 const cells=[];
                 for(let r=0;r<5;r++) for(let c=0;c<6;c++){
                     const filled=r<simState.g2b_rows&&c<simState.g2b_cols;
-                    cells.push(`<button type="button" onclick="g2bSet(${r+1},${c+1})" class="aspect-square rounded-xl border border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%3===0?'mint':(r+c)%3===1?'star':'planet'):''}</button>`);
+                    cells.push(`<div data-drop="g2b:${r+1}:${c+1}" class="aspect-square rounded-xl border border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%3===0?'mint':(r+c)%3===1?'star':'planet'):''}</div>`);
                 }
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`한 줄에 ${simState.g2b_cols}개씩 ${simState.g2b_rows}줄 = ${simState.g2b_cols} × ${simState.g2b_rows} = ${simState.g2b_cols*simState.g2b_rows}개`)}`);
             } else if (currentGrade === 3) {
@@ -764,7 +776,7 @@
                 const q = Math.floor(simState.g3b_total/simState.g3b_groups), r = simState.g3b_total%simState.g3b_groups;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 접시에 나눠 담으세요. 접시 속 쿠키를 누르면 돌아와요.</div>
                     <div class="grid grid-cols-4 gap-2">${[2,3,4,5].map(v=>choice('접시 '+v+'개',`g3bGroups(${v})`,simState.g3b_groups===v)).join('')}</div>
-                    <div class="flex justify-center gap-3">${tray('rocket','남은 쿠키 '+remain+'개',"g3bPlaceNext()")}</div>
+                    <div class="flex justify-center gap-3">${tray('rocket','남은 쿠키 '+remain+'개','')}</div>
                     <div class="flex justify-center gap-2">${choice('쿠키 1개 더','g3bTotal(1)')}${choice('쿠키 1개 빼기','g3bTotal(-1)')}${choice('처음부터','g3bReset()')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid ${simState.g3b_groups>3?'grid-cols-2':'grid-cols-3'} gap-2">${simState.g3b_plates.map((count,p)=>`
                     <div class="flex flex-col items-center">
@@ -787,9 +799,10 @@
             } else if (currentGrade === 5) {
                 const n=simState.g5b_selected.length, bundle=simState.g5b_bundle;
                 const can = n>0 && n%bundle===0 && 12%bundle===0;
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">12칸 중 쿠키를 올릴 칸을 누르고, 몇 칸씩 묶을지 골라 보세요.</div>
-                    <div class="grid grid-cols-4 gap-2">${[2,3,4,6].map(v=>choice(v+'칸씩 묶기',`simState.g5b_bundle=${v};refreshSim()`,bundle===v)).join('')}</div>`;
-                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${Array.from({length:12},(_,i)=>`<button type="button" onclick="g5bToggle(${i})" class="aspect-square rounded-xl bg-transparent border-2 ${Math.floor(i/bundle)%2?'border-[#cbd5e1]':'border-[#e8c5c5]'} p-1">${simState.g5b_selected.includes(i)?cookie(i%2?'bolt':'planet'):''}</button>`).join('')}</div>
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 12칸에 올리고, 몇 칸씩 묶을지 골라 보세요. 올라간 쿠키를 누르면 빼요.</div>
+                    <div class="grid grid-cols-4 gap-2">${[2,3,4,6].map(v=>choice(v+'칸씩 묶기',`simState.g5b_bundle=${v};refreshSim()`,bundle===v)).join('')}</div>
+                    <div class="flex justify-center">${tray('planet','행성 쿠키','')}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${Array.from({length:12},(_,i)=>`<button type="button" data-drop="g5b:${i}" onclick="g5bRemove(${i})" class="aspect-square rounded-xl bg-transparent border-2 ${Math.floor(i/bundle)%2?'border-[#cbd5e1]':'border-[#e8c5c5]'} p-1">${simState.g5b_selected.includes(i)?cookie(i%2?'bolt':'planet'):''}</button>`).join('')}</div>
                     ${equation(can?`${n}/12를 ${bundle}칸씩 묶으면 ${n/bundle}/${12/bundle} · 크기는 같아요`:`지금은 ${n}/12 · ${bundle}칸씩 똑같이 묶이는지 살펴보세요`)}`);
             } else if (currentGrade === 6) {
                 const d=simState.g6b_diameter;
@@ -807,29 +820,23 @@
             attachCookieDrag();
         }
 
-        function g1Slot(i){ simState.g1_slots[i] = simState.g1_slots[i] ? null : simState.g1_color; refreshSim(); }
+        function g1Slot(i){ if(simState.g1_slots[i]){ simState.g1_slots[i]=null; refreshSim(); } }
         function g1bPattern(p){ simState.g1b_pattern=p; simState.g1b_seq=Array(8).fill(null); refreshSim(); }
-        function g1bPlace(color){ const i=simState.g1b_seq.indexOf(null); if(i>=0) simState.g1b_seq[i]=color; refreshSim(); }
-        function g1bSlot(i){ simState.g1b_seq[i]=simState.g1b_seq[i]?null:simState.g1b_color; refreshSim(); }
+        function g1bSlot(i){ if(simState.g1b_seq[i]){ simState.g1b_seq[i]=null; refreshSim(); } }
         function g1bUndo(){ for(let i=7;i>=0;i--) if(simState.g1b_seq[i]){simState.g1b_seq[i]=null;break;} refreshSim(); }
         function g1bClear(){ simState.g1b_seq=Array(8).fill(null); refreshSim(); }
-        function g2Add(col){ if(simState.g2_counts[col]<9) simState.g2_counts[col]++; refreshSim(); }
         function g2Remove(col){ if(simState.g2_counts[col]>0) simState.g2_counts[col]--; refreshSim(); }
-        function g2bSet(rows,cols){ simState.g2b_rows=rows; simState.g2b_cols=cols; refreshSim(); }
         function g3Denom(d){ simState.g3_denom=d; simState.g3_selected=simState.g3_selected.filter(i=>i<d); refreshSim(); }
-        function g3Toggle(i){ simState.g3_selected=simState.g3_selected.includes(i)?simState.g3_selected.filter(v=>v!==i):[...simState.g3_selected,i]; refreshSim(); }
-        function g3AddNext(){ for(let i=0;i<simState.g3_denom;i++) if(!simState.g3_selected.includes(i)){simState.g3_selected.push(i);break;} refreshSim(); }
+        function g3Toggle(i){ if(simState.g3_selected.includes(i)){ simState.g3_selected=simState.g3_selected.filter(v=>v!==i); refreshSim(); } }
         function g3bGroups(v){ simState.g3b_groups=v; simState.g3b_plates=Array(v).fill(0); refreshSim(); }
         function g3bPlace(p){ const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned<simState.g3b_total) simState.g3b_plates[p]++; refreshSim(); }
         function sim3bPlace(p){ g3bPlace(p); }
-        function g3bPlaceNext(){ const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned<simState.g3b_total){ const min=Math.min(...simState.g3b_plates); g3bPlace(simState.g3b_plates.indexOf(min)); } }
         function g3bReturn(p){ if(simState.g3b_plates[p]>0) simState.g3b_plates[p]--; refreshSim(); }
         function g3bTotal(delta){ simState.g3b_total=Math.max(1,Math.min(24,simState.g3b_total+delta)); const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned>simState.g3b_total) simState.g3b_plates=Array(simState.g3b_groups).fill(0); refreshSim(); }
         function g3bReset(){ simState.g3b_plates=Array(simState.g3b_groups).fill(0); refreshSim(); }
         function g4bMove(v){ simState.g4b_move=v; if(v==='밀기'){simState.g4b_x=Math.min(78,simState.g4b_x+10);} if(v==='뒤집기'){simState.g4b_flip*=-1;} if(v==='돌리기'){simState.g4b_rot=(simState.g4b_rot+90)%360;} refreshSim(); }
-        function g5Toggle(key){ simState.g5_cells=simState.g5_cells.includes(key)?simState.g5_cells.filter(v=>v!==key):[...simState.g5_cells,key]; refreshSim(); }
-        function g5bToggle(i){ simState.g5b_selected=simState.g5b_selected.includes(i)?simState.g5b_selected.filter(v=>v!==i):[...simState.g5b_selected,i]; refreshSim(); }
-        function g6Toggle(i){ simState.g6_slots[i]=simState.g6_slots[i]==='mint'?'planet':'mint'; refreshSim(); }
+        function g5Remove(key){ if(simState.g5_cells.includes(key)){ simState.g5_cells=simState.g5_cells.filter(v=>v!==key); refreshSim(); } }
+        function g5bRemove(i){ if(simState.g5b_selected.includes(i)){ simState.g5b_selected=simState.g5b_selected.filter(v=>v!==i); refreshSim(); } }
 
         function attachAngleDrag(){
             const board=document.getElementById('angle-board'); if(!board) return;
