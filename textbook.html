@@ -806,13 +806,11 @@
                     ${equation(can?`${n}/12를 ${bundle}칸씩 묶으면 ${n/bundle}/${12/bundle} · 크기는 같아요`:`지금은 ${n}/12 · ${bundle}칸씩 똑같이 묶이는지 살펴보세요`)}`);
             } else if (currentGrade === 6) {
                 const d=simState.g6b_diameter;
-                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">오른쪽 로켓 쿠키 손잡이를 멀리 끌수록 원이 커져요.</div>`;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">로켓 손잡이를 끌면 앙금 케이크가 커지고 작아져요.</div>`;
                 const size=44+(d-2)*11; // 지름 2~20cm → 화면 44~242px (손잡이까지 화면 안)
-                const flowers=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:calc(50% + ${(size/2*Math.cos(a)).toFixed(1)}px);top:calc(50% + ${(size/2*Math.sin(a)).toFixed(1)}px)">${cookie(i%3===0?'star':i%3===1?'planet':'bolt')}</div>`}).join('');
                 canvas.innerHTML = boardWrap(`<div id="circle-board" class="relative h-[300px] rounded-2xl bg-[#fffaf3] border border-[#efe4da] overflow-hidden touch-none">
-                    <div id="diameter-ring" class="absolute rounded-full border-4 border-[#bcd8ea] bg-[#fff8ef] -translate-x-1/2 -translate-y-1/2" style="width:${size}px;height:${size}px;left:50%;top:50%"></div>
-                    <div id="diameter-line" class="absolute h-1 bg-brand-navy -translate-y-1/2" style="left:calc(50% - ${size/2}px);width:${size}px;top:50%"></div>
-                    <div id="diameter-flowers">${flowers}</div>
+                    <img id="diameter-cake" src="assets/round-cake.svg" alt="둥근 앙금 케이크" draggable="false" class="absolute -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none" style="width:${size}px;height:${size}px;left:50%;top:50%;filter:drop-shadow(0 10px 14px rgba(122,90,70,.20))">
+                    <div id="diameter-line" class="absolute h-1 bg-brand-navy/70 -translate-y-1/2 rounded pointer-events-none" style="left:calc(50% - ${size/2}px);width:${size}px;top:50%"></div>
                     <div id="diameter-handle" class="absolute w-14 h-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none" style="left:calc(50% + ${size/2}px);top:50%">${cookie('rocket')}</div>
                 </div><div id="diameter-equation">${equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`)}</div>`);
                 attachDiameterDrag();
@@ -853,11 +851,10 @@
             // (다시 그리면 손잡이 요소가 교체되어 드래그가 중간에 끊긴다.)
             const paint=d=>{
                 const size=44+(d-2)*11;
-                const ring=document.getElementById('diameter-ring'), line=document.getElementById('diameter-line'),
-                      fl=document.getElementById('diameter-flowers'), eq=document.getElementById('diameter-equation');
-                if(ring){ring.style.width=size+'px';ring.style.height=size+'px';}
+                const cake=document.getElementById('diameter-cake'), line=document.getElementById('diameter-line'),
+                      eq=document.getElementById('diameter-equation');
+                if(cake){cake.style.width=size+'px';cake.style.height=size+'px';}
                 if(line){line.style.left=`calc(50% - ${size/2}px)`;line.style.width=size+'px';}
-                if(fl){fl.innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:calc(50% + ${(size/2*Math.cos(a)).toFixed(1)}px);top:calc(50% + ${(size/2*Math.sin(a)).toFixed(1)}px)">${cookie(i%3===0?'star':i%3===1?'planet':'bolt')}</div>`}).join('');}
                 handle.style.left=`calc(50% + ${size/2}px)`;
                 if(eq) eq.innerHTML=equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`);
             };
