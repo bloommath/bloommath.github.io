@@ -147,8 +147,7 @@
                     <i class="fa-solid fa-lightbulb"></i> 시각화 가이드
                 </h3>
                 <p class="text-sm text-[#8c6e58] leading-relaxed">
-                    가운데 <strong>'앙금 시뮬레이터 ①'</strong>과 오른쪽 <strong>'앙금 시뮬레이터 ②'</strong>는 선택한 학년의 대표 주제를 두 가지씩 보여줍니다.
-                    학년을 바꾸면 두 시뮬레이터의 주제가 함께 바뀌니, 값을 움직이며 수학 개념이 앙금 장식으로 어떻게 나타나는지 살펴보세요.
+                    학년을 고르면 대표 주제 두 가지가 앙금 장식으로 나타나요. 값을 움직이며 개념이 어떻게 달라지는지 살펴보세요.
                 </p>
             </div>
         </aside>
@@ -173,17 +172,17 @@
                 </div>
             </div>
 
-            <!-- Double Feature Workspace: two representative simulators per grade -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 no-print">
-                
-                <!-- Feature 1: Live Geometric SVG Simulator -->
-                <div class="bg-white rounded-2xl p-6 border border-[#e8e2da] shadow-sm flex flex-col h-full">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-serif font-bold text-lg text-brand-clay flex items-center gap-2">
-                            <i class="fa-solid fa-compass text-brand-navy"></i> 앙금 시뮬레이터 ①
-                        </h3>
-                        <span class="text-sm bg-brand-warm text-brand-gold px-2 py-1 rounded">직접 조작</span>
-                    </div>
+            <!-- 앙금케이크 시뮬레이터: 학년별 대표 주제 두 가지 -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e8e2da] shadow-sm no-print">
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="font-serif font-bold text-xl text-brand-clay flex items-center gap-2">
+                        <i class="fa-solid fa-cake-candles text-brand-rose"></i> 앙금케이크 시뮬레이터
+                    </h3>
+                    <span class="text-sm bg-brand-warm text-brand-gold px-2 py-1 rounded">직접 조작</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#fffdfa] rounded-2xl p-5 border border-[#e8e2da] flex flex-col h-full">
+                    <h4 id="sim-topic" class="text-sm font-bold text-brand-clay mb-3">10 모으기</h4>
                     
                     <!-- Dynamic Controller Interface -->
                     <div id="sim-controller" class="mb-4 bg-brand-warm p-4 rounded-xl space-y-3 text-base border border-[#e8e2da]">
@@ -196,14 +195,8 @@
                     </div>
                 </div>
 
-                <!-- Feature 2: Second representative simulator per grade -->
-                <div class="bg-white rounded-2xl p-6 border border-[#e8e2da] shadow-sm flex flex-col h-full">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-serif font-bold text-lg text-brand-clay flex items-center gap-2">
-                            <i class="fa-solid fa-seedling text-brand-rose"></i> 앙금 시뮬레이터 ②
-                        </h3>
-                        <span class="text-sm bg-brand-warm text-brand-gold px-2 py-1 rounded">직접 조작</span>
-                    </div>
+                <div class="bg-[#fffdfa] rounded-2xl p-5 border border-[#e8e2da] flex flex-col h-full">
+                    <h4 id="sim2-topic" class="text-sm font-bold text-brand-clay mb-3">반복 규칙</h4>
 
                     <div id="sim2-controller" class="mb-4 bg-brand-warm p-4 rounded-xl space-y-3 text-base border border-[#e8e2da]">
                         <!-- Content injected by JavaScript -->
@@ -213,7 +206,7 @@
                         <!-- Dynamic SVG injected by JavaScript -->
                     </div>
                 </div>
-
+                </div>
             </div>
 
             <!-- Grade Curriculum Details (Includes Full 20 Weeks Table) -->
@@ -525,6 +518,17 @@
 
             // Re-Render 20 Weeks Table
             renderTable(data.timeline);
+
+            const simulatorTopics = {
+                1: ['10 모으기', '반복 규칙'],
+                2: ['세 자리 수 자릿값', '곱셈 배열'],
+                3: ['분수', '나눗셈 몫과 나머지'],
+                4: ['각도', '평면도형의 이동'],
+                5: ['선대칭·점대칭', '약분'],
+                6: ['비와 비율', '원의 원주']
+            };
+            document.getElementById("sim-topic").innerText = simulatorTopics[gradeNum][0];
+            document.getElementById("sim2-topic").innerText = simulatorTopics[gradeNum][1];
 
             // Re-Render both representative simulators
             renderSimulator();
