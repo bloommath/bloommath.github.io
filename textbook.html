@@ -72,7 +72,7 @@
             background:#D96E86; padding:9px 18px; border-radius:999px; text-decoration:none;
             box-shadow:0 6px 16px rgba(217,110,134,0.3);
         }
-        @media (max-width:900px){ .site-nav-links{ display:none; } }
+        @media (max-width:900px){ .site-nav-inner{ flex-wrap:wrap; padding:12px 16px; gap:8px 14px; } .site-nav-links{ display:flex; gap:16px; flex-wrap:wrap; } .site-nav-links a{ font-size:14px; white-space:nowrap; } }
     </style>
 </head>
 <body class="bg-brand-warm text-brand-clay font-sans min-h-screen flex flex-col antialiased">
@@ -86,7 +86,6 @@
             </a>
             <nav class="site-nav-links">
                 <a href="index.html#brand">브랜드 소개</a>
-                <a href="index.html#curriculum">학년별 커리큘럼</a>
                 <a href="greeting.html">인사말</a>
                 <a href="textbook.html" class="active">교재안</a>
                 <a href="game.html">분수 게임</a>
@@ -98,8 +97,8 @@
     <header class="top-[57px] z-50 no-print">
         <div class="max-w-7xl mx-auto px-6 pt-8 pb-4 flex justify-end items-center">
             <div class="flex items-center space-x-4">
-                <button onclick="window.print()" class="bg-brand-navy hover:bg-opacity-90 text-white px-4 py-2 rounded-xl text-base font-medium transition duration-200 shadow-sm flex items-center gap-2">
-                    <i class="fa-solid fa-file-pdf"></i> PDF로 출력하기
+                <button id="worksheet-btn" onclick="printWorksheet()" class="bg-brand-navy hover:bg-opacity-90 text-white px-4 py-2 rounded-xl text-base font-medium transition duration-200 shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> <span id="worksheet-btn-label">활동지 출력하기</span>
                 </button>
             </div>
         </div>
@@ -483,6 +482,17 @@
 
         // Active Grade State Track
         let currentGrade = 1;
+        const worksheetFiles = { 3: "assets/fraction-worksheet.html" };
+        function printWorksheet() {
+            const file = worksheetFiles[currentGrade];
+            if (file) { window.open(file, "_blank"); }
+            else { alert(currentGrade + "학년 활동지는 준비 중이에요. 지금은 3학년 분수 활동지를 출력할 수 있어요."); }
+        }
+        function updateWorksheetButton() {
+            const label = document.getElementById("worksheet-btn-label");
+            if (!label) return;
+            label.innerText = worksheetFiles[currentGrade] ? currentGrade + "학년 활동지 출력하기" : currentGrade + "학년 활동지 준비 중";
+        }
 
         // Initialize Workspace with Grade 1 on Load
         window.onload = function() {
@@ -528,6 +538,7 @@
             document.getElementById("sim-topic").innerText = simulatorTopics[gradeNum][0];
             document.getElementById("sim2-topic").innerText = simulatorTopics[gradeNum][1];
 
+            updateWorksheetButton();
             // Re-Render both representative simulators
             renderSimulator();
             renderSimulator2();
