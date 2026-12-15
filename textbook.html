@@ -172,11 +172,11 @@
                 </div>
             </div>
 
-            <!-- 앙금케이크 시뮬레이터: 학년별 대표 주제 두 가지 -->
+            <!-- 앙금 수학 놀이: 학년별 대표 주제 두 가지 -->
             <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#e8e2da] shadow-sm no-print">
                 <div class="flex justify-between items-center mb-5">
                     <h3 class="font-serif font-bold text-xl text-brand-clay flex items-center gap-2">
-                        <i class="fa-solid fa-cake-candles text-brand-rose"></i> 앙금케이크 시뮬레이터
+                        <i class="fa-solid fa-cake-candles text-brand-rose"></i> 앙금 수학 놀이
                     </h3>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -576,7 +576,7 @@
             table.innerHTML = tableHTML;
         }
 
-        // ----------------- 누끼 중성 쿠키 직접 조작 시뮬레이터 -----------------
+        // ----------------- 누끼 중성 쿠키 직접 조작 앙금 수학 놀이 -----------------
         const COOKIE_IMG = {
             mint: 'assets/cookie3-mint.svg',
             star: 'assets/cookie3-star.svg',
@@ -623,6 +623,8 @@
 
         function attachCookieDrag() {
             document.querySelectorAll('.drag-cookie').forEach(el => {
+                if (el.dataset.dragBound) return;
+                el.dataset.dragBound = '1';
                 el.addEventListener('pointerdown', e => {
                     const color = el.dataset.dragColor;
                     const ghost = document.createElement('div');
@@ -630,8 +632,11 @@
                     ghost.style.cssText = `position:fixed;z-index:9999;width:64px;height:64px;pointer-events:none;left:${e.clientX-32}px;top:${e.clientY-32}px;filter:drop-shadow(0 8px 12px rgba(74,61,50,.25))`;
                     document.body.appendChild(ghost);
                     const startX = e.clientX, startY = e.clientY;
+                    let done = false;
                     const move = ev => { ghost.style.left = (ev.clientX-32)+'px'; ghost.style.top = (ev.clientY-32)+'px'; };
                     const up = ev => {
+                        if (done) return;
+                        done = true;
                         document.removeEventListener('pointermove', move);
                         document.removeEventListener('pointerup', up);
                         document.removeEventListener('pointercancel', up);
