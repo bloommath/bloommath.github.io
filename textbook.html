@@ -147,7 +147,7 @@
                     <i class="fa-solid fa-lightbulb"></i> 시각화 가이드
                 </h3>
                 <p class="text-sm text-[#8c6e58] leading-relaxed">
-                    학년을 고르면 대표 주제 두 가지가 앙금 장식으로 나타나요. 값을 움직이며 개념이 어떻게 달라지는지 살펴보세요.
+                    학년을 고르면 대표 주제 두 가지가 실제 앙금 쿠키로 나타나요. 쿠키를 눌러 올리고, 끌어다 놓고, 빼며 개념을 살펴보세요.
                 </p>
             </div>
         </aside>
@@ -577,645 +577,253 @@
             table.innerHTML = tableHTML;
         }
 
-        // ----------------- FEATURE 1: FIRST REPRESENTATIVE SIMULATOR -----------------
-        
+        // ----------------- 실제 앙금 쿠키 직접 조작 시뮬레이터 -----------------
+        const COOKIE_IMG = {
+            pink: 'assets/flower-pink.svg',
+            blue: 'assets/flower-blue.svg',
+            purple: 'assets/flower-purple.svg',
+            lavender: 'assets/cookie-lavender.svg',
+            sky: 'assets/cookie-blue.svg',
+            peri: 'assets/cookie-periwinkle.svg'
+        };
         let simState = {
-            g1_value: 7, // 10 가르기/모으기 pink roses
-            g2_value: 135, // 세 자릿수 자릿값
-            g3_slice: 3, // 분수 피자 분자
-            g3_denom: 4, // 분수 피자 분모
-            g4_angle: 90, // 예각, 직각, 둔각 각도
-            g5_type: '선대칭', // 대칭 유형
-            g6_ratio: 60, // 비와 비율 pink ratio
-            g1b_pattern: 'ABAB', // 1학년 반복 규칙
-            g2b_rows: 3, g2b_cols: 4, // 2학년 곱셈 배열
-            g3b_total: 14, g3b_groups: 4, // 3학년 나눗셈 몫과 나머지
-            g4b_move: '밀기', // 4학년 평면도형의 이동
-            g5b_example: '4/12', // 5학년 약분
-            g6b_diameter: 10 // 6학년 원의 지름(cm)
+            g1_slots: ['pink','pink','pink','pink','pink','pink','pink','blue','blue','blue'],
+            g1_color: 'pink',
+            g1b_pattern: 'ABAB', g1b_seq: [null,null,null,null,null,null,null,null], g1b_color: 'pink',
+            g2_counts: [1,3,5],
+            g2b_rows: 3, g2b_cols: 4,
+            g3_denom: 4, g3_selected: [0,1,2],
+            g3b_total: 14, g3b_groups: 4, g3b_plates: [0,0,0,0],
+            g4_angle: 90,
+            g4b_move: '밀기', g4b_x: 58, g4b_y: 52, g4b_flip: 1, g4b_rot: 0,
+            g5_type: '선대칭', g5_cells: ['0-0','1-1','3-2'],
+            g5b_selected: [0,1,2,3], g5b_bundle: 4,
+            g6_slots: ['pink','pink','pink','pink','pink','pink','blue','blue','blue','blue'],
+            g6b_diameter: 10
         };
 
+        function cookie(color, cls='w-full h-full') {
+            return `<img src="${COOKIE_IMG[color]}" alt="실제 앙금 꽃 쿠키" draggable="false" class="${cls} object-cover rounded-full pointer-events-none select-none">`;
+        }
+        function tray(color, label, action, selected=false) {
+            return `<button type="button" onclick="${action}" class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#d96e86] bg-white':'border-[#e8e2da] bg-[#fffdfa]'} px-3 py-2 touch-none" data-drag-color="${color}" aria-label="${label} 쿠키 고르기">
+                <span class="block w-14 h-14">${cookie(color)}</span><span class="text-xs font-bold text-brand-clay">${label}</span></button>`;
+        }
+        function choice(label, action, active=false) {
+            return `<button type="button" onclick="${action}" class="py-2 px-3 rounded-xl text-sm font-bold border transition ${active?'bg-brand-navy text-white border-brand-navy':'bg-white border-[#e8e2da] text-brand-clay'}">${label}</button>`;
+        }
+        function equation(text) {
+            return `<div class="mt-3 text-center font-bold text-brand-navy bg-white/80 border border-[#e8e2da] rounded-xl px-3 py-2">${text}</div>`;
+        }
+        function boardWrap(inner) {
+            return `<div class="w-full max-w-[430px] mx-auto">${inner}</div>`;
+        }
+        function refreshSim() { renderSimulator(); renderSimulator2(); }
+        function gcd(a,b){ return b ? gcd(b,a%b) : a; }
+
+        function attachCookieDrag() {
+            document.querySelectorAll('.drag-cookie').forEach(el => {
+                el.addEventListener('pointerdown', e => {
+                    const color = el.dataset.dragColor;
+                    const ghost = document.createElement('div');
+                    ghost.innerHTML = cookie(color);
+                    ghost.style.cssText = `position:fixed;z-index:9999;width:64px;height:64px;pointer-events:none;left:${e.clientX-32}px;top:${e.clientY-32}px;filter:drop-shadow(0 8px 12px rgba(74,61,50,.25))`;
+                    document.body.appendChild(ghost);
+                    const move = ev => { ghost.style.left = (ev.clientX-32)+'px'; ghost.style.top = (ev.clientY-32)+'px'; };
+                    const up = ev => {
+                        document.removeEventListener('pointermove', move);
+                        document.removeEventListener('pointerup', up);
+                        ghost.remove();
+                        const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-drop]');
+                        if (target) handleDrop(target.dataset.drop, color);
+                    };
+                    document.addEventListener('pointermove', move);
+                    document.addEventListener('pointerup', up);
+                });
+            });
+        }
+        function handleDrop(drop, color) {
+            const [kind, idx] = drop.split(':');
+            if (kind === 'g1') { simState.g1_slots[+idx] = color === 'blue' ? 'blue' : 'pink'; }
+            else if (kind === 'g1b') { simState.g1b_seq[+idx] = color === 'blue' ? 'blue' : 'pink'; }
+            else if (kind === 'g2') { if (simState.g2_counts[+idx] < 9) simState.g2_counts[+idx]++; }
+            else if (kind === 'g3') { if (!simState.g3_selected.includes(+idx)) simState.g3_selected.push(+idx); }
+            else if (kind === 'g3b') { sim3bPlace(+idx); return; }
+            else return;
+            refreshSim();
+        }
+
         function renderSimulator() {
-            const controller = document.getElementById("sim-controller");
-            const canvas = document.getElementById("svg-canvas");
-
-            if (currentGrade === 1) {
-                // Grade 1 Controller (10 가르기/모으기)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex justify-between font-bold text-sm">
-                            <span>분홍 앙금볼 수: <span class="text-brand-darkrose font-bold">${simState.g1_value}개</span></span>
-                            <span>흰 앙금볼 수: <span class="text-slate-500 font-bold">${10 - simState.g1_value}개</span></span>
-                        </div>
-                        <input type="range" min="1" max="9" value="${simState.g1_value}" oninput="updateSimState('g1_value', this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="text-center font-bold text-brand-navy mt-1">식: ${simState.g1_value} + ${10 - simState.g1_value} = 10 (모으기)</div>
-                    </div>
-                `;
-                drawGrade1SVG(canvas);
-            } 
-            else if (currentGrade === 2) {
-                // Grade 2 Controller (세 자리 수 자릿값)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex justify-between font-bold text-sm">
-                            <span>세 자리 수 입력: </span>
-                            <span class="text-brand-darkrose font-bold">${simState.g2_value}</span>
-                        </div>
-                        <input type="number" min="100" max="999" value="${simState.g2_value}" onchange="updateSimState('g2_value', this.value)" class="w-full bg-white border border-[#e8e2da] rounded px-3 py-1 text-center font-bold">
-                        <p class="text-[12px] text-brand-gold text-center">100부터 999 사이의 세 자리 숫자를 입력 후 엔터를 눌러 보세요.</p>
-                    </div>
-                `;
-                drawGrade2SVG(canvas);
-            } 
-            else if (currentGrade === 3) {
-                // Grade 3 Controller (분수 피자 분할)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="font-bold text-sm">전체를 나눈 칸 수(분모):</span>
-                            <select onchange="updateSimState('g3_denom', this.value)" class="bg-white border rounded px-2 py-1 text-sm">
-                                <option value="4" ${simState.g3_denom == 4 ? 'selected' : ''}>4등분</option>
-                                <option value="6" ${simState.g3_denom == 6 ? 'selected' : ''}>6등분</option>
-                                <option value="8" ${simState.g3_denom == 8 ? 'selected' : ''}>8등분</option>
-                            </select>
-                        </div>
-                        <div class="space-y-1">
-                            <div class="flex justify-between font-bold text-sm">
-                                <span>꽃을 올릴 칸 수(분자):</span>
-                                <span class="text-brand-darkrose">${simState.g3_slice}칸</span>
-                            </div>
-                            <input type="range" min="1" max="${simState.g3_denom}" value="${simState.g3_slice}" oninput="updateSimState('g3_slice', this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        </div>
-                        <div class="text-center font-bold text-brand-navy text-base">분수값: <span class="text-lg font-bold">${simState.g3_slice}/${simState.g3_denom}</span></div>
-                    </div>
-                `;
-                // Constrain slice value if denom changed
-                if (simState.g3_slice > simState.g3_denom) {
-                    simState.g3_slice = simState.g3_denom;
-                }
-                drawGrade3SVG(canvas);
-            } 
-            else if (currentGrade === 4) {
-                // Grade 4 Controller (각도 장식)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex justify-between font-bold text-sm">
-                            <span>꽃잎이 벌어진 사잇각:</span>
-                            <span class="text-brand-darkrose font-bold">${simState.g4_angle}°</span>
-                        </div>
-                        <input type="range" min="30" max="180" step="15" value="${simState.g4_angle}" oninput="updateSimState('g4_angle', this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="text-center text-sm font-bold text-brand-navy">
-                            종류: ${simState.g4_angle < 90 ? '예각' : (simState.g4_angle == 90 ? '직각' : (simState.g4_angle == 180 ? '평각' : '둔각'))}
-                        </div>
-                    </div>
-                `;
-                drawGrade4SVG(canvas);
-            } 
-            else if (currentGrade === 5) {
-                // Grade 5 Controller (선대칭, 점대칭 정원)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">대칭 구조 유형 변경</span>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="updateSimState('g5_type', '선대칭')" class="py-2 px-3 rounded-lg text-sm font-bold border transition ${simState.g5_type === '선대칭' ? 'bg-brand-navy text-white' : 'bg-white border-[#e8e2da]' }">
-                                선대칭
-                            </button>
-                            <button onclick="updateSimState('g5_type', '점대칭')" class="py-2 px-3 rounded-lg text-sm font-bold border transition ${simState.g5_type === '점대칭' ? 'bg-brand-navy text-white' : 'bg-white border-[#e8e2da]' }">
-                                점대칭
-                            </button>
-                        </div>
-                    </div>
-                `;
-                drawGrade5SVG(canvas);
-            } 
-            else if (currentGrade === 6) {
-                // Grade 6 Controller (비와 비율 & 원그래프)
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex justify-between font-bold text-sm">
-                            <span>분홍 장미 비율:</span>
-                            <span class="text-brand-darkrose font-bold">${simState.g6_ratio}%</span>
-                        </div>
-                        <input type="range" min="10" max="90" step="5" value="${simState.g6_ratio}" oninput="updateSimState('g6_ratio', this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="flex justify-between text-[13px] text-[#6e5f54] font-bold">
-                            <span>분홍장미 : 하늘수국 비 = ${simState.g6_ratio/5} : ${(100-simState.g6_ratio)/5}</span>
-                            <span>비율 = ${simState.g6_ratio/100}</span>
-                        </div>
-                    </div>
-                `;
-                drawGrade6SVG(canvas);
-            }
-        }
-
-        // Live update model state
-        function updateSimState(prop, val) {
-            simState[prop] = val;
-            if (prop === 'g2_value') {
-                simState.g2_value = Math.max(100, Math.min(999, parseInt(val) || 100));
-            }
-            renderSimulator();
-            renderSimulator2();
-        }
-
-        // Dynamic Grade 1 Drawing: 10-making 
-        function drawGrade1SVG(canvas) {
-            const pinkCount = parseInt(simState.g1_value);
-            const whiteCount = 10 - pinkCount;
-            
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <!-- Base Cake -->
-                    <circle cx="120" cy="120" r="95" fill="#ffffff" stroke="#e8e2da" stroke-width="4"/>
-                    <circle cx="120" cy="120" r="85" fill="#fffdfa"/>
-                    
-                    <!-- Inner Grid/Guide lines representing Division -->
-                    <path d="M 120 25 L 120 215 M 25 120 L 215 120" stroke="#f4f0eb" stroke-width="2" stroke-dasharray="4"/>
-            `;
-
-            // Draw 10 flower circles equally spaced
-            for (let i = 0; i < 10; i++) {
-                const angle = (i * 36) * Math.PI / 180;
-                const r = 62;
-                const x = 120 + r * Math.cos(angle);
-                const y = 120 + r * Math.sin(angle);
-                const color = i < pinkCount ? "#e8c5c5" : "#e2e8f0";
-                const strokeColor = i < pinkCount ? "#d29292" : "#94a3b8";
-                const flowerLabel = i < pinkCount ? "P" : "W";
-
-                svg += `
-                    <!-- Flower Blossom -->
-                    <circle cx="${x}" cy="${y}" r="16" fill="${color}" stroke="${strokeColor}" stroke-width="2"/>
-                    <circle cx="${x}" cy="${y}" r="6" fill="#fff" opacity="0.8"/>
-                    <text x="${x}" y="${y+4}" font-size="10" font-weight="bold" fill="${strokeColor}" text-anchor="middle">${i+1}</text>
-                `;
-            }
-
-            svg += `
-                    <!-- Central Text showing current values -->
-                    <rect x="85" y="105" width="70" height="30" rx="6" fill="#4a3d32" />
-                    <text x="120" y="124" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">${pinkCount} + ${whiteCount} = 10</text>
-                </svg>
-            `;
-            canvas.innerHTML = svg;
-        }
-
-        // Dynamic Grade 2 Drawing: 3-Digit Place Value
-        function drawGrade2SVG(canvas) {
-            const numStr = String(simState.g2_value).padStart(3, '0');
-            const hCount = parseInt(numStr[0]); // Hundreds
-            const tCount = parseInt(numStr[1]); // Tens
-            const oCount = parseInt(numStr[2]); // Ones
-
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <!-- Place Value Grid Background -->
-                    <rect x="10" y="10" width="220" height="220" rx="10" fill="#fff" stroke="#e8e2da" stroke-width="2"/>
-                    <line x1="83" y1="10" x2="83" y2="230" stroke="#f4f0eb" stroke-width="2"/>
-                    <line x1="156" y1="10" x2="156" y2="230" stroke="#f4f0eb" stroke-width="2"/>
-                    
-                    <!-- Labels -->
-                    <text x="46" y="32" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">백의 자리 (100)</text>
-                    <text x="119" y="32" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">십의 자리 (10)</text>
-                    <text x="193" y="32" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">일의 자리 (1)</text>
-            `;
-
-            // Draw Hundreds (Large flowers)
-            for (let i = 0; i < hCount; i++) {
-                const x = 46;
-                const y = 60 + i * 18;
-                svg += `
-                    <circle cx="${x}" cy="${y}" r="8" fill="#e8c5c5" stroke="#d29292" stroke-width="1.5"/>
-                    <circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity="0.9"/>
-                `;
-            }
-            svg += `<text x="46" y="215" font-size="14" font-weight="bold" fill="#4a3d32" text-anchor="middle">${hCount}송이</text>`;
-
-            // Draw Tens (Medium flowers)
-            for (let i = 0; i < tCount; i++) {
-                const x = 119;
-                const y = 60 + i * 18;
-                svg += `
-                    <circle cx="${x}" cy="${y}" r="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
-                    <circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity="0.9"/>
-                `;
-            }
-            svg += `<text x="119" y="215" font-size="14" font-weight="bold" fill="#4a3d32" text-anchor="middle">${tCount}송이</text>`;
-
-            // Draw Ones (Small petals)
-            for (let i = 0; i < oCount; i++) {
-                const x = 193;
-                const y = 60 + i * 18;
-                svg += `
-                    <path d="M ${x-3} ${y} Q ${x} ${y-6} ${x+3} ${y} Q ${x} ${y+6} ${x-3} ${y}" fill="#fed7aa" stroke="#ea580c" stroke-width="1"/>
-                `;
-            }
-            svg += `<text x="193" y="215" font-size="14" font-weight="bold" fill="#4a3d32" text-anchor="middle">${oCount}개</text>`;
-
-            svg += `</svg>`;
-            canvas.innerHTML = svg;
-        }
-
-        // Dynamic Grade 3 Drawing: Fractions Pizza Cake
-        function drawGrade3SVG(canvas) {
-            const num = parseInt(simState.g3_slice);
-            const denom = parseInt(simState.g3_denom);
-            
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <!-- Base Plate -->
-                    <circle cx="120" cy="120" r="100" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-            `;
-
-            // Draw the wedges & conditional flowers
-            for (let i = 0; i < denom; i++) {
-                const startAngle = (i * 360 / denom) * Math.PI / 180;
-                const endAngle = ((i + 1) * 360 / denom) * Math.PI / 180;
-                
-                const x1 = 120 + 80 * Math.cos(startAngle);
-                const y1 = 120 + 80 * Math.sin(startAngle);
-                const x2 = 120 + 80 * Math.cos(endAngle);
-                const y2 = 120 + 80 * Math.sin(endAngle);
-                
-                // Cut line paths
-                svg += `<path d="M 120 120 L ${x1} ${y1}" stroke="#cbb8a5" stroke-width="1.5"/>`;
-
-                // If this slice has a flower (numerator condition)
-                if (i < num) {
-                    const midAngle = (startAngle + endAngle) / 2;
-                    const fx = 120 + 50 * Math.cos(midAngle);
-                    const fy = 120 + 50 * Math.sin(midAngle);
-                    svg += `
-                        <!-- Fill decorated fraction slices with pale warm color -->
-                        <path d="M 120 120 L ${x1} ${y1} A 80 80 0 0 1 ${x2} ${y2} Z" fill="rgba(232, 197, 197, 0.25)"/>
-                        <!-- Blossom on slice -->
-                        <circle cx="${fx}" cy="${fy}" r="12" fill="#e8c5c5" stroke="#d29292" stroke-width="1.5"/>
-                        <circle cx="${fx}" cy="${fy}" r="4" fill="#fff" opacity="0.8"/>
-                    `;
-                }
-            }
-
-            // Draw outer circle rim
-            svg += `
-                    <circle cx="120" cy="120" r="80" fill="none" stroke="#cbb8a5" stroke-width="3"/>
-                    <text x="120" y="126" font-size="18" font-weight="bold" fill="#4a3d32" text-anchor="middle">${num}/${denom}</text>
-                </svg>
-            `;
-            canvas.innerHTML = svg;
-        }
-
-        // Dynamic Grade 4 Drawing: Angles Comparison
-        function drawGrade4SVG(canvas) {
-            const angleDeg = parseInt(simState.g4_angle);
-            const angleRad = angleDeg * Math.PI / 180;
-            
-            // Core lines coordinate calculations
-            const x0 = 120, y0 = 120;
-            const x1 = 120 + 80, y1 = 120; // Base arm
-            const x2 = 120 + 80 * Math.cos(-angleRad), y2 = 120 + 80 * Math.sin(-angleRad); // Target arm
-
-            // Calculate arc path
-            const largeArcFlag = angleDeg > 180 ? 1 : 0;
-            const arcX = 120 + 30 * Math.cos(-angleRad);
-            const arcY = 120 + 30 * Math.sin(-angleRad);
-            
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <circle cx="120" cy="120" r="95" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                    
-                    <!-- Protractor markings guidelines -->
-                    <circle cx="120" cy="120" r="80" fill="none" stroke="#f1f5f9" stroke-width="4" stroke-dasharray="2 4"/>
-                    
-                    <!-- Angle Arc -->
-                    <path d="M 150 120 A 30 30 0 0 0 ${arcX} ${arcY}" fill="none" stroke="#11caa0" stroke-width="4"/>
-                    
-                    <!-- Base Line -->
-                    <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#4a3d32" stroke-width="4" stroke-linecap="round"/>
-                    
-                    <!-- Dynamic Angle Line -->
-                    <line x1="${x0}" y1="${y0}" x2="${x2}" y2="${y2}" stroke="#4a3d32" stroke-width="4" stroke-linecap="round"/>
-
-                    <!-- Blossom at base endpoint -->
-                    <circle cx="${x1}" cy="${y1}" r="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
-                    <circle cx="${x1}" cy="${y1}" r="4" fill="#fff" opacity="0.9"/>
-
-                    <!-- Blossom at dynamic endpoint -->
-                    <circle cx="${x2}" cy="${y2}" r="14" fill="#e8c5c5" stroke="#d29292" stroke-width="2"/>
-                    <circle cx="${x2}" cy="${y2}" r="4" fill="#fff" opacity="0.9"/>
-                    
-                    <!-- Vertex center -->
-                    <circle cx="${x0}" cy="${y0}" r="8" fill="#8c735a"/>
-                    
-                    <text x="120" y="200" font-size="16" font-weight="bold" fill="#005088" text-anchor="middle">${angleDeg}° 각도 구성</text>
-                </svg>
-            `;
-            canvas.innerHTML = svg;
-        }
-
-        // Dynamic Grade 5 Drawing: Line & Point Symmetry
-        function drawGrade5SVG(canvas) {
-            const isLine = simState.g5_type === '선대칭';
-            
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-            `;
-
-            if (isLine) {
-                // Draw Vertical mirror line
-                svg += `<line x1="120" y1="15" x2="120" y2="225" stroke="#11caa0" stroke-width="3" stroke-dasharray="6 4"/>`;
-                
-                // Left Side Flower
-                const lx = 70, ly = 120;
-                svg += `
-                    <!-- Left Flower Group -->
-                    <line x1="120" y1="120" x2="${lx}" y2="${ly}" stroke="#6e5f54" stroke-width="2"/>
-                    <circle cx="${lx}" cy="${ly}" r="15" fill="#e8c5c5" stroke="#d29292" stroke-width="2"/>
-                    <circle cx="${lx-8}" cy="${ly-8}" r="8" fill="#fdf2f2" stroke="#d29292" stroke-width="1"/>
-                    <circle cx="${lx}" cy="${ly}" r="5" fill="#fff"/>
-                    
-                    <!-- Right Symmetric Flower (Reflected across central axis) -->
-                    <line x1="120" y1="120" x2="170" y2="120" stroke="#6e5f54" stroke-width="2"/>
-                    <circle cx="170" cy="120" r="15" fill="#e8c5c5" stroke="#d29292" stroke-width="2"/>
-                    <circle cx="178" cy="112" r="8" fill="#fdf2f2" stroke="#d29292" stroke-width="1"/>
-                    <circle cx="170" cy="120" r="5" fill="#fff"/>
-                    
-                    <text x="120" y="32" font-size="12" font-weight="bold" fill="#11caa0" text-anchor="middle">선대칭축</text>
-                `;
-            } else {
-                // Point Symmetry (180 degree rotation center)
-                svg += `
-                    <!-- Central point -->
-                    <circle cx="120" cy="120" r="8" fill="#005088"/>
-                    <circle cx="120" cy="120" r="12" fill="none" stroke="#005088" stroke-width="1.5" stroke-dasharray="2 3"/>
-                    
-                    <!-- Top Flower -->
-                    <line x1="120" y1="120" x2="120" y2="60" stroke="#6e5f54" stroke-width="2"/>
-                    <circle cx="120" cy="60" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-                    <path d="M 115 42 Q 120 48 125 42" stroke="#475569" fill="none" stroke-width="1.5"/>
-                    <circle cx="120" cy="60" r="4" fill="#fff"/>
-
-                    <!-- Bottom Flower (Rotated 180 degrees) -->
-                    <line x1="120" y1="120" x2="120" y2="180" stroke="#6e5f54" stroke-width="2"/>
-                    <circle cx="120" cy="180" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-                    <path d="M 115 198 Q 120 192 125 198" stroke="#475569" fill="none" stroke-width="1.5"/>
-                    <circle cx="120" cy="180" r="4" fill="#fff"/>
-
-                    <text x="120" y="32" font-size="12" font-weight="bold" fill="#005088" text-anchor="middle">대칭의 중심</text>
-                `;
-            }
-
-            svg += `</svg>`;
-            canvas.innerHTML = svg;
-        }
-
-        // Dynamic Grade 6 Drawing: Ratio & Pie Chart
-        function drawGrade6SVG(canvas) {
-            const ratio = parseInt(simState.g6_ratio);
-            const angle = (ratio * 360 / 100) * Math.PI / 180;
-            
-            // Slice coordinate calculations for pie chart
-            const r = 70;
-            const x = 120 + r * Math.cos(angle - Math.PI/2);
-            const y = 120 + r * Math.sin(angle - Math.PI/2);
-            const largeArc = ratio > 50 ? 1 : 0;
-
-            let svg = `
-                <svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                    <!-- Base Dome Cake Shading (representing 3D Hemisphere) -->
-                    <circle cx="120" cy="120" r="85" fill="url(#domeGrad)" stroke="#e8e2da" stroke-width="1"/>
-                    
-                    <!-- Gradients definitions -->
-                    <defs>
-                        <radialGradient id="domeGrad" cx="30%" cy="30%" r="70%">
-                            <stop offset="0%" stop-color="#fffdfa"/>
-                            <stop offset="60%" stop-color="#faf5ef"/>
-                            <stop offset="100%" stop-color="#dfd3c3"/>
-                        </radialGradient>
-                    </defs>
-            `;
-
-            if (ratio === 100) {
-                svg += `<circle cx="120" cy="120" r="70" fill="#e8c5c5" opacity="0.6"/>`;
-            } else {
-                // Draw Pink slice
-                svg += `
-                    <path d="M 120 120 L 120 50 A 70 70 0 ${largeArc} 1 ${x} ${y} Z" fill="#e8c5c5" stroke="#d29292" stroke-width="1.5" opacity="0.8"/>
-                    <!-- Draw Blue/Slate slice -->
-                    <path d="M 120 120 L ${x} ${y} A 70 70 0 ${largeArc === 1 ? 0 : 1} 1 120 50 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" opacity="0.7"/>
-                `;
-            }
-
-            // Scatter blossoms along the boundaries representing density ratios
-            const numPink = Math.round(ratio / 10);
-            const numBlue = 10 - numPink;
-
-            for (let i = 0; i < 10; i++) {
-                const flowerAngle = (i * 36 - 90) * Math.PI / 180;
-                const fx = 120 + 52 * Math.cos(flowerAngle);
-                const fy = 120 + 52 * Math.sin(flowerAngle);
-                
-                const isPink = i < numPink;
-                const fColor = isPink ? "#e8c5c5" : "#60a5fa";
-                const strokeC = isPink ? "#d29292" : "#1e40af";
-
-                svg += `
-                    <circle cx="${fx}" cy="${fy}" r="8" fill="${fColor}" stroke="${strokeC}" stroke-width="1"/>
-                    <circle cx="${fx}" cy="${fy}" r="2" fill="#fff" opacity="0.9"/>
-                `;
-            }
-
-            svg += `
-                    <!-- Labels -->
-                    <rect x="75" y="105" width="90" height="30" rx="6" fill="#4a3d32" />
-                    <text x="120" y="125" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">분홍 ${ratio}% · 하늘 ${100-ratio}%</text>
-                </svg>
-            `;
-            canvas.innerHTML = svg;
-        }
-
-
-
-        // ----------------- FEATURE 2: SECOND REPRESENTATIVE SIMULATOR -----------------
-        // Grade topics: 1 반복 규칙, 2 곱셈 배열, 3 나눗셈 몫·나머지,
-        // 4 평면도형의 이동, 5 약분, 6 원의 원주
-        function renderSimulator2() {
-            const controller = document.getElementById("sim2-controller");
-            const canvas = document.getElementById("svg-canvas-2");
+            const controller = document.getElementById('sim-controller');
+            const canvas = document.getElementById('svg-canvas');
             if (!controller || !canvas) return;
-
             if (currentGrade === 1) {
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">15주차 · 반복 규칙 고르기</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            ${['ABAB','AAB','ABB'].map(pat => `<button onclick="updateSimState('g1b_pattern','${pat}')" class="py-2 px-2 rounded-lg text-sm font-bold border transition ${simState.g1b_pattern===pat?'bg-brand-navy text-white':'bg-white border-[#e8e2da]'}">${pat}</button>`).join('')}
-                        </div>
-                        <div class="text-center text-sm font-bold text-brand-navy">다음에 올 색을 예상해 보세요</div>
-                    </div>`;
-                drawGrade1bSVG(canvas);
+                const pink = simState.g1_slots.filter(v=>v==='pink').length;
+                const blue = simState.g1_slots.filter(v=>v==='blue').length;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 10칸에 놓고, 놓인 쿠키를 누르면 빼요.</div>
+                    <div class="flex justify-center gap-3">${tray('pink','분홍 쿠키',"simState.g1_color='pink';refreshSim()",simState.g1_color==='pink')}${tray('blue','하늘 쿠키',"simState.g1_color='blue';refreshSim()",simState.g1_color==='blue')}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g1_slots.map((v,i)=>`
+                    <button type="button" data-drop="g1:${i}" onclick="g1Slot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-white bg-white':'border-dashed border-[#d8c8b8] bg-white/60'} p-1" aria-label="${i+1}번째 칸">${v?cookie(v):'<span class="text-[#cbb8a5] font-bold">'+(i+1)+'</span>'}</button>`).join('')}</div>
+                    ${equation(`분홍 ${pink}개 + 하늘 ${blue}개 = ${pink+blue}개 · 10까지 ${10-pink-blue}개 남았어요`)}`);
             } else if (currentGrade === 2) {
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">16주차 · 곱셈 배열 만들기</span>
-                        <div class="flex justify-between font-bold text-sm"><span>줄 수: ${simState.g2b_rows}줄</span><span>한 줄에 ${simState.g2b_cols}개</span></div>
-                        <input type="range" min="2" max="5" value="${simState.g2b_rows}" oninput="updateSimState('g2b_rows',this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <input type="range" min="2" max="6" value="${simState.g2b_cols}" oninput="updateSimState('g2b_cols',this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="text-center font-bold text-brand-navy">${simState.g2b_cols} × ${simState.g2b_rows} = ${simState.g2b_cols*simState.g2b_rows}</div>
-                    </div>`;
-                drawGrade2bSVG(canvas);
+                const [h,t,o] = simState.g2_counts;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키를 끌어 백·십·일 칸에 놓으세요. 칸 속 쿠키를 누르면 하나 빠져요.</div>
+                    <div class="flex justify-center">${tray('lavender','꽃 쿠키',"g2Add(2)")}</div>`;
+                canvas.innerHTML = boardWrap(`<img src="assets/place-value-board.svg" alt="실제 앙금꽃 자릿값 판" class="w-full rounded-2xl border border-[#e8e2da] mb-3">
+                    <div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
+                    <div data-drop="g2:${col}" class="rounded-2xl bg-white border border-[#e8e2da] p-2 min-h-[150px]">
+                        <div class="text-center font-bold text-brand-clay mb-2">${label}의 자리 · ${simState.g2_counts[col]}</div>
+                        <div class="grid grid-cols-3 gap-1">${Array.from({length:simState.g2_counts[col]},(_,i)=>`<button type="button" onclick="g2Remove(${col})" class="aspect-square" aria-label="${label}의 자리 쿠키 빼기">${cookie(col===0?'lavender':col===1?'peri':'sky')}</button>`).join('')}</div>
+                        <button type="button" onclick="g2Add(${col})" class="mt-2 w-full py-1 rounded-lg bg-brand-peach text-sm font-bold">+ 놓기</button>
+                    </div>`).join('')}</div>
+                    ${equation(`${h}백 ${t}십 ${o}일 = ${h*100}+${t*10}+${o} = ${h*100+t*10+o}`)}`);
             } else if (currentGrade === 3) {
-                const total=parseInt(simState.g3b_total), groups=parseInt(simState.g3b_groups);
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">5~7주차 · 나눗셈 몫과 나머지</span>
-                        <div class="flex justify-between font-bold text-sm"><span>꽃 ${total}송이</span><span>접시 ${groups}개</span></div>
-                        <input type="range" min="6" max="20" value="${total}" oninput="updateSimState('g3b_total',this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <input type="range" min="2" max="5" value="${groups}" oninput="updateSimState('g3b_groups',this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="text-center font-bold text-brand-navy">${total} ÷ ${groups} = ${Math.floor(total/groups)} · 나머지 ${total%groups}</div>
-                    </div>`;
-                drawGrade3bSVG(canvas);
+                const n = simState.g3_selected.length, d = simState.g3_denom;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">케이크 조각을 눌러 꽃을 올리거나 빼세요.</div>
+                    <div class="grid grid-cols-3 gap-2">${[4,6,8].map(v=>choice(v+'등분',`g3Denom(${v})`,d===v)).join('')}</div>
+                    <div class="flex justify-center">${tray('pink','꽃 쿠키',"g3AddNext()")}</div>`;
+                canvas.innerHTML = boardWrap(`<img src="assets/fraction-cake-board.svg" alt="실제 앙금꽃 분수 케이크" class="w-full rounded-2xl border border-[#e8e2da] mb-3">
+                    <div class="flex rounded-2xl overflow-hidden border-2 border-[#e8c5c5] bg-[#fff8ef] min-h-[132px]">${Array.from({length:d},(_,i)=>`
+                    <button type="button" data-drop="g3:${i}" onclick="g3Toggle(${i})" class="flex-1 border-r last:border-r-0 border-[#e8c5c5] p-1 flex items-center justify-center" aria-label="${i+1}번째 조각">
+                        ${simState.g3_selected.includes(i)?`<span class="block w-14 h-14 max-w-full">${cookie(i%2?'purple':'pink')}</span>`:'<span class="text-[#cbb8a5] text-sm font-bold">조각</span>'}
+                    </button>`).join('')}</div>
+                    ${equation(`전체를 ${d}조각으로 나눈 중 ${n}조각 = ${n}/${d}`)}`);
             } else if (currentGrade === 4) {
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">9~10주차 · 평면도형의 이동</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            ${['밀기','뒤집기','돌리기'].map(mv => `<button onclick="updateSimState('g4b_move','${mv}')" class="py-2 px-2 rounded-lg text-sm font-bold border transition ${simState.g4b_move===mv?'bg-brand-navy text-white':'bg-white border-[#e8e2da]'}">${mv}</button>`).join('')}
-                        </div>
-                        <div class="text-center text-sm font-bold text-brand-navy">모양과 크기는 그대로, 위치만 달라져요</div>
-                    </div>`;
-                drawGrade4bSVG(canvas);
+                const a = simState.g4_angle;
+                const type = a<90?'예각':a===90?'직각':a===180?'평각':'둔각';
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키 손잡이를 끌어 각도를 벌려 보세요.</div>`;
+                const rad = a*Math.PI/180, x = 50+38*Math.cos(rad), y = 72-38*Math.sin(rad);
+                canvas.innerHTML = boardWrap(`<div id="angle-board" class="relative h-[280px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none cursor-pointer">
+                    <div class="absolute left-[12%] right-[8%] bottom-[28%] h-1 bg-brand-navy rounded"></div>
+                    <div class="absolute left-[12%] bottom-[28%] h-1 bg-[#d96e86] rounded origin-left" style="width:42%;transform:rotate(${-a}deg)"></div>
+                    <div class="absolute w-16 h-16 -translate-x-1/2 -translate-y-1/2" style="left:${12+38*Math.cos(rad)}%;top:${72-38*Math.sin(rad)}%">${cookie('pink')}</div>
+                    <div class="absolute left-[12%] bottom-[28%] w-4 h-4 -translate-x-1/2 translate-y-1/2 rounded-full bg-brand-clay"></div>
+                    <div class="absolute top-3 left-0 right-0 text-center font-bold text-brand-clay">꽃잎이 벌어진 각도</div>
+                </div>${equation(`${a}° · ${type}`)}`);
+                attachAngleDrag();
             } else if (currentGrade === 5) {
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">5주차 · 약분해 보기</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            ${['4/12','6/18','8/12'].map(ex => `<button onclick="updateSimState('g5b_example','${ex}')" class="py-2 px-2 rounded-lg text-sm font-bold border transition ${simState.g5b_example===ex?'bg-brand-navy text-white':'bg-white border-[#e8e2da]'}">${ex}</button>`).join('')}
-                        </div>
-                        <div class="text-center text-sm font-bold text-brand-navy">분모와 분자를 같은 수로 나누면 크기가 같아요</div>
-                    </div>`;
-                drawGrade5bSVG(canvas);
-            } else if (currentGrade === 6) {
-                const d=parseInt(simState.g6b_diameter);
-                controller.innerHTML = `
-                    <div class="space-y-2">
-                        <span class="block font-bold text-sm text-brand-gold text-center">9주차 · 원의 원주 구하기</span>
-                        <div class="flex justify-between font-bold text-sm"><span>지름: ${d}cm</span><span>원주율 3.14</span></div>
-                        <input type="range" min="4" max="20" step="2" value="${d}" oninput="updateSimState('g6b_diameter',this.value)" class="w-full h-2 bg-brand-rose rounded-lg appearance-none cursor-pointer">
-                        <div class="text-center font-bold text-brand-navy">원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm</div>
-                    </div>`;
-                drawGrade6bSVG(canvas);
-            }
-        }
-
-        function flowerDot(x,y,r,fill,stroke){
-            return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${Math.max(2,r*0.35)}" fill="#fff" opacity="0.9"/>`;
-        }
-
-        function drawGrade1bSVG(canvas){
-            const pat=simState.g1b_pattern; let items='';
-            for(let i=0;i<10;i++){
-                const isA=pat[i%pat.length]==='A';
-                const x=35+i*19, y=120;
-                items+=flowerDot(x,y,13,isA?'#e8c5c5':'#cbd5e1',isA?'#d29292':'#64748b');
-                items+=`<text x="${x}" y="${y+34}" font-size="11" font-weight="bold" fill="#8c735a" text-anchor="middle">${isA?'A':'B'}</text>`;
-            }
-            const nextA=pat[10%pat.length]==='A';
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <text x="120" y="48" font-size="15" font-weight="bold" fill="#4a3d32" text-anchor="middle">${pat} 반복 규칙</text>
-                ${items}
-                <rect x="62" y="178" width="116" height="30" rx="6" fill="#4a3d32"/>
-                <text x="120" y="198" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">다음은 ${nextA?'분홍 A':'하늘 B'}</text>
-            </svg>`;
-        }
-
-        function drawGrade2bSVG(canvas){
-            const rows=parseInt(simState.g2b_rows), cols=parseInt(simState.g2b_cols); let items='';
-            const gapX=Math.min(34,180/Math.max(cols,1)), gapY=Math.min(34,150/Math.max(rows,1));
-            const startX=120-(cols-1)*gapX/2, startY=112-(rows-1)*gapY/2;
-            for(let r=0;r<rows;r++) for(let c=0;c<cols;c++)
-                items+=flowerDot(startX+c*gapX,startY+r*gapY,11,'#e8c5c5','#d29292');
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <text x="120" y="42" font-size="15" font-weight="bold" fill="#4a3d32" text-anchor="middle">한 줄에 ${cols}개씩 ${rows}줄</text>
-                ${items}
-                <rect x="70" y="190" width="100" height="30" rx="6" fill="#4a3d32"/>
-                <text x="120" y="210" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">${cols} × ${rows} = ${cols*rows}</text>
-            </svg>`;
-        }
-
-        function drawGrade3bSVG(canvas){
-            const total=parseInt(simState.g3b_total), groups=parseInt(simState.g3b_groups);
-            const q=Math.floor(total/groups), rem=total%groups; let items='';
-            for(let g=0;g<groups;g++){
-                const cx=groups===2?70+g*100:45+g*(150/(groups-1||1));
-                items+=`<circle cx="${cx}" cy="105" r="34" fill="#fffdfa" stroke="#e8e2da" stroke-width="2"/>`;
-                for(let i=0;i<q;i++){
-                    const a=i*2*Math.PI/Math.max(q,1)-Math.PI/2;
-                    items+=flowerDot(cx+17*Math.cos(a),105+17*Math.sin(a),8,'#e8c5c5','#d29292');
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">왼쪽 칸을 눌러 꽃을 놓으면 반대쪽에도 나타나요.</div>
+                    <div class="grid grid-cols-2 gap-2">${['선대칭','점대칭'].map(v=>choice(v,`simState.g5_type='${v}';refreshSim()`,simState.g5_type===v)).join('')}</div>`;
+                const cells = [];
+                for (let r=0;r<4;r++) for (let c=0;c<6;c++) {
+                    const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${c}`;
+                    const filled = left ? simState.g5_cells.includes(key) : (simState.g5_type==='선대칭' ? simState.g5_cells.includes(key) : simState.g5_cells.includes(pointKey));
+                    cells.push(`<button type="button" ${left?`onclick="g5Toggle('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#d96e86]':''} border-[#e8e2da] bg-white p-0.5">${filled?cookie((r+c)%2?'purple':'pink'):''}</button>`);
                 }
-                items+=`<text x="${cx}" y="158" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">${q}송이</text>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`${simState.g5_type} · 내가 놓은 꽃 ${simState.g5_cells.length}송이, 짝까지 모두 ${simState.g5_cells.length*2}송이`)}`);
+            } else if (currentGrade === 6) {
+                const pink = simState.g6_slots.filter(v=>v==='pink').length, blue = 10-pink, g = gcd(pink,blue)||1;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 눌러 분홍과 하늘 색을 바꿔 보세요.</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g6_slots.map((v,i)=>`<button type="button" onclick="g6Toggle(${i})" class="aspect-square rounded-2xl bg-white border border-[#e8e2da] p-1">${cookie(v)}</button>`).join('')}</div>
+                    ${equation(`분홍 : 하늘 = ${pink} : ${blue}${pink&&blue?` = ${pink/g} : ${blue/g}`:''} · 분홍 비율 ${pink*10}%`)}`);
             }
-            let remItems='';
-            for(let i=0;i<rem;i++) remItems+=flowerDot(105+i*24,192,9,'#fed7aa','#ea580c');
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <text x="120" y="42" font-size="15" font-weight="bold" fill="#4a3d32" text-anchor="middle">${total}송이를 ${groups}접시에 똑같이</text>
-                ${items}${remItems}
-                <text x="120" y="224" font-size="13" font-weight="bold" fill="#005088" text-anchor="middle">한 접시 ${q}송이 · 나머지 ${rem}송이</text>
-            </svg>`;
+            attachCookieDrag();
         }
 
-        function drawGrade4bSVG(canvas){
-            const mv=simState.g4b_move;
-            const shape=(x,y,flip,rot)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${flip},1)">
-                <path d="M -22 18 L 0 -26 L 22 18 Z" fill="#e8c5c5" stroke="#d29292" stroke-width="2"/>
-                <circle cx="10" cy="-4" r="6" fill="#ffffff" stroke="#d29292"/></g>`;
-            let moved='';
-            if(mv==='밀기') moved=shape(168,120,1,0);
-            else if(mv==='뒤집기') moved=shape(168,120,-1,0);
-            else moved=shape(168,120,1,180);
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <text x="120" y="42" font-size="15" font-weight="bold" fill="#4a3d32" text-anchor="middle">${mv} 전과 후</text>
-                ${shape(72,120,1,0)}${moved}
-                <path d="M 104 120 L 132 120" stroke="#11caa0" stroke-width="3" marker-end="url(#arr2)"/>
-                <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#11caa0"/></marker></defs>
-                <text x="72" y="176" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">처음</text>
-                <text x="168" y="176" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">${mv} 후</text>
-            </svg>`;
+        function renderSimulator2() {
+            const controller = document.getElementById('sim2-controller');
+            const canvas = document.getElementById('svg-canvas-2');
+            if (!controller || !canvas) return;
+            if (currentGrade === 1) {
+                const pat = simState.g1b_pattern;
+                const expected = Array.from({length:8},(_,i)=>pat[i%pat.length]==='A'?'pink':'blue');
+                const done = simState.g1b_seq.filter(Boolean).length;
+                const correct = simState.g1b_seq.every((v,i)=>!v||v===expected[i]);
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">색 쿠키를 골라 순서대로 끌어 놓으세요.</div>
+                    <div class="grid grid-cols-3 gap-2">${['ABAB','AAB','ABB'].map(p=>choice(p,`g1bPattern('${p}')`,pat===p)).join('')}</div>
+                    <div class="flex justify-center gap-3">${tray('pink','분홍 A',"g1bPlace('pink')")}${tray('blue','하늘 B',"g1bPlace('blue')")}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${simState.g1b_seq.map((v,i)=>`<button type="button" data-drop="g1b:${i}" onclick="g1bSlot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-white bg-white':'border-dashed border-[#d8c8b8] bg-white/60'} p-1">${v?cookie(v):'<span class="font-bold text-[#cbb8a5]">'+(i+1)+'</span>'}</button>`).join('')}</div>
+                    <div class="flex justify-center gap-2 mt-3">${choice('하나 빼기','g1bUndo()')}${choice('처음부터','g1bClear()')}</div>
+                    ${equation(done===8&&correct?`완성! ${pat} 규칙이 반복돼요`:`${done}/8개 놓았어요 · ${correct?'규칙대로 잘 가고 있어요':'규칙과 다른 색이 있어요'}`)}`);
+            } else if (currentGrade === 2) {
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">칸을 누르면 그만큼 쿠키가 줄과 칸으로 배열돼요.</div>`;
+                const cells=[];
+                for(let r=0;r<5;r++) for(let c=0;c<6;c++){
+                    const filled=r<simState.g2b_rows&&c<simState.g2b_cols;
+                    cells.push(`<button type="button" onclick="g2bSet(${r+1},${c+1})" class="aspect-square rounded-xl border border-[#e8e2da] bg-white p-0.5">${filled?cookie((r+c)%3===0?'lavender':(r+c)%3===1?'sky':'peri'):''}</button>`);
+                }
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`한 줄에 ${simState.g2b_cols}개씩 ${simState.g2b_rows}줄 = ${simState.g2b_cols} × ${simState.g2b_rows} = ${simState.g2b_cols*simState.g2b_rows}개`)}`);
+            } else if (currentGrade === 3) {
+                const assigned = simState.g3b_plates.reduce((a,b)=>a+b,0), remain = simState.g3b_total-assigned;
+                const q = Math.floor(simState.g3b_total/simState.g3b_groups), r = simState.g3b_total%simState.g3b_groups;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 접시에 나눠 담으세요. 접시 속 쿠키를 누르면 돌아와요.</div>
+                    <div class="grid grid-cols-4 gap-2">${[2,3,4,5].map(v=>choice('접시 '+v+'개',`g3bGroups(${v})`,simState.g3b_groups===v)).join('')}</div>
+                    <div class="flex justify-center gap-3">${tray('purple','남은 쿠키 '+remain+'개',"g3bPlaceNext()")}</div>
+                    <div class="flex justify-center gap-2">${choice('쿠키 1개 더','g3bTotal(1)')}${choice('쿠키 1개 빼기','g3bTotal(-1)')}${choice('처음부터','g3bReset()')}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid ${simState.g3b_groups>3?'grid-cols-2':'grid-cols-3'} gap-2">${simState.g3b_plates.map((count,p)=>`
+                    <div data-drop="g3b:${p}" class="rounded-[50%] bg-white border-2 border-[#e8e2da] min-h-[128px] p-3 flex flex-col items-center">
+                        <div class="text-xs font-bold text-brand-gold mb-1">접시 ${p+1} · ${count}개</div>
+                        <div class="flex flex-wrap justify-center gap-1">${Array.from({length:count},()=>`<button type="button" onclick="g3bReturn(${p})" class="w-10 h-10">${cookie(p%2?'blue':'pink')}</button>`).join('')}</div>
+                    </div>`).join('')}</div>
+                    ${equation(remain===0?`${simState.g3b_total} ÷ ${simState.g3b_groups} = ${q} · 나머지 ${r}`:`${assigned}/${simState.g3b_total}개 담았어요 · ${remain}개 남았어요`)}`);
+            } else if (currentGrade === 4) {
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키를 끌어 옮기고, 이동 방법을 눌러 보세요.</div>
+                    <div class="grid grid-cols-3 gap-2">${['밀기','뒤집기','돌리기'].map(v=>choice(v,`g4bMove('${v}')`,simState.g4b_move===v)).join('')}</div>`;
+                canvas.innerHTML = boardWrap(`<div id="move-board" class="relative h-[280px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none">
+                    <div class="absolute w-24 h-24 opacity-25" style="left:18%;top:18%">${cookie('blue')}</div>
+                    <div id="move-cookie" class="absolute w-24 h-24 cursor-grab touch-none" style="left:${simState.g4b_x}%;top:${simState.g4b_y}%;transform:translate(-50%,-50%) scaleX(${simState.g4b_flip}) rotate(${simState.g4b_rot}deg)">${cookie('pink')}</div>
+                    <div class="absolute bottom-3 left-0 right-0 text-center text-sm font-bold text-brand-gold">연한 쿠키가 처음 자리예요</div>
+                </div>${equation(`${simState.g4b_move} · 모양과 크기는 그대로예요`)}`);
+                attachMoveDrag();
+            } else if (currentGrade === 5) {
+                const n=simState.g5b_selected.length, bundle=simState.g5b_bundle;
+                const can = n>0 && n%bundle===0 && 12%bundle===0;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">12칸 중 꽃을 올릴 칸을 누르고, 몇 칸씩 묶을지 골라 보세요.</div>
+                    <div class="grid grid-cols-4 gap-2">${[2,3,4,6].map(v=>choice(v+'칸씩 묶기',`simState.g5b_bundle=${v};refreshSim()`,bundle===v)).join('')}</div>`;
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${Array.from({length:12},(_,i)=>`<button type="button" onclick="g5bToggle(${i})" class="aspect-square rounded-xl bg-white border-2 ${Math.floor(i/bundle)%2?'border-[#cbd5e1]':'border-[#e8c5c5]'} p-1">${simState.g5b_selected.includes(i)?cookie(i%2?'purple':'pink'):''}</button>`).join('')}</div>
+                    ${equation(can?`${n}/12를 ${bundle}칸씩 묶으면 ${n/bundle}/${12/bundle} · 크기는 같아요`:`지금은 ${n}/12 · ${bundle}칸씩 똑같이 묶이는지 살펴보세요`)}`);
+            } else if (currentGrade === 6) {
+                const d=simState.g6b_diameter;
+                controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">오른쪽 꽃 쿠키 손잡이를 끌어 원의 지름을 바꿔 보세요.</div>`;
+                const size=34+d*3.2;
+                const flowers=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:${50+size/2*Math.cos(a)}%;top:${50+size/2*Math.sin(a)}%">${cookie(i%3===0?'pink':i%3===1?'blue':'purple')}</div>`}).join('');
+                canvas.innerHTML = boardWrap(`<div id="circle-board" class="relative h-[300px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none">
+                    <div class="absolute rounded-full border-4 border-[#e8c5c5] bg-[#fff8ef] -translate-x-1/2 -translate-y-1/2" style="width:${size}%;aspect-ratio:1;left:50%;top:50%"></div>
+                    <div class="absolute h-1 bg-brand-navy -translate-y-1/2" style="left:${50-size/2}%;width:${size}%;top:50%"></div>
+                    ${flowers}
+                    <div id="diameter-handle" class="absolute w-14 h-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none" style="left:${50+size/2}%;top:50%">${cookie('lavender')}</div>
+                </div>${equation(`지름 ${d}cm · 원주 = ${d} × 3.14 = ${(d*3.14).toFixed(1)}cm`)}`);
+                attachDiameterDrag();
+            }
+            attachCookieDrag();
         }
 
-        function drawGrade5bSVG(canvas){
-            const [num,den]=simState.g5b_example.split('/').map(Number);
-            const gcd=(a,b)=>b?gcd(b,a%b):a; const g=gcd(num,den);
-            const rn=num/g, rd=den/g; let cells='';
-            const w=180/den;
-            for(let i=0;i<den;i++)
-                cells+=`<rect x="${30+i*w}" y="82" width="${w}" height="34" fill="${i<num?'#e8c5c5':'#ffffff'}" stroke="#cbb8a5"/>`;
-            const w2=180/rd;
-            for(let i=0;i<rd;i++)
-                cells+=`<rect x="${30+i*w2}" y="140" width="${w2}" height="34" fill="${i<rn?'#cbd5e1':'#ffffff'}" stroke="#94a3b8"/>`;
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <text x="120" y="46" font-size="15" font-weight="bold" fill="#4a3d32" text-anchor="middle">${num}/${den}을 약분하면 ${rn}/${rd}</text>
-                ${cells}
-                <text x="120" y="70" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">전체를 ${den}칸으로 나눈 중 ${num}칸</text>
-                <text x="120" y="198" font-size="12" font-weight="bold" fill="#8c735a" text-anchor="middle">전체를 ${rd}칸으로 나눈 중 ${rn}칸 · 같은 크기</text>
-            </svg>`;
-        }
+        function g1Slot(i){ simState.g1_slots[i] = simState.g1_slots[i] ? null : simState.g1_color; refreshSim(); }
+        function g1bPattern(p){ simState.g1b_pattern=p; simState.g1b_seq=Array(8).fill(null); refreshSim(); }
+        function g1bPlace(color){ const i=simState.g1b_seq.indexOf(null); if(i>=0) simState.g1b_seq[i]=color; refreshSim(); }
+        function g1bSlot(i){ simState.g1b_seq[i]=simState.g1b_seq[i]?null:simState.g1b_color; refreshSim(); }
+        function g1bUndo(){ for(let i=7;i>=0;i--) if(simState.g1b_seq[i]){simState.g1b_seq[i]=null;break;} refreshSim(); }
+        function g1bClear(){ simState.g1b_seq=Array(8).fill(null); refreshSim(); }
+        function g2Add(col){ if(simState.g2_counts[col]<9) simState.g2_counts[col]++; refreshSim(); }
+        function g2Remove(col){ if(simState.g2_counts[col]>0) simState.g2_counts[col]--; refreshSim(); }
+        function g2bSet(rows,cols){ simState.g2b_rows=rows; simState.g2b_cols=cols; refreshSim(); }
+        function g3Denom(d){ simState.g3_denom=d; simState.g3_selected=simState.g3_selected.filter(i=>i<d); refreshSim(); }
+        function g3Toggle(i){ simState.g3_selected=simState.g3_selected.includes(i)?simState.g3_selected.filter(v=>v!==i):[...simState.g3_selected,i]; refreshSim(); }
+        function g3AddNext(){ for(let i=0;i<simState.g3_denom;i++) if(!simState.g3_selected.includes(i)){simState.g3_selected.push(i);break;} refreshSim(); }
+        function g3bGroups(v){ simState.g3b_groups=v; simState.g3b_plates=Array(v).fill(0); refreshSim(); }
+        function g3bPlace(p){ const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned<simState.g3b_total) simState.g3b_plates[p]++; refreshSim(); }
+        function sim3bPlace(p){ g3bPlace(p); }
+        function g3bPlaceNext(){ const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned<simState.g3b_total){ const min=Math.min(...simState.g3b_plates); g3bPlace(simState.g3b_plates.indexOf(min)); } }
+        function g3bReturn(p){ if(simState.g3b_plates[p]>0) simState.g3b_plates[p]--; refreshSim(); }
+        function g3bTotal(delta){ simState.g3b_total=Math.max(1,Math.min(24,simState.g3b_total+delta)); const assigned=simState.g3b_plates.reduce((a,b)=>a+b,0); if(assigned>simState.g3b_total) simState.g3b_plates=Array(simState.g3b_groups).fill(0); refreshSim(); }
+        function g3bReset(){ simState.g3b_plates=Array(simState.g3b_groups).fill(0); refreshSim(); }
+        function g4bMove(v){ simState.g4b_move=v; if(v==='밀기'){simState.g4b_x=Math.min(78,simState.g4b_x+10);} if(v==='뒤집기'){simState.g4b_flip*=-1;} if(v==='돌리기'){simState.g4b_rot=(simState.g4b_rot+90)%360;} refreshSim(); }
+        function g5Toggle(key){ simState.g5_cells=simState.g5_cells.includes(key)?simState.g5_cells.filter(v=>v!==key):[...simState.g5_cells,key]; refreshSim(); }
+        function g5bToggle(i){ simState.g5b_selected=simState.g5b_selected.includes(i)?simState.g5b_selected.filter(v=>v!==i):[...simState.g5b_selected,i]; refreshSim(); }
+        function g6Toggle(i){ simState.g6_slots[i]=simState.g6_slots[i]==='pink'?'blue':'pink'; refreshSim(); }
 
-        function drawGrade6bSVG(canvas){
-            const d=parseInt(simState.g6b_diameter), r=34+d*2.2;
-            canvas.innerHTML=`<svg width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-sm">
-                <rect x="10" y="10" width="220" height="220" rx="12" fill="#ffffff" stroke="#e8e2da" stroke-width="2"/>
-                <circle cx="120" cy="112" r="${r}" fill="#fdf5f0" stroke="#d29292" stroke-width="3"/>
-                <line x1="${120-r}" y1="112" x2="${120+r}" y2="112" stroke="#005088" stroke-width="2.5"/>
-                <circle cx="120" cy="112" r="4" fill="#005088"/>
-                <text x="120" y="104" font-size="12" font-weight="bold" fill="#005088" text-anchor="middle">지름 ${d}cm</text>
-                <rect x="52" y="192" width="136" height="30" rx="6" fill="#4a3d32"/>
-                <text x="120" y="212" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">원주 ${(d*3.14).toFixed(1)}cm</text>
-            </svg>`;
+        function attachAngleDrag(){
+            const board=document.getElementById('angle-board'); if(!board) return;
+            const set=e=>{ const r=board.getBoundingClientRect(); const cx=r.left+r.width*.12, cy=r.top+r.height*.72; let a=Math.atan2(cy-e.clientY,e.clientX-cx)*180/Math.PI; a=Math.max(0,Math.min(180,Math.round(a/5)*5)); if(a!==simState.g4_angle){simState.g4_angle=a;refreshSim();} };
+            board.addEventListener('pointerdown',e=>{board.setPointerCapture(e.pointerId);set(e); const move=ev=>set(ev); const up=()=>{board.removeEventListener('pointermove',move);board.removeEventListener('pointerup',up);}; board.addEventListener('pointermove',move); board.addEventListener('pointerup',up);});
+        }
+        function attachMoveDrag(){
+            const board=document.getElementById('move-board'), item=document.getElementById('move-cookie'); if(!board||!item) return;
+            item.addEventListener('pointerdown',e=>{item.setPointerCapture(e.pointerId); const move=ev=>{const r=board.getBoundingClientRect(); simState.g4b_x=Math.max(14,Math.min(86,(ev.clientX-r.left)/r.width*100)); simState.g4b_y=Math.max(16,Math.min(82,(ev.clientY-r.top)/r.height*100)); item.style.left=simState.g4b_x+'%'; item.style.top=simState.g4b_y+'%';}; const up=()=>{item.removeEventListener('pointermove',move);item.removeEventListener('pointerup',up);}; item.addEventListener('pointermove',move); item.addEventListener('pointerup',up);});
+        }
+        function attachDiameterDrag(){
+            const board=document.getElementById('circle-board'), handle=document.getElementById('diameter-handle'); if(!board||!handle) return;
+            handle.addEventListener('pointerdown',e=>{handle.setPointerCapture(e.pointerId); const move=ev=>{const r=board.getBoundingClientRect(); const ratio=Math.abs(ev.clientX-(r.left+r.width/2))/(r.width/2); const d=Math.max(4,Math.min(20,Math.round((ratio*100-34)/3.2))); if(d!==simState.g6b_diameter){simState.g6b_diameter=d;refreshSim();}}; const up=()=>{handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',up);}; handle.addEventListener('pointermove',move); handle.addEventListener('pointerup',up);});
         }
 
     </script>
