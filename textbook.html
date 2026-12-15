@@ -623,6 +623,8 @@
 
         function attachCookieDrag() {
             document.querySelectorAll('.drag-cookie').forEach(el => {
+                if (el.dataset.dragBound) return;
+                el.dataset.dragBound = '1';
                 el.addEventListener('pointerdown', e => {
                     const color = el.dataset.dragColor;
                     const ghost = document.createElement('div');
@@ -630,8 +632,11 @@
                     ghost.style.cssText = `position:fixed;z-index:9999;width:64px;height:64px;pointer-events:none;left:${e.clientX-32}px;top:${e.clientY-32}px;filter:drop-shadow(0 8px 12px rgba(74,61,50,.25))`;
                     document.body.appendChild(ghost);
                     const startX = e.clientX, startY = e.clientY;
+                    let done = false;
                     const move = ev => { ghost.style.left = (ev.clientX-32)+'px'; ghost.style.top = (ev.clientY-32)+'px'; };
                     const up = ev => {
+                        if (done) return;
+                        done = true;
                         document.removeEventListener('pointermove', move);
                         document.removeEventListener('pointerup', up);
                         document.removeEventListener('pointercancel', up);
