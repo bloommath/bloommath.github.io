@@ -227,12 +227,15 @@
   .form-success{ font-size:14.5px; color:var(--pink-deep); margin-top:10px; display:none; font-weight:600; }
 
   /* ---------- FOOTER ---------- */
-  footer{ padding:44px 0 40px; position:relative; z-index:1; }
+  footer{ padding:38px 0 36px; position:relative; z-index:1; }
   .footer-inner{
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
-    padding-top:26px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:14px 28px;
+    padding-top:24px; border-top:1px solid var(--line);
   }
-  footer .copyright{ font-size:13.5px; color:var(--ink-soft); }
+  .footer-brand{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+  .footer-brand img{ width:24px; height:24px; object-fit:contain; }
+  .footer-brand span{ font-family:'Gaegu',sans-serif; font-weight:700; color:var(--pink-deep); font-size:15px; white-space:nowrap; }
+  footer .copyright{ font-size:13.5px; line-height:1.6; color:var(--ink-soft); text-align:right; white-space:nowrap; }
 
   .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
   .reveal.visible{ opacity:1; transform:translateY(0); }
@@ -261,6 +264,11 @@
     .field-grid{ grid-template-columns:1fr; }
     .hero-visual .frame,.craft-panel,.curr-card,.philo-card,.contact-card{ box-shadow:0 12px 28px -18px rgba(107,74,58,0.28); }
     .nav-inner{ flex-wrap:wrap; padding:9px 16px; gap:6px 14px; } nav.links{ display:flex; gap:16px; flex-wrap:wrap; } nav.links a{ font-size:14px; line-height:1.4; white-space:nowrap; }
+    footer{ padding:32px 0 34px; }
+    .footer-inner{ flex-direction:column; justify-content:center; gap:10px; padding-top:22px; text-align:center; }
+    .footer-brand{ justify-content:center; }
+    footer .copyright{ text-align:center; }
+    footer .copyright span{ display:block; white-space:nowrap; }
   }
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
@@ -474,11 +482,11 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div class="brand">
-      <img loading="lazy" decoding="async" src="assets/logo.svg" alt="꽃셈수학 로고" style="width:24px;height:24px;">
-      <span style="font-family:'Gaegu',sans-serif; font-weight:700; color:var(--pink-deep); font-size:15px;">꽃셈수학 · Bloom Math</span>
+    <div class="footer-brand">
+      <img loading="lazy" decoding="async" src="assets/logo.svg" alt="꽃셈수학 로고">
+      <span>꽃셈수학 · Bloom Math</span>
     </div>
-    <p class="copyright">© 2026 Bloom Math. 아이들의 손끝에서 수학과 상상력이 꽃핍니다.</p>
+    <p class="copyright"><span>© 2026 Bloom Math.</span> <span>아이들의 손끝에서 수학과 상상력이 꽃핍니다.</span></p>
   </div>
 </footer>
 
