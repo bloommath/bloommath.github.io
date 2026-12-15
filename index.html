@@ -153,38 +153,38 @@
   .mini-card p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); }
 
   /* ---------- CURRICULUM SECTION ---------- */
-  .curr-panel{
-    background:var(--cream-soft); border:1px solid var(--line); border-radius:30px; padding:34px 38px;
-    box-shadow:0 24px 46px -26px rgba(107,74,58,0.28);
+  .curr-groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .curr-card{
+    background:var(--cream-soft); border:1px solid var(--line); border-radius:26px; padding:26px 24px;
+    box-shadow:0 24px 46px -26px rgba(107,74,58,0.28); display:flex; flex-direction:column;
   }
-  .grade-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
-  .grade-tab{
-    padding:10px 20px; border-radius:999px; font-size:14px; font-weight:600; cursor:pointer;
-    border:1px solid var(--line); background:transparent; color:var(--ink-soft);
-    transition: all .2s ease;
+  .curr-visual{
+    height:150px; border-radius:18px; margin-bottom:20px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; gap:6px;
   }
-  .grade-tab.active{ background:var(--pink-deep); color:#fff; border-color:var(--pink-deep); }
-  .grade-tab:not(.active):hover{ border-color:var(--pink-deep); color:var(--pink-deep); }
-
-  .grade-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-  .grade-head h3{ font-family:'Gaegu', sans-serif; font-weight:700; font-size:23px; }
-  .grade-badge{
-    font-size:13.5px; color:var(--ink-soft); background:var(--paper); padding:6px 14px; border-radius:999px; white-space:nowrap;
+  .curr-visual.v1{ background:linear-gradient(180deg,#FFF6EA,#FDEBD8); }
+  .curr-visual.v2{ background:linear-gradient(180deg,#FDF0F2,#F9E1E7); }
+  .curr-visual.v3{ background:linear-gradient(180deg,#EFF6EC,#E2EFE0); }
+  .curr-visual img{ object-fit:contain; }
+  .curr-visual .cookies{ display:grid; grid-template-columns:repeat(5,34px); gap:4px; }
+  .curr-visual .cookies img{ width:34px; height:34px; }
+  .curr-visual .arrow{ font-family:'Gaegu',sans-serif; font-weight:700; font-size:24px; color:var(--pink-deep); margin:0 2px; }
+  .curr-visual .big-cookie{ width:92px; height:92px; }
+  .curr-visual .cake{ width:132px; height:132px; }
+  .curr-visual .ratio{ display:flex; align-items:center; gap:8px; }
+  .curr-visual .ratio img{ width:64px; height:64px; }
+  .curr-visual .ratio .colon{ font-family:'Gaegu',sans-serif; font-weight:700; font-size:30px; color:var(--ink); }
+  .curr-grade{
+    align-self:flex-start; font-size:13px; font-weight:700; color:var(--pink-deep);
+    background:rgba(230,141,160,0.14); padding:5px 13px; border-radius:999px; margin-bottom:10px;
   }
-  .grade-meta{ font-size:14px; line-height:1.85; color:var(--ink-soft); margin-bottom:6px; }
-  .grade-meta b{ color:var(--ink); font-weight:700; }
-
-  .week-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; }
-  .week-card{
-    background:var(--cream); border-radius:16px; padding:18px 20px; border:1px solid var(--line);
-  }
-  .week-badge{
-    display:inline-block; font-size:12.5px; color:var(--pink-deep); background:rgba(230,141,160,0.14);
-    padding:3px 10px; border-radius:999px; margin-bottom:8px; font-weight:600;
-  }
-  .week-card h4{ font-family:'Gaegu', sans-serif; font-weight:700; font-size:17.5px; margin-bottom:6px; }
-  .week-card p{ font-size:14px; line-height:1.7; color:var(--ink-soft); }
-  .week-card.span-full{ grid-column:1 / -1; }
+  .curr-card h3{ font-family:'Gaegu',sans-serif; font-weight:700; font-size:21px; margin-bottom:14px; }
+  .curr-card ul{ display:flex; flex-direction:column; gap:9px; margin-bottom:16px; }
+  .curr-card li{ font-size:14.5px; line-height:1.6; color:var(--ink); padding-left:18px; position:relative; }
+  .curr-card li::before{ content:""; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .curr-activity{ margin-top:auto; font-size:13.5px; line-height:1.7; color:var(--ink-soft); background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:12px 15px; }
+  .curr-activity b{ color:var(--pink-deep); }
+  .curr-cta{ text-align:center; margin-top:34px; }
 
   /* ---------- PHILOSOPHY SECTION ---------- */
   .philo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
@@ -244,12 +244,12 @@
     .hero-characters{ min-height:240px; padding-top:24px; }
     .brand-grid{ grid-template-columns:1fr; }
     .mini-grid{ grid-template-columns:1fr; }
-    .week-grid{ grid-template-columns:1fr; }
+    .curr-groups{ grid-template-columns:1fr; }
+    .curr-visual{ height:140px; }
     .philo-grid{ grid-template-columns:1fr; }
     .contact-grid{ grid-template-columns:1fr; }
     .field-grid{ grid-template-columns:1fr; }
     .nav-inner{ flex-wrap:wrap; padding:12px 16px; gap:8px 14px; } nav.links{ display:flex; gap:16px; flex-wrap:wrap; } nav.links a{ font-size:14px; white-space:nowrap; }
-    .curr-panel{ padding:26px 20px; }
   }
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
@@ -367,12 +367,61 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="dot"></span>학년별 커리큘럼</span>
-      <h2>초등 1학년부터 6학년까지,<br>20주 완성 흐름</h2>
-      <p>두정엽과 전두엽의 발달 단계를 고려해, 앙금플라워와 쿠키 조형 활동을 수학 개념과 연결한 주차형 커리큘럼입니다.</p>
+      <h2>학년이 올라갈수록,<br>꽃도 수학도 깊어져요</h2>
+      <p>앙금플라워로 꼭 필요한 개념만 손으로 만지며 배워요. 자세한 흐름은 교재안에서 볼 수 있어요.</p>
     </div>
-    <div class="curr-panel">
-      <div class="grade-tabs" id="gradeTabs"></div>
-      <div id="gradeContent"></div>
+    <div class="curr-groups">
+      <article class="curr-card">
+        <div class="curr-visual v1" aria-hidden="true">
+          <div class="cookies"><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""><img src="assets/cookie3-mint.svg" alt=""></div>
+          <span class="arrow">→</span>
+          <img class="big-cookie" src="assets/cookie3-lavflower.svg" alt="">
+        </div>
+        <span class="curr-grade">1~2학년</span>
+        <h3>수 감각과 자릿값</h3>
+        <ul>
+          <li>수 세기와 10 모으기·가르기</li>
+          <li>모양 찾기와 반복 규칙</li>
+          <li>백·십·일 자릿값, 받아올림·받아내림</li>
+          <li>묶어 세기와 곱셈 배열의 기초</li>
+        </ul>
+        <p class="curr-activity"><b>앙금 활동</b> 꽃 쿠키를 세고 묶으며 수의 크기를 느껴요.</p>
+      </article>
+      <article class="curr-card">
+        <div class="curr-visual v2" aria-hidden="true">
+          <img class="cake" src="assets/round-cake.svg" alt="">
+        </div>
+        <span class="curr-grade">3~4학년</span>
+        <h3>등분과 분수, 각도와 도형</h3>
+        <ul>
+          <li>똑같이 나누기와 분수, 전체와 부분</li>
+          <li>나눗셈과 곱셈의 관계, 배열</li>
+          <li>각도 재기와 도형의 이동(밀기·뒤집기·돌리기)</li>
+          <li>분수·소수의 기초와 크기 비교</li>
+        </ul>
+        <p class="curr-activity"><b>앙금 활동</b> 케이크를 등분하고 꽃을 배치하며 분수와 각도를 확인해요.</p>
+      </article>
+      <article class="curr-card">
+        <div class="curr-visual v3" aria-hidden="true">
+          <div class="ratio">
+            <img src="assets/cookie3-lavflower.svg" alt="">
+            <span class="colon">:</span>
+            <img src="assets/cookie3-mint.svg" alt="">
+          </div>
+        </div>
+        <span class="curr-grade">5~6학년</span>
+        <h3>대칭·넓이·비율</h3>
+        <ul>
+          <li>약수와 배수, 같은 크기 분수</li>
+          <li>선대칭·점대칭과 다각형의 넓이</li>
+          <li>비와 비율, 비례배분</li>
+          <li>원의 원주·넓이와 입체도형 감각</li>
+        </ul>
+        <p class="curr-activity"><b>앙금 활동</b> 조색 비율을 맞추고 케이크 크기를 재며 비율과 넓이를 다뤄요.</p>
+      </article>
+    </div>
+    <div class="curr-cta">
+      <a href="textbook.html" class="btn btn-primary">교재안 보기</a>
     </div>
   </div>
 </section>
@@ -422,104 +471,6 @@
 </footer>
 
 <script>
-// ---- Curriculum data ----
-const curriculum = [
-  { grade:"1학년", weeks:"주 1회 · 20주",
-    approach:"체성감각과 두정엽 초기 발달 단계에서 손끝 촉각과 시각 규칙 인식을 연결합니다.",
-    goal:"100 이하 수 체계, 기초 연산, 평면 도형, 패턴 분류",
-    blocks:[
-      {range:"1-4주", title:"수 체계와 분류", desc:"앙금 구슬 쿠키 정렬, 색과 모양 분류, 10칸 쿠키 판 채우기"},
-      {range:"5-8주", title:"가법성과 반복 패턴", desc:"꽃·잎 쿠키를 더하며 수 세기, 반복 패턴 리스트 만들기, 규칙 찾기"},
-      {range:"9-12주", title:"기초 도형과 위치", desc:"네모·세모·원 구조 파악, 위·아래·왼쪽·오른쪽 위치 활동"},
-      {range:"13-16주", title:"두 자리 수와 묶음", desc:"10개씩 묶기, 수 크기 비교, 5개씩 뛰어 세기 배열판"},
-      {range:"17-20주", title:"길이 비교와 연산 적용", desc:"앙금 줄기 길이 비교, 막대 쿠키 결합 연산, 종합 패턴 케이크", full:true},
-    ]},
-  { grade:"2학년", weeks:"주 1회 · 20주",
-    approach:"묶어 세기와 반복되는 하루의 흐름을 조형 활동으로 체감하며 곱셈·시간 개념의 기초를 다집니다.",
-    goal:"곱셈 준비, 시간 읽기, 평면 도형 특징, 세 자리 수 자리값",
-    blocks:[
-      {range:"1-4주", title:"묶어 세기와 곱셈 감각", desc:"꽃잎 개수를 묶어 세며 곱셈 준비, 동일 묶음 반복 배열"},
-      {range:"5-8주", title:"시계와 하루의 흐름", desc:"쿠키 시계판 만들기, 분·시 단위 읽기 연습"},
-      {range:"9-12주", title:"평면 도형의 특징", desc:"변과 꼭짓점 세기, 도형별 앙금 장식 규칙 만들기"},
-      {range:"13-16주", title:"세 자리 수와 자리값", desc:"백·십·일 자리 쿠키 탑 쌓기, 자리값 비교"},
-      {range:"17-20주", title:"길이·무게 어림과 측정", desc:"반죽 무게 어림하기, 자로 줄기 길이 재기", full:true},
-    ]},
-  { grade:"3학년", weeks:"주 1회 · 20주",
-    approach:"곱셈구구를 시각 패턴으로 자동화하고, 케이크를 나누는 경험에서 분수 감각의 첫걸음을 만듭니다.",
-    goal:"곱셈구구, 나눗셈의 의미, 분수의 첫걸음, 원과 각의 기초",
-    blocks:[
-      {range:"1-4주", title:"곱셈구구 완성", desc:"꽃잎 배열로 구구단 시각화, 곱셈 카드 게임"},
-      {range:"5-8주", title:"나눗셈의 의미", desc:"쿠키를 똑같이 나누기, 나머지 개념 만지기"},
-      {range:"9-12주", title:"분수의 첫걸음", desc:"케이크를 절반·1/4로 자르며 분수 감각 익히기"},
-      {range:"13-16주", title:"원과 각의 기초", desc:"꽃 모양 반죽으로 원의 중심과 반지름 탐색"},
-      {range:"17-20주", title:"들이와 무게 비교", desc:"앙금 반죽 들이 비교, 저울로 무게 재기", full:true},
-    ]},
-  { grade:"4학년", weeks:"주 1회 · 20주",
-    approach:"각도와 도형의 성질을 직접 재고 비교하며, 분수·소수 연산으로 자연스럽게 확장합니다.",
-    goal:"큰 수와 어림, 각도와 삼각형, 분수 덧셈·뺄셈, 소수의 첫걸음",
-    blocks:[
-      {range:"1-4주", title:"큰 수와 어림", desc:"만 단위 쿠키 수량을 어림하고 비교하기"},
-      {range:"5-8주", title:"각도와 삼각형", desc:"꽃잎 각도 재기, 삼각형 쿠키 분류하기"},
-      {range:"9-12주", title:"분수의 덧셈과 뺄셈", desc:"같은 분모 케이크 조각을 합치고 빼기"},
-      {range:"13-16주", title:"소수의 첫걸음", desc:"반죽 무게를 소수로 표현하고 비교하기"},
-      {range:"17-20주", title:"사각형과 다각형", desc:"다각형 쿠키 커터로 도형의 성질 탐구", full:true},
-    ]},
-  { grade:"5학년", weeks:"주 1회 · 20주",
-    approach:"약수·배수와 비율 감각을 배합 비율 활동으로 체감하고, 넓이와 자료 해석까지 확장합니다.",
-    goal:"약수와 배수, 분수·소수의 곱셈·나눗셈, 다각형의 넓이, 평균과 그래프",
-    blocks:[
-      {range:"1-4주", title:"약수와 배수", desc:"쿠키 개수의 약수·배수 찾기"},
-      {range:"5-8주", title:"분수의 곱셈과 나눗셈", desc:"케이크 조각을 나누고 곱하는 활동"},
-      {range:"9-12주", title:"소수의 곱셈과 나눗셈", desc:"반죽 배합 비율 계산하기"},
-      {range:"13-16주", title:"다각형의 둘레와 넓이", desc:"꽃 모양 판의 둘레와 넓이 재기"},
-      {range:"17-20주", title:"평균과 그래프", desc:"학급 쿠키 생산량의 평균 내고 그래프 그리기", full:true},
-    ]},
-  { grade:"6학년", weeks:"주 1회 · 20주",
-    approach:"비와 비율, 입체도형까지 아우르며 6년간의 조형 학습을 종합 프로젝트로 마무리합니다.",
-    goal:"분수 나눗셈 심화, 비와 비율, 입체도형, 원기둥과 원의 넓이",
-    blocks:[
-      {range:"1-4주", title:"분수의 나눗셈 심화", desc:"케이크 조각 재분배 문제 풀어보기"},
-      {range:"5-8주", title:"비와 비율", desc:"반죽 배합 비율로 비교하기"},
-      {range:"9-12주", title:"입체도형의 이해", desc:"케이크 층별 쌓기로 각기둥·각뿔 탐구"},
-      {range:"13-16주", title:"원기둥과 원의 넓이", desc:"원형 케이크 틀로 원주율 체감하기"},
-      {range:"17-20주", title:"정비례·반비례와 종합 프로젝트", desc:"학년 마무리 앙금플라워 케이크 프로젝트", full:true},
-    ]},
-];
-
-const tabsEl = document.getElementById('gradeTabs');
-const contentEl = document.getElementById('gradeContent');
-
-function renderGrade(idx){
-  const g = curriculum[idx];
-  tabsEl.querySelectorAll('.grade-tab').forEach((el,i)=> el.classList.toggle('active', i===idx));
-  contentEl.innerHTML = `
-    <div class="grade-head">
-      <h3>${g.grade} · 20주 완성</h3>
-      <span class="grade-badge">${g.weeks}</span>
-    </div>
-    <p class="grade-meta"><b>뇌과학적 접근</b> ${g.approach}</p>
-    <p class="grade-meta"><b>학습 목표</b> ${g.goal}</p>
-    <div class="week-grid">
-      ${g.blocks.map(b => `
-        <div class="week-card ${b.full ? 'span-full' : ''}">
-          <span class="week-badge">${b.range}</span>
-          <h4>${b.title}</h4>
-          <p>${b.desc}</p>
-        </div>`).join('')}
-    </div>
-  `;
-}
-
-curriculum.forEach((g,i)=>{
-  const btn = document.createElement('button');
-  btn.className = 'grade-tab' + (i===0 ? ' active' : '');
-  btn.textContent = g.grade;
-  btn.addEventListener('click', ()=> renderGrade(i));
-  tabsEl.appendChild(btn);
-});
-renderGrade(0);
-
-
 // ---- Scroll reveal ----
 const revealEls = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries)=>{
