@@ -53,11 +53,15 @@
   /* ---------- NAV ---------- */
   header.nav{
     position:sticky; top:0; z-index:50;
-    background:var(--cream);
-    
+    background:#FCF8EF;
+    background-color:#FCF8EF;
+    opacity:1;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
     border-bottom:1px solid var(--line);
   }
   .nav-inner{
+    background:#FCF8EF;
     display:flex; align-items:center; justify-content:space-between;
     padding:16px 32px; max-width:1180px; margin:0 auto;
   }
@@ -294,7 +298,7 @@
 </head>
 <body>
 
-<header class="nav">
+<header class="nav" style="background:#FCF8EF;background-color:#FCF8EF;opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none;">
   <div class="nav-inner">
     <a href="#" class="brand">
       <img src="assets/logo.svg" alt="꽃셈수학 로고" width="96" height="96" decoding="async">
