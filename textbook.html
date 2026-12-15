@@ -147,7 +147,7 @@
                     <i class="fa-solid fa-lightbulb"></i> 시각화 가이드
                 </h3>
                 <p class="text-sm text-[#8c6e58] leading-relaxed">
-                    학년을 고르면 대표 주제 두 가지가 실제 앙금 쿠키로 나타나요. 쿠키를 눌러 올리고, 끌어다 놓고, 빼며 개념을 살펴보세요.
+                    학년을 고르면 대표 주제 두 가지가 앙금 꽃쿠키로 나타나요. 쿠키를 눌러 올리고, 끌어다 놓고, 빼며 개념을 살펴보세요.
                 </p>
             </div>
         </aside>
@@ -577,15 +577,18 @@
             table.innerHTML = tableHTML;
         }
 
-        // ----------------- 실제 앙금 쿠키 직접 조작 시뮬레이터 -----------------
+        // ----------------- 누끼 꽃쿠키 직접 조작 시뮬레이터 -----------------
         const COOKIE_IMG = {
-            pink: 'assets/flower-pink.svg',
-            blue: 'assets/flower-blue.svg',
-            purple: 'assets/flower-purple.svg',
+            pink: 'assets/cookie-pink.svg',
+            blue: 'assets/cookie-blue.svg',
+            purple: 'assets/cookie-purple.svg',
             lavender: 'assets/cookie-lavender.svg',
-            sky: 'assets/cookie-blue.svg',
+            sky: 'assets/cookie-sky.svg',
             peri: 'assets/cookie-periwinkle.svg'
         };
+        function cookie(color, cls='w-full h-full') {
+            return `<img src="${COOKIE_IMG[color]}" alt="앙금 꽃쿠키" draggable="false" class="${cls} object-contain pointer-events-none select-none" style="display:block;background:transparent;filter:drop-shadow(0 3px 3px rgba(122,90,70,.20))">`;
+        }
         let simState = {
             g1_slots: ['pink','pink','pink','pink','pink','pink','pink','blue','blue','blue'],
             g1_color: 'pink',
@@ -602,11 +605,8 @@
             g6b_diameter: 10
         };
 
-        function cookie(color, cls='w-full h-full') {
-            return `<img src="${COOKIE_IMG[color]}" alt="실제 앙금 꽃 쿠키" draggable="false" class="${cls} object-cover rounded-full pointer-events-none select-none">`;
-        }
         function tray(color, label, action, selected=false) {
-            return `<button type="button" onclick="${action}" class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#d96e86] bg-white':'border-[#e8e2da] bg-[#fffdfa]'} px-3 py-2 touch-none" data-drag-color="${color}" aria-label="${label} 쿠키 고르기">
+            return `<button type="button" onclick="${action}" class="drag-cookie flex flex-col items-center gap-1 rounded-2xl border-2 ${selected?'border-[#d96e86] bg-[#fff3f6]':'border-[#e8e2da] bg-[#fffaf3]'} px-3 py-2 touch-none" data-drag-color="${color}" aria-label="${label} 쿠키 고르기">
                 <span class="block w-14 h-14">${cookie(color)}</span><span class="text-xs font-bold text-brand-clay">${label}</span></button>`;
         }
         function choice(label, action, active=false) {
@@ -663,14 +663,13 @@
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 끌어 10칸에 놓고, 놓인 쿠키를 누르면 빼요.</div>
                     <div class="flex justify-center gap-3">${tray('pink','분홍 쿠키',"simState.g1_color='pink';refreshSim()",simState.g1_color==='pink')}${tray('blue','하늘 쿠키',"simState.g1_color='blue';refreshSim()",simState.g1_color==='blue')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g1_slots.map((v,i)=>`
-                    <button type="button" data-drop="g1:${i}" onclick="g1Slot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-white bg-white':'border-dashed border-[#d8c8b8] bg-white/60'} p-1" aria-label="${i+1}번째 칸">${v?cookie(v):'<span class="text-[#cbb8a5] font-bold">'+(i+1)+'</span>'}</button>`).join('')}</div>
+                    <button type="button" data-drop="g1:${i}" onclick="g1Slot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-[#f0e2d8] bg-transparent':'border-dashed border-[#d8c8b8] bg-white/50'} p-0.5" aria-label="${i+1}번째 칸">${v?cookie(v):'<span class="text-[#cbb8a5] font-bold">'+(i+1)+'</span>'}</button>`).join('')}</div>
                     ${equation(`분홍 ${pink}개 + 하늘 ${blue}개 = ${pink+blue}개 · 10까지 ${10-pink-blue}개 남았어요`)}`);
             } else if (currentGrade === 2) {
                 const [h,t,o] = simState.g2_counts;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키를 끌어 백·십·일 칸에 놓으세요. 칸 속 쿠키를 누르면 하나 빠져요.</div>
                     <div class="flex justify-center">${tray('lavender','꽃 쿠키',"g2Add(2)")}</div>`;
-                canvas.innerHTML = boardWrap(`<img src="assets/place-value-board.svg" alt="실제 앙금꽃 자릿값 판" class="w-full rounded-2xl border border-[#e8e2da] mb-3">
-                    <div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-3 gap-2">${['백','십','일'].map((label,col)=>`
                     <div data-drop="g2:${col}" class="rounded-2xl bg-white border border-[#e8e2da] p-2 min-h-[150px]">
                         <div class="text-center font-bold text-brand-clay mb-2">${label}의 자리 · ${simState.g2_counts[col]}</div>
                         <div class="grid grid-cols-3 gap-1">${Array.from({length:simState.g2_counts[col]},(_,i)=>`<button type="button" onclick="g2Remove(${col})" class="aspect-square" aria-label="${label}의 자리 쿠키 빼기">${cookie(col===0?'lavender':col===1?'peri':'sky')}</button>`).join('')}</div>
@@ -682,18 +681,36 @@
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">케이크 조각을 눌러 꽃을 올리거나 빼세요.</div>
                     <div class="grid grid-cols-3 gap-2">${[4,6,8].map(v=>choice(v+'등분',`g3Denom(${v})`,d===v)).join('')}</div>
                     <div class="flex justify-center">${tray('pink','꽃 쿠키',"g3AddNext()")}</div>`;
-                canvas.innerHTML = boardWrap(`<img src="assets/fraction-cake-board.svg" alt="실제 앙금꽃 분수 케이크" class="w-full rounded-2xl border border-[#e8e2da] mb-3">
-                    <div class="flex rounded-2xl overflow-hidden border-2 border-[#e8c5c5] bg-[#fff8ef] min-h-[132px]">${Array.from({length:d},(_,i)=>`
-                    <button type="button" data-drop="g3:${i}" onclick="g3Toggle(${i})" class="flex-1 border-r last:border-r-0 border-[#e8c5c5] p-1 flex items-center justify-center" aria-label="${i+1}번째 조각">
-                        ${simState.g3_selected.includes(i)?`<span class="block w-14 h-14 max-w-full">${cookie(i%2?'purple':'pink')}</span>`:'<span class="text-[#cbb8a5] text-sm font-bold">조각</span>'}
-                    </button>`).join('')}</div>
+                const slicePath = i => {
+                    const a0 = (i/d)*Math.PI*2 - Math.PI/2, a1 = ((i+1)/d)*Math.PI*2 - Math.PI/2, R = 46;
+                    const x0 = 50+R*Math.cos(a0), y0 = 50+R*Math.sin(a0), x1 = 50+R*Math.cos(a1), y1 = 50+R*Math.sin(a1);
+                    return `M50 50 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+                };
+                const sliceCookies = Array.from({length:d},(_,i)=>{
+                    if (!simState.g3_selected.includes(i)) return '';
+                    const mid = ((i+0.5)/d)*Math.PI*2 - Math.PI/2;
+                    const x = 50+29*Math.cos(mid), y = 50+29*Math.sin(mid);
+                    return `<div class="absolute w-[21%] aspect-square -translate-x-1/2 -translate-y-1/2 pointer-events-none" style="left:${x}%;top:${y}%">${cookie(i%2?'purple':'pink')}</div>`;
+                }).join('');
+                canvas.innerHTML = boardWrap(`
+                    <div class="relative w-full max-w-[330px] aspect-square mx-auto" style="filter:drop-shadow(0 10px 14px rgba(122,90,70,.18))">
+                        <svg viewBox="0 0 100 100" class="w-full h-full block" role="group" aria-label="분수 케이크">
+                            <circle cx="50" cy="50" r="48.5" fill="#f3d9c8"/>
+                            <circle cx="50" cy="50" r="46" fill="#fff6ea"/>
+                            ${Array.from({length:d},(_,i)=>`<path data-drop="g3:${i}" onclick="g3Toggle(${i})" d="${slicePath(i)}" fill="${simState.g3_selected.includes(i)?(i%2?'#efe7fc':'#ffe3ee'):'#fffaf1'}" stroke="#e3b7a4" stroke-width="1.4" stroke-linejoin="round" style="cursor:pointer"/>`).join('')}
+                            <circle cx="50" cy="50" r="7" fill="#fff6ea" stroke="#e3b7a4" stroke-width="1.2"/>
+                        </svg>
+                        ${sliceCookies}
+                        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[13%] aspect-square pointer-events-none">${cookie('lavender')}</div>
+                    </div>
+                    <div class="text-center text-xs font-bold text-brand-gold mt-1">케이크 조각을 누르면 꽃쿠키가 올라가요</div>
                     ${equation(`전체를 ${d}조각으로 나눈 중 ${n}조각 = ${n}/${d}`)}`);
             } else if (currentGrade === 4) {
                 const a = simState.g4_angle;
                 const type = a<90?'예각':a===90?'직각':a===180?'평각':'둔각';
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키 손잡이를 끌어 각도를 벌려 보세요.</div>`;
                 const rad = a*Math.PI/180, x = 50+38*Math.cos(rad), y = 72-38*Math.sin(rad);
-                canvas.innerHTML = boardWrap(`<div id="angle-board" class="relative h-[280px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none cursor-pointer">
+                canvas.innerHTML = boardWrap(`<div id="angle-board" class="relative h-[280px] rounded-2xl bg-[#fffaf3] border border-[#efe4da] overflow-hidden touch-none cursor-pointer">
                     <div class="absolute left-[12%] right-[8%] bottom-[28%] h-1 bg-brand-navy rounded"></div>
                     <div class="absolute left-[12%] bottom-[28%] h-1 bg-[#d96e86] rounded origin-left" style="width:42%;transform:rotate(${-a}deg)"></div>
                     <div class="absolute w-16 h-16 -translate-x-1/2 -translate-y-1/2" style="left:${12+38*Math.cos(rad)}%;top:${72-38*Math.sin(rad)}%">${cookie('pink')}</div>
@@ -708,13 +725,13 @@
                 for (let r=0;r<4;r++) for (let c=0;c<6;c++) {
                     const left = c<3, key = `${r}-${left?c:5-c}`, pointKey = `${3-r}-${c}`;
                     const filled = left ? simState.g5_cells.includes(key) : (simState.g5_type==='선대칭' ? simState.g5_cells.includes(key) : simState.g5_cells.includes(pointKey));
-                    cells.push(`<button type="button" ${left?`onclick="g5Toggle('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#d96e86]':''} border-[#e8e2da] bg-white p-0.5">${filled?cookie((r+c)%2?'purple':'pink'):''}</button>`);
+                    cells.push(`<button type="button" ${left?`onclick="g5Toggle('${key}')"`:'disabled'} class="aspect-square rounded-xl border ${c===3?'border-l-4 border-l-[#d96e86]':''} border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%2?'purple':'pink'):''}</button>`);
                 }
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`${simState.g5_type} · 내가 놓은 꽃 ${simState.g5_cells.length}송이, 짝까지 모두 ${simState.g5_cells.length*2}송이`)}`);
             } else if (currentGrade === 6) {
                 const pink = simState.g6_slots.filter(v=>v==='pink').length, blue = 10-pink, g = gcd(pink,blue)||1;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">쿠키를 눌러 분홍과 하늘 색을 바꿔 보세요.</div>`;
-                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g6_slots.map((v,i)=>`<button type="button" onclick="g6Toggle(${i})" class="aspect-square rounded-2xl bg-white border border-[#e8e2da] p-1">${cookie(v)}</button>`).join('')}</div>
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-5 gap-2">${simState.g6_slots.map((v,i)=>`<button type="button" onclick="g6Toggle(${i})" class="aspect-square rounded-2xl bg-transparent border border-[#efe4da] p-0.5">${cookie(v)}</button>`).join('')}</div>
                     ${equation(`분홍 : 하늘 = ${pink} : ${blue}${pink&&blue?` = ${pink/g} : ${blue/g}`:''} · 분홍 비율 ${pink*10}%`)}`);
             }
             attachCookieDrag();
@@ -732,7 +749,7 @@
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">색 쿠키를 골라 순서대로 끌어 놓으세요.</div>
                     <div class="grid grid-cols-3 gap-2">${['ABAB','AAB','ABB'].map(p=>choice(p,`g1bPattern('${p}')`,pat===p)).join('')}</div>
                     <div class="flex justify-center gap-3">${tray('pink','분홍 A',"g1bPlace('pink')")}${tray('blue','하늘 B',"g1bPlace('blue')")}</div>`;
-                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${simState.g1b_seq.map((v,i)=>`<button type="button" data-drop="g1b:${i}" onclick="g1bSlot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-white bg-white':'border-dashed border-[#d8c8b8] bg-white/60'} p-1">${v?cookie(v):'<span class="font-bold text-[#cbb8a5]">'+(i+1)+'</span>'}</button>`).join('')}</div>
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${simState.g1b_seq.map((v,i)=>`<button type="button" data-drop="g1b:${i}" onclick="g1bSlot(${i})" class="aspect-square rounded-2xl border-2 ${v?'border-[#f0e2d8] bg-transparent':'border-dashed border-[#d8c8b8] bg-white/50'} p-0.5">${v?cookie(v):'<span class="font-bold text-[#cbb8a5]">'+(i+1)+'</span>'}</button>`).join('')}</div>
                     <div class="flex justify-center gap-2 mt-3">${choice('하나 빼기','g1bUndo()')}${choice('처음부터','g1bClear()')}</div>
                     ${equation(done===8&&correct?`완성! ${pat} 규칙이 반복돼요`:`${done}/8개 놓았어요 · ${correct?'규칙대로 잘 가고 있어요':'규칙과 다른 색이 있어요'}`)}`);
             } else if (currentGrade === 2) {
@@ -740,7 +757,7 @@
                 const cells=[];
                 for(let r=0;r<5;r++) for(let c=0;c<6;c++){
                     const filled=r<simState.g2b_rows&&c<simState.g2b_cols;
-                    cells.push(`<button type="button" onclick="g2bSet(${r+1},${c+1})" class="aspect-square rounded-xl border border-[#e8e2da] bg-white p-0.5">${filled?cookie((r+c)%3===0?'lavender':(r+c)%3===1?'sky':'peri'):''}</button>`);
+                    cells.push(`<button type="button" onclick="g2bSet(${r+1},${c+1})" class="aspect-square rounded-xl border border-[#efe4da] bg-transparent p-0.5">${filled?cookie((r+c)%3===0?'lavender':(r+c)%3===1?'sky':'peri'):''}</button>`);
                 }
                 canvas.innerHTML = boardWrap(`<div class="grid grid-cols-6 gap-1.5">${cells.join('')}</div>${equation(`한 줄에 ${simState.g2b_cols}개씩 ${simState.g2b_rows}줄 = ${simState.g2b_cols} × ${simState.g2b_rows} = ${simState.g2b_cols*simState.g2b_rows}개`)}`);
             } else if (currentGrade === 3) {
@@ -751,15 +768,18 @@
                     <div class="flex justify-center gap-3">${tray('purple','남은 쿠키 '+remain+'개',"g3bPlaceNext()")}</div>
                     <div class="flex justify-center gap-2">${choice('쿠키 1개 더','g3bTotal(1)')}${choice('쿠키 1개 빼기','g3bTotal(-1)')}${choice('처음부터','g3bReset()')}</div>`;
                 canvas.innerHTML = boardWrap(`<div class="grid ${simState.g3b_groups>3?'grid-cols-2':'grid-cols-3'} gap-2">${simState.g3b_plates.map((count,p)=>`
-                    <div data-drop="g3b:${p}" class="rounded-[50%] bg-white border-2 border-[#e8e2da] min-h-[128px] p-3 flex flex-col items-center">
-                        <div class="text-xs font-bold text-brand-gold mb-1">접시 ${p+1} · ${count}개</div>
-                        <div class="flex flex-wrap justify-center gap-1">${Array.from({length:count},()=>`<button type="button" onclick="g3bReturn(${p})" class="w-10 h-10">${cookie(p%2?'blue':'pink')}</button>`).join('')}</div>
+                    <div class="flex flex-col items-center">
+                        <div data-drop="g3b:${p}" class="relative w-full aspect-[4/3] rounded-[50%] flex items-center justify-center p-[13%]" style="background:radial-gradient(ellipse at 50% 42%, #ffffff 0%, ${p%2?'#e8f4fd':'#ffeef4'} 58%, ${p%2?'#c4e2f7':'#f7c3d4'} 100%);border:2px solid ${p%2?'#a9cfe9':'#eba9bf'};box-shadow:inset 0 0 0 6px rgba(255,255,255,.65), inset 0 -8px 14px rgba(122,90,70,.14), 0 6px 10px rgba(122,90,70,.14)">
+                            <div class="absolute inset-[11%] rounded-[50%] pointer-events-none" style="border:2px dashed ${p%2?'#a9cfe9':'#eba9bf'};opacity:.65"></div>
+                            <div class="relative flex flex-wrap justify-center content-center gap-0.5 max-w-full">${count?Array.from({length:count},()=>`<button type="button" onclick="g3bReturn(${p})" class="w-9 h-9 sm:w-10 sm:h-10" aria-label="접시에서 쿠키 빼기">${cookie(p%2?'blue':'pink')}</button>`).join(''):'<span class="text-[11px] font-bold text-[#cbb8a5]">여기에 담아요</span>'}</div>
+                        </div>
+                        <div class="text-xs font-bold text-brand-gold mt-1">접시 ${p+1} · ${count}개</div>
                     </div>`).join('')}</div>
                     ${equation(remain===0?`${simState.g3b_total} ÷ ${simState.g3b_groups} = ${q} · 나머지 ${r}`:`${assigned}/${simState.g3b_total}개 담았어요 · ${remain}개 남았어요`)}`);
             } else if (currentGrade === 4) {
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">꽃 쿠키를 끌어 옮기고, 이동 방법을 눌러 보세요.</div>
                     <div class="grid grid-cols-3 gap-2">${['밀기','뒤집기','돌리기'].map(v=>choice(v,`g4bMove('${v}')`,simState.g4b_move===v)).join('')}</div>`;
-                canvas.innerHTML = boardWrap(`<div id="move-board" class="relative h-[280px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none">
+                canvas.innerHTML = boardWrap(`<div id="move-board" class="relative h-[280px] rounded-2xl bg-[#fffaf3] border border-[#efe4da] overflow-hidden touch-none">
                     <div class="absolute w-24 h-24 opacity-25" style="left:18%;top:18%">${cookie('blue')}</div>
                     <div id="move-cookie" class="absolute w-24 h-24 cursor-grab touch-none" style="left:${simState.g4b_x}%;top:${simState.g4b_y}%;transform:translate(-50%,-50%) scaleX(${simState.g4b_flip}) rotate(${simState.g4b_rot}deg)">${cookie('pink')}</div>
                     <div class="absolute bottom-3 left-0 right-0 text-center text-sm font-bold text-brand-gold">연한 쿠키가 처음 자리예요</div>
@@ -770,14 +790,14 @@
                 const can = n>0 && n%bundle===0 && 12%bundle===0;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">12칸 중 꽃을 올릴 칸을 누르고, 몇 칸씩 묶을지 골라 보세요.</div>
                     <div class="grid grid-cols-4 gap-2">${[2,3,4,6].map(v=>choice(v+'칸씩 묶기',`simState.g5b_bundle=${v};refreshSim()`,bundle===v)).join('')}</div>`;
-                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${Array.from({length:12},(_,i)=>`<button type="button" onclick="g5bToggle(${i})" class="aspect-square rounded-xl bg-white border-2 ${Math.floor(i/bundle)%2?'border-[#cbd5e1]':'border-[#e8c5c5]'} p-1">${simState.g5b_selected.includes(i)?cookie(i%2?'purple':'pink'):''}</button>`).join('')}</div>
+                canvas.innerHTML = boardWrap(`<div class="grid grid-cols-4 gap-2">${Array.from({length:12},(_,i)=>`<button type="button" onclick="g5bToggle(${i})" class="aspect-square rounded-xl bg-transparent border-2 ${Math.floor(i/bundle)%2?'border-[#cbd5e1]':'border-[#e8c5c5]'} p-1">${simState.g5b_selected.includes(i)?cookie(i%2?'purple':'pink'):''}</button>`).join('')}</div>
                     ${equation(can?`${n}/12를 ${bundle}칸씩 묶으면 ${n/bundle}/${12/bundle} · 크기는 같아요`:`지금은 ${n}/12 · ${bundle}칸씩 똑같이 묶이는지 살펴보세요`)}`);
             } else if (currentGrade === 6) {
                 const d=simState.g6b_diameter;
                 controller.innerHTML = `<div class="text-center text-sm font-bold text-brand-clay">오른쪽 꽃 쿠키 손잡이를 끌어 원의 지름을 바꿔 보세요.</div>`;
                 const size=34+d*3.2;
                 const flowers=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<div class="absolute w-10 h-10 -translate-x-1/2 -translate-y-1/2" style="left:${50+size/2*Math.cos(a)}%;top:${50+size/2*Math.sin(a)}%">${cookie(i%3===0?'pink':i%3===1?'blue':'purple')}</div>`}).join('');
-                canvas.innerHTML = boardWrap(`<div id="circle-board" class="relative h-[300px] rounded-2xl bg-white border border-[#e8e2da] overflow-hidden touch-none">
+                canvas.innerHTML = boardWrap(`<div id="circle-board" class="relative h-[300px] rounded-2xl bg-[#fffaf3] border border-[#efe4da] overflow-hidden touch-none">
                     <div class="absolute rounded-full border-4 border-[#e8c5c5] bg-[#fff8ef] -translate-x-1/2 -translate-y-1/2" style="width:${size}%;aspect-ratio:1;left:50%;top:50%"></div>
                     <div class="absolute h-1 bg-brand-navy -translate-y-1/2" style="left:${50-size/2}%;width:${size}%;top:50%"></div>
                     ${flowers}
